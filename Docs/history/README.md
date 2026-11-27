@@ -40,5 +40,7 @@ older history from git on demand).
 | [cs016-sweep-bundle-2.md](cs016-sweep-bundle-2.md) | cs016 — The 2026-11-26 sweep bundle: the framework's open items consolidated | 2026-11-26 |
 | [cs017-migrate-isolated-env-plan.md](cs017-migrate-isolated-env-plan.md) | cs017 plan — admin-loop reliability | 2026-11-27 |
 | [cs017-migrate-isolated-env.md](cs017-migrate-isolated-env.md) | cs017 — Admin-loop reliability: abandoned-session recovery, backslash-safe records, analysis follow-up capture | 2026-11-27 |
+| [cs018-migrate-isolated-env-plan.md](cs018-migrate-isolated-env-plan.md) | cs018 plan — Framework layout cleanup | 2026-11-27 |
+| [cs018-migrate-isolated-env.md](cs018-migrate-isolated-env.md) | cs018 — Framework layout cleanup | 2026-11-27 |
 | [ashleycode-integration.md](ashleycode-integration.md) | AshleyCode integration (retired at the environment migration) | 2026-11-27 |
 | [profile-change-log-ashleycode.md](profile-change-log-ashleycode.md) | OpenCode profile changes ledger (the AshleyCode era) | 2026-11-27 |

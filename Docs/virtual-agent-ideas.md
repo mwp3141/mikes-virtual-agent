@@ -34,7 +34,9 @@ five items into I-013)
 
 ## I-024 — Framework layout cleanup: skills to `.agents\`, ashley-standards retired, Obsidian UI state untracked
 
-**Implementing** — [cs018](cs018-migrate-isolated-env.md), 2026-11-27: skills moved to `~\.agents\skills\` (junctioned), ashley-standards removed, root `.obsidian\` ignored; the `brain\.obsidian\` untrack item **dropped** (user ruling). Done at the stage-6 close, after the user's acceptance. Minted 2026-11-27 on the user's direction ("create a new idea for
+**✅ Done 2026-11-27** (cs018, closed 2026-11-27 on the user's close direction as the acceptance receipt: D1-D3 deployed skills in `~\.agents\skills\`, each junctioned into `~\.claude\skills\` and gated by `verify-skills.ps1`, D4 the ashley-standards consultation removed, D5 root `.obsidian\` ignored; the `brain\.obsidian\` untrack item **dropped** (user ruling); the dual-runtime idea kept separate — [cs018](history/cs018-migrate-isolated-env.md))
+
+Minted 2026-11-27 on the user's direction ("create a new idea for
 the remaining bucket items"). This is the layout batch left behind when the
 open bucket was split for I-023: each item moves or removes files rather than
 changing how a skill behaves. It empties the open bucket. Three bucket items

@@ -1,8 +1,8 @@
 # cs018 — Framework layout cleanup
 
-> **Status:** Implementing (acceptance hold) — branch `migrate-isolated-env`
+> **Status:** Closed 2026-11-27 (acceptance: the user's close direction) — branch `migrate-isolated-env`
 
-**Addresses:** [I-024](virtual-agent-ideas.md#i-024--framework-layout-cleanup-skills-to-agents-ashley-standards-retired-obsidian-ui-state-untracked)
+**Addresses:** [I-024](../virtual-agent-ideas.md#i-024--framework-layout-cleanup-skills-to-agents-ashley-standards-retired-obsidian-ui-state-untracked)
 
 **Sources:** I-024 (three consolidated bucket items, 2026-11-27). No board task.
 

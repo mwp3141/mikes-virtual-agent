@@ -17,7 +17,7 @@ scope is broader than a single skill.
   to Claude Code's native home where one fits, and to `~\.agents\` where
   Claude Code has no matching slot:
   - `user\skills\` — project-level skills shared across more than one skill
-    or workflow; the canonical copies deployed to `~\.claude\skills\`.
+    or workflow; the canonical copies deployed to `~\.agents\skills\`, each junctioned into `~\.claude\skills\` so Claude Code loads it (cs018).
   - `user\agents\` — the framework's own agent definitions (the roster the
     master's spawn section presents, bound by `virtual-minion-bootstrap`);
     deployed to `~\.agents\agents\` (personas, not Claude Code subagents).

@@ -367,7 +367,7 @@ unconverted backlog on the next startup report and self-heals.
   (section 9) when the same prompts keep re-appearing across repos.
 - **The framework is skills.** Every behavior described here lives in a
   skill in this repo (`.claude\skills\`, repo-local) or `Tools\user\skills\`
-  (canonical, deployed to `~\.claude\skills\`) — edited via the
+  (canonical, deployed to `~\.agents\skills\`, junctioned into `~\.claude\skills\`) — edited via the
   deploy-and-verify gate, never in the deployed copy.
 - **PowerShell 7 is required.** The framework scripts (deploy, verify, the
   brain converter) run under `pwsh`, not Windows PowerShell 5.1.

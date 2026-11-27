@@ -230,5 +230,5 @@ continue.
 
 The canonical copy of this skill lives in the `mikes-virtual-agent` repository at
 `Tools\user\skills\virtual-session-collector\`. The user-level deployment
-(`C:\Users\mwp31\.claude\skills\virtual-session-collector\`) is a copy — edit the
+(`C:\Users\mwp31\.agents\skills\virtual-session-collector\`, junctioned into `~\.claude\skills\`) is a copy — edit the
 canonical version here, then re-deploy it there.

@@ -602,7 +602,7 @@ Beyond that:
   `attention-list.md`, derived from it) also lives there; transport, audit, and
   runtime records live in `inbox\`, `logs\`, and `.state\`. This skill is the
   process record; the canonical copy lives at
-  `Tools\user\skills\portable-sdlc\` and is deployed to `~\.claude\skills\`.
+  `Tools\user\skills\portable-sdlc\` and is deployed to `~\.agents\skills\` (junctioned into `~\.claude\skills\`, cs018).
 
 Pass two (the basic-docs conversion) was absorbed by cs005 — this recreation
 is that conversion; pass three (the profile's duplicate stage owners) is

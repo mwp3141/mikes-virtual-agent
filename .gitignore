@@ -3,3 +3,6 @@
 
 # Analysis scratch space - transient artifacts, session-scoped, never committed (cs010)
 temp/
+
+# Obsidian UI state from opening the repo root as a vault - never committed (cs018)
+/.obsidian/

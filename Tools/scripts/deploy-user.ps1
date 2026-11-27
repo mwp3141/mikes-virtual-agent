@@ -1,5 +1,8 @@
 # deploy-user.ps1 - byte-copy the framework's canonical user-level tree to its homes.
-#   Tools\user\skills\<skill>\  -> ~\.claude\skills\<skill>\   (Claude Code user skills)
+#   Tools\user\skills\<skill>\  -> ~\.agents\skills\<skill>\   (deployed skills, cs018)
+#     ~\.claude\skills\<skill> is a directory junction to it, so Claude Code discovers it.
+#     A legacy real folder there is replaced; an existing junction is deleted as a link only.
+#     User-personal skills in ~\.claude\skills\ (no canonical) are never touched.
 #   Tools\user\agents\*.md      -> ~\.agents\agents\           (personas; not Claude Code subagents)
 #   Tools\user\rules\*.md       -> ~\.agents\rules\            (imported by ~\.claude\CLAUDE.md)
 # Byte copies only (Copy-Item) - never Set-Content, which re-drifts line endings (cs008).
@@ -7,7 +10,8 @@
 # replaced wholesale so deleted files do not linger. Run verify-skills.ps1 afterwards.
 param(
     [string]$CanonicalRoot = (Join-Path $PSScriptRoot "..\user"),
-    [string]$SkillsHome = (Join-Path $env:USERPROFILE ".claude\skills"),
+    [string]$SkillsHome = (Join-Path $env:USERPROFILE ".agents\skills"),
+    [string]$LinkHome = (Join-Path $env:USERPROFILE ".claude\skills"),
     [string]$AgentsHome = (Join-Path $env:USERPROFILE ".agents\agents"),
     [string]$RulesHome = (Join-Path $env:USERPROFILE ".agents\rules"),
     [switch]$DryRun
@@ -22,6 +26,21 @@ function Copy-Tree([string]$From, [string]$To) {
     Write-Host "deployed $To"
 }
 
+function Set-SkillLink([string]$Link, [string]$Target) {
+    $item = Get-Item -LiteralPath $Link -Force -ErrorAction SilentlyContinue
+    if ($DryRun) {
+        $was = if (-not $item) { "absent" } elseif ($item.LinkType) { $item.LinkType } else { "real folder" }
+        Write-Host "would link $Link -> $Target ($was)"; return
+    }
+    if ($item) {
+        if ($item.LinkType) { [IO.Directory]::Delete($Link, $false) }   # the link only - never its target
+        else { Remove-Item -LiteralPath $Link -Recurse -Force }        # legacy copy-deploy folder
+    }
+    New-Item -ItemType Directory -Force -Path (Split-Path $Link) | Out-Null
+    New-Item -ItemType Junction -Path $Link -Target $Target | Out-Null
+    Write-Host "linked $Link -> $Target"
+}
+
 function Copy-Files([string]$From, [string]$To) {
     if (-not $DryRun) { New-Item -ItemType Directory -Force -Path $To | Out-Null }
     Get-ChildItem -LiteralPath $From -Filter *.md -File | ForEach-Object {
@@ -31,7 +50,9 @@ function Copy-Files([string]$From, [string]$To) {
 }
 
 Get-ChildItem -LiteralPath (Join-Path $CanonicalRoot "skills") -Directory | ForEach-Object {
-    Copy-Tree $_.FullName (Join-Path $SkillsHome $_.Name)
+    $target = Join-Path $SkillsHome $_.Name
+    Copy-Tree $_.FullName $target
+    Set-SkillLink (Join-Path $LinkHome $_.Name) $target
 }
 Copy-Files (Join-Path $CanonicalRoot "agents") $AgentsHome
 Copy-Files (Join-Path $CanonicalRoot "rules") $RulesHome

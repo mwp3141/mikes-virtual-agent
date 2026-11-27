@@ -2,7 +2,8 @@
 # Content-normalized: line endings never cause failures (cs004 D12).
 param(
     [string]$CanonicalRoot = (Join-Path $PSScriptRoot "..\user\skills"),
-    [string]$HomeSkillsRoot = (Join-Path $env:USERPROFILE ".claude\skills"),
+    [string]$HomeSkillsRoot = (Join-Path $env:USERPROFILE ".agents\skills"),   # deployed home (cs018)
+    [string]$LinkSkillsRoot = (Join-Path $env:USERPROFILE ".claude\skills"),   # per-skill junctions Claude Code loads
     [string]$RepoSkillsRoot = (Join-Path $PSScriptRoot "..\..\.claude\skills"),
     [switch]$Quiet
 )
@@ -34,10 +35,21 @@ Get-ChildItem $CanonicalRoot -Directory | ForEach-Object {
         }
     }
 }
+# 1b. Each canonical skill's Claude Code entry is a junction to its deployed home (cs018 D3).
+Get-ChildItem $CanonicalRoot -Directory | ForEach-Object {
+    $link = Join-Path $LinkSkillsRoot $_.Name
+    $want = [IO.Path]::GetFullPath((Join-Path $HomeSkillsRoot $_.Name)).TrimEnd("\")
+    $item = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue
+    if (-not $item) { Write-Host "LINK missing: $($_.Name)"; $fail++; return }
+    if ($item.LinkType -ne "Junction") { Write-Host "LINK not a junction: $($_.Name)"; $fail++; return }
+    $got = [IO.Path]::GetFullPath(@($item.Target)[0]).TrimEnd("\")
+    if ($got -ne $want) { Write-Host "LINK wrong target: $($_.Name) -> $got"; $fail++ }
+}
 # 2. Reference-integrity gate over every canonical SKILL.md.
 $knownSkills = @{}
 Get-ChildItem $CanonicalRoot -Directory | ForEach-Object { $knownSkills[$_.Name] = $true }
 Get-ChildItem $HomeSkillsRoot -Directory -ErrorAction SilentlyContinue | ForEach-Object { $knownSkills[$_.Name] = $true }
+Get-ChildItem $LinkSkillsRoot -Directory -ErrorAction SilentlyContinue | ForEach-Object { $knownSkills[$_.Name] = $true }
 if (Test-Path $RepoSkillsRoot) { Get-ChildItem $RepoSkillsRoot -Directory | ForEach-Object { $knownSkills[$_.Name] = $true } }
 Get-ChildItem $CanonicalRoot -Directory | ForEach-Object {
     $skill = $_.Name; $md = Join-Path $_.FullName "SKILL.md"

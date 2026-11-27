@@ -118,7 +118,7 @@ git status --short --branch        # branch plus uncommitted state
 
 The canonical copy of this skill lives in the `mikes-virtual-agent`
 repository at `Tools\user\skills\virtual-minion-bootstrap\`. The user-level
-deployment (`C:\Users\mwp31\.claude\skills\virtual-minion-bootstrap\`) is
+deployment (`C:\Users\mwp31\.agents\skills\virtual-minion-bootstrap\`, junctioned into `~\.claude\skills\`) is
 a copy — edit the canonical version, then re-deploy it SHA256-verified.
 
 ## Scope boundaries

@@ -14,16 +14,15 @@ and oldest item's age, flagging the sweep overdue past 7 days (the weekly
 default). Bucket lines carry a bold title (five words or fewer) after the
 date — the format in `portable-docs`.
 
-Last swept: 2026-11-26 (the second sweep — user direction: "please bundle all
-remaining bucket items into one numbered idea then launch a minion to complete
-work"; all eight items consolidated into I-022. The first sweep, 2026-11-21,
-consolidated five items into I-013)
+Last swept: 2026-11-27 (the third sweep — user direction: "create a new idea
+for the remaining bucket items"; the three layout-batch items consolidated
+into I-024. Earlier 2026-11-27 the behavior batch became I-023. The second
+sweep, 2026-11-26, consolidated eight items into I-022; the first, 2026-11-21,
+five items into I-013)
 
 ### Open bucket
 
-- 2026-11-27 — **Retire ashley-standards references**: the `ashley-standards` MCP server does not exist in this environment (minions warn on every launch); remove it from the persona/minion contracts or point at repo conventions — `Tools\user\agents\`, `virtual-minion-bootstrap`
-- 2026-11-27 — **Untrack Obsidian UI state**: `git rm --cached` the five `brain\.obsidian\` files, add `brain\.gitignore`, and align the D14 vault-commit step — `brain\`, `virtual-administrator` §2 step 0
-- 2026-11-27 — **Migrate skills to .agents**: skills cleanup — move skills out of the runtime-specific `.claude\skills\` (repo) and `~\.claude\skills\` (user) into platform-neutral `.agents\` folders (repo `.agents\skills\`, user `~\.agents\skills\`), with each runtime pointed at them; overlaps the pending dual-runtime idea — `.claude\skills\`, `Tools\scripts\deploy-user.ps1`, `verify-skills.ps1`
+*(empty)*
 
 ### Framework skills & configuration
 
@@ -32,6 +31,44 @@ consolidated five items into I-013)
 ### This repo
 
 *(empty)*
+
+## I-024 — Framework layout cleanup: skills to `.agents\`, ashley-standards retired, Obsidian UI state untracked
+
+**Implementing** — [cs018](cs018-migrate-isolated-env.md), 2026-11-27: skills moved to `~\.agents\skills\` (junctioned), ashley-standards removed, root `.obsidian\` ignored; the `brain\.obsidian\` untrack item **dropped** (user ruling). Done at the stage-6 close, after the user's acceptance. Minted 2026-11-27 on the user's direction ("create a new idea for
+the remaining bucket items"). This is the layout batch left behind when the
+open bucket was split for I-023: each item moves or removes files rather than
+changing how a skill behaves. It empties the open bucket. Three bucket items
+consolidated below, verbatim as captured.
+
+- 2026-11-27 — **Retire ashley-standards references**: the `ashley-standards` MCP server does not exist in this environment (minions warn on every launch); remove it from the persona/minion contracts or point at repo conventions — `Tools\user\agents\`, `virtual-minion-bootstrap`
+- 2026-11-27 — **Untrack Obsidian UI state**: `git rm --cached` the five `brain\.obsidian\` files, add `brain\.gitignore`, and align the D14 vault-commit step — `brain\`, `virtual-administrator` §2 step 0
+- 2026-11-27 — **Migrate skills to .agents**: skills cleanup — move skills out of the runtime-specific `.claude\skills\` (repo) and `~\.claude\skills\` (user) into platform-neutral `.agents\` folders (repo `.agents\skills\`, user `~\.agents\skills\`), with each runtime pointed at them; overlaps the pending dual-runtime idea — `.claude\skills\`, `Tools\scripts\deploy-user.ps1`, `verify-skills.ps1`
+
+**Open questions** (the grill agenda):
+
+1. Skills move — can Claude Code load skills from `.agents\skills\` directly,
+   or does each runtime need a pointer (a junction, a deploy copy, a config
+   path)? Is the move all at once or per skill, and how do `deploy-user.ps1`
+   and `verify-skills.ps1` follow?
+2. Dual-runtime idea — fold the pending dual-runtime proposal (shared
+   `~\.agents\` deploy, per-runtime instructions and permissions,
+   runtime-neutral launcher, the pwsh 7 profile gap) into this idea, or keep
+   it separate and let this one land first?
+3. ashley-standards — remove the consultation step entirely, or replace it
+   with a pointer to repo conventions (`portable-docs`, the repo's own docs)?
+   cs017 observed that minions skip it silently today.
+4. Obsidian state — untrack only `brain\.obsidian\`, or also ignore the stray
+   root `.obsidian\` (untracked UI state from opening the repo root as a
+   vault)? Does D14's commit step then become plain `git add brain`?
+5. Order — the skills move relocates files the other two items edit. Run it
+   last, or first so the other edits land in the new paths?
+
+**Relationships:** follows I-023 (the behavior batch, Done) — the two halves
+of the 2026-11-27 open bucket. Overlaps the pending dual-runtime idea (not
+captured; on the attention list). Touches `Tools\user\agents\`,
+`virtual-minion-bootstrap`, `virtual-administrator` §2, `brain\`,
+`.claude\skills\`, and the deploy and verify scripts. Per the standing
+routing (`virtual-agent-bootstrap` §5), CS creation onward goes to a minion.
 
 ## I-019 — Session handshaking: the three-case minion lifecycle and the completion contract
 

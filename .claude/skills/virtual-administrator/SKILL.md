@@ -126,8 +126,8 @@ older context is needed, read `logs\archive\`, newest archive first.
 ## 4. Preserve the profile-changes ledger
 
 Every change made to the user-level runtime configuration - `~\.claude\settings.json`,
-`~\.claude\CLAUDE.md`, and the framework deployments under `~\.claude\skills\` and
-`~\.agents\` - is appended to `Docs\profile-change-log.md` at the moment it is made: one
+`~\.claude\CLAUDE.md`, and the framework deployments under `~\.agents\` (skills junctioned into `~\.claude\skills\`) -
+is appended to `Docs\profile-change-log.md` at the moment it is made: one
 dated row saying what changed, where, and why. Deletions, edits, and additions all
 belong there.
 

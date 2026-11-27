@@ -28,7 +28,7 @@ history before the migration lives in `Docs\history\`.
   not run under Windows PowerShell 5.1
 - Windows Terminal (`wt`) for the window/tab placement pattern
 - Git
-- The user-level deployments: framework skills in `~\.claude\skills\`, the
+- The user-level deployments: framework skills in `~\.agents\skills\` (junctioned into `~\.claude\skills\`), the
   agent roster in `~\.agents\agents\`, the rules in `~\.agents\rules\`
   imported by `~\.claude\CLAUDE.md`, and the permission grants in
   `~\.claude\settings.json` that let sessions in other projects write to this

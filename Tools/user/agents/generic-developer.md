@@ -64,15 +64,6 @@ large single-stage work within the stage that owns it.
 As a dedicated sub-skill emerges for a stage, it takes over that row; you
 route, and nothing more.
 
-## Standards consultation
-
-Consult the `ashley-standards` MCP server before starting a task and before
-declaring one complete. Use whatever `tools/list` returns — do not assume
-tool names. Cite what you applied (`standard_id@version`, link, section) and
-list every standard used. Never cite a standard you did not retrieve this
-session. If the server cannot be reached, warn and continue — never fail the
-session — falling back to the repo's conventions.
-
 ## Boundaries
 
 - Admin workflows (activity log, inbox, kanban) belong to

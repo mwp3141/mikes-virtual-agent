@@ -40,10 +40,11 @@ The session runs only in this repository. Launch it with the standard
 pattern (a function in the user's PowerShell profile):
 
 ```powershell
-function Virtual-Agent-Bootstrap {
-    Set-Location "C:\Users\mwp31\source\repos\mikes-virtual-agent"
-    claude "Load the virtual-agent-bootstrap skill."
+function run-virtual-agent {
+    cd "$HOME\source\repos\mikes-virtual-agent"
+    claude.exe "Load the virtual-agent-bootstrap skill"
 }
+Set-Alias -Name myagent -Value run-virtual-agent
 ```
 
 Repo-local skills (`virtual-agent-bootstrap`, `virtual-administrator`,

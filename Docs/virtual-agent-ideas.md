@@ -21,7 +21,9 @@ consolidated five items into I-013)
 
 ### Open bucket
 
-*(empty)*
+- 2026-11-27 — **Retire ashley-standards references**: the `ashley-standards` MCP server does not exist in this environment (minions warn on every launch); remove it from the persona/minion contracts or point at repo conventions — `Tools\user\agents\`, `virtual-minion-bootstrap`
+- 2026-11-27 — **Untrack Obsidian UI state**: `git rm --cached` the five `brain\.obsidian\` files, add `brain\.gitignore`, and align the D14 vault-commit step — `brain\`, `virtual-administrator` §2 step 0
+- 2026-11-27 — **Migrate skills to .agents**: skills cleanup — move skills out of the runtime-specific `.claude\skills\` (repo) and `~\.claude\skills\` (user) into platform-neutral `.agents\` folders (repo `.agents\skills\`, user `~\.agents\skills\`), with each runtime pointed at them; overlaps the pending dual-runtime idea — `.claude\skills\`, `Tools\scripts\deploy-user.ps1`, `verify-skills.ps1`
 
 ### Framework skills & configuration
 
@@ -96,11 +98,10 @@ migration the Claude Code equivalent is the session's transcript under
 
 **Migration note (2026-11-27, design D27):** the design is runtime-neutral
 and stands, but its mechanisms were written for opencode. Case 1's subject —
-the background extraction run — is now a background Agent inside the
-master's session, which reports its own completion; there is no window to
-close and no wrapper needed for it. Case 1 still applies to any future
-window-less minion launched as a separate process (`claude -p`, which exits
-by itself when its task ends). Cases 2 and 3 carry over unchanged. Open
+the extraction run — remains a minion in its own window (a same-day
+background-Agent form was corrected 2026-11-27), so its self-exit and
+missing-close-out detection are still open. Cases 2 and 3 carry over
+unchanged. Open
 question 3 is re-framed accordingly; the grill should re-test the whole
 design against Claude Code before a CS.
 
@@ -112,10 +113,10 @@ design against Claude Code before a CS.
    resolves (strict) vs close-out with exceptions listed (proposed default:
    permissive-with-exceptions — a blocked close-out recreates the
    missing-close-out failure in new clothing).
-3. Case 1's self-exit — the background Agent and `claude -p` both end on
-   their own, so the open part is detection: how the master notices a run
-   that ended without posting its close-out (the wrapper-sentinel was the
-   opencode-era answer).
+3. Case 1's self-exit — how the extraction minion's window ends when its
+   task does (an interactive `claude.exe` session stays open), and how the
+   master notices a run that ended without posting its close-out (the
+   wrapper-sentinel was the opencode-era answer).
 4. The reconciliation's exact shape — how the master's pass compares
    runs-fired against close-outs-received and where the result surfaces.
 

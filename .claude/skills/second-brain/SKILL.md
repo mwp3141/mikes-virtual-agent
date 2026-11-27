@@ -541,7 +541,9 @@ repositories — **read-only** (the brain's location is published in
   backlog**, detected by the startup report's inbox check and re-offered —
   self-healing, no alarm path.
 - **Executor:** batch volume (the report stream, the backfill) always runs
-  in a **spawned background session bound to this repository**; inline
+  in a **spawned minion bound to this repository, in its own window** (the
+  extraction launch line in `virtual-agent-bootstrap` §5; never an
+  in-session background Agent); inline
   execution in a this-repo session is permitted only for a single trivial
   ad-hoc item (bounded, known, receipt-sized work).
 - **Never inside the administrator's ingestion pass** — the pass's only new

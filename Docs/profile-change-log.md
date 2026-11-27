@@ -22,6 +22,7 @@ Last verified: 2026-11-27 (`verify-skills.ps1` GREEN)
 | Date | What | Where | Why |
 |---|---|---|---|
 | 2026-11-27 | Redeployed `repo-analysis` (§2 "The artifact": optional `Follow-ups` subsection), SHA256-verified; `verify-skills.ps1` GREEN | `~\.claude\skills\repo-analysis\` | cs017 D4 - target-repo follow-ups captured in the analysis report |
+| 2026-11-27 | Redeployed `virtual-session-tools` (§3 launch-command example now `claude.exe`); full deploy re-run, other skills byte-identical | `~\.claude\skills\virtual-session-tools\` | Launch lines call `claude.exe` directly - pwsh 7 minion windows carry no profile (user direction: fix the minion command) |
 | 2026-11-27 | **Pending - the user applies it:** add `permissions.additionalDirectories` for this repo's `inbox\` and `logs\`, and `~\.agents\` (the agent's write was denied as a permission self-grant) | `~\.claude\settings.json` | Collector posts and activity-log reads from other projects; minions read the deployed roster (`virtual-session-collector` §4) |
 | 2026-11-27 | Created, importing the three framework rules | `~\.claude\CLAUDE.md` | Replaces opencode's `instructions` glob: always-apply rules in every session |
 | 2026-11-27 | Deployed the 26 canonical framework skills (first deployment) | `~\.claude\skills\` | Environment migration: Claude Code's user skill home replaces `~\.agents\skills\`; existing `basic-docs`, `basic-sdlc`, `grill-me`, `synced` untouched |

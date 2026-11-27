@@ -91,10 +91,13 @@ Exactly one virtual agent session may exist at a time. Enforce it with a lock fi
    `inbox\internal\processed\`, fire the offloaded background extraction run
    per the `second-brain` skill's execution contract - fire-and-forget: one
    launch, no await, no findings incorporated into the pass or the report.
-   In Claude Code the run is a background Agent (`run_in_background: true`)
-   bound to this repository, prompted to perform the `second-brain`
-   extraction run; its completion notice is acknowledged in one line, never
-   folded into the pass.
+   The run is a **minion**: a `generic-developer` spawned on this repository
+   in its own new window with the extraction launch line in §5 - named,
+   placed, and recorded like any spawn (activity-log line, recent-workspaces
+   entry). Never an in-session background Agent: that bypasses minion
+   placement and exists in one runtime only (user correction, 2026-11-27).
+   Its close-out arrives through the inbox and is ingested by a later pass,
+   never folded into this one.
 5. Report the session state: what was ingested, what is open on the board, and what
    needs the user's attention (the attention list, `Docs\attention-list.md`, per
    `virtual-administrator` §5). Board listings in the report are full, never
@@ -148,11 +151,16 @@ the repository root (its own launcher, defined in the user's PowerShell
 profile; PowerShell 7 - `pwsh` - is required by the framework scripts):
 
 ```powershell
-function Virtual-Agent-Bootstrap {
-    Set-Location "C:\Users\mwp31\source\repos\mikes-virtual-agent"
-    claude "Load the virtual-agent-bootstrap skill."
+function run-virtual-agent {
+    cd "$HOME\source\repos\mikes-virtual-agent"
+    claude.exe "Load the virtual-agent-bootstrap skill"
 }
+Set-Alias -Name myagent -Value run-virtual-agent
 ```
+
+(As of 2026-11-27 this lives in the Windows PowerShell 5.1 profile; pwsh 7
+has no profile, so minion windows - launched under `pwsh` - carry no
+profile functions. Launch lines therefore call `claude.exe` directly.)
 
 Minions - the framework's spawned sessions - are selected by the master (the
 context layer) and bound by `virtual-minion-bootstrap`:
@@ -196,11 +204,21 @@ deliberately unchanged — this routing applies to the virtual agent only.
 
 ```powershell
 # Minion on a project repo - its own window
-wt -w new nt -d "C:\Users\mwp31\source\repos\<project>" pwsh -NoExit -Command "claude 'Load the virtual-minion-bootstrap skill and assume the <agent> persona.'"
+wt -w new nt -d "C:\Users\mwp31\source\repos\<project>" pwsh -NoExit -Command "claude.exe 'Load the virtual-minion-bootstrap skill and assume the <agent> persona.'"
 
 # Minion on mikes-virtual-agent - its own window (same form)
-wt -w new nt -d "C:\Users\mwp31\source\repos\mikes-virtual-agent" pwsh -NoExit -Command "claude 'Load the virtual-minion-bootstrap skill and assume the <agent> persona.'"
+wt -w new nt -d "C:\Users\mwp31\source\repos\mikes-virtual-agent" pwsh -NoExit -Command "claude.exe 'Load the virtual-minion-bootstrap skill and assume the <agent> persona.'"
+
+# The extraction run (§3 step 4 pass tail) - a generic-developer minion on this repo
+wt -w new nt -d "C:\Users\mwp31\source\repos\mikes-virtual-agent" pwsh -NoExit -Command "claude.exe 'Load the virtual-minion-bootstrap skill and assume the generic-developer persona. Your task is the second-brain extraction run over inbox\internal\processed\ per the second-brain skill. Dry-run first, then live. Never commit. Post your close-out to inbox\internal\ when done. Your session label is <label>.'"
 ```
+
+The extraction run is the master's own pass-tail duty, so it needs no menu:
+the agent (`generic-developer`) and location (this repo) are fixed. Run it
+from the master's PowerShell tool - `wt` returns at once, so the pass does
+not wait. Pre-assign the label (`minion-generic-developer-<date>[-n]`),
+append the branch-pin clause when the worktree is on a CS branch (`Stay on
+branch <name>. Never switch.`), and keep the prompt free of `;` and `'`.
 
 Placement policy (user policy, 2026-11-19, supersedes the 2026-11-12 tab
 rule): **a minion always opens in its own new window — one agent per

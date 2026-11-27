@@ -60,7 +60,7 @@ wt -w new nt -d "<directory>" pwsh -NoExit -Command "<launch command>"
 - `-w new` forces a new Windows Terminal window regardless of any "use existing window"
   setting; `nt -d` starts the window's first tab on the given directory.
 - `<launch command>` is the launcher body, e.g.
-  `claude 'Load the virtual-minion-bootstrap skill and assume the <agent> persona.'`.
+  `claude.exe 'Load the virtual-minion-bootstrap skill and assume the <agent> persona.'`.
 - **`wt` treats `;` as a command separator** (observed 2026-11-19): an
   injected prompt containing a semicolon splits the launch into two tabs,
   the second failing with `0x80070002` ("The system cannot find the file

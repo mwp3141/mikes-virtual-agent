@@ -1,6 +1,6 @@
 # Attention list
 
-Last refreshed: 2026-11-27T19:55:00Z (UTC) · user-directed items only
+Last refreshed: 2026-11-27T23:01:00Z (UTC) · user-directed items only
 
 ## Review
 
@@ -9,11 +9,10 @@ Last refreshed: 2026-11-27T19:55:00Z (UTC) · user-directed items only
 ## Decide
 
 - **T-001 OPNsense credential exposure (home-lab-operations)** — `OPNsense/config-OPNsense.hogwarts-20261104144828.xml` (commit `4b67494`) holds the router `root` bcrypt hash and three Web GUI TLS private keys, against the repo's I-010. Decide between a CS and an immediate operational fix (history rewrite or accept, rotate the root password, regenerate certs, gitleaks scan). Tracked as T-001 (Up Next) (arose 2026-11-27; analysis-20261127T173937Z)
-- **portable-sdlc first-test findings** — six frictions from cs017: branch-pinned CS naming, the shared dirty worktree (commit/stash before launch, or worktrees), broken `materialize-history.ps1 -IndexOnly` (rewrites every Departed date; stage 6 depends on it), `virtual-administrator` §6 still says "delete" the CS and plan (portable-sdlc says move to `Docs\history\`), the silent ashley-standards skip, and skipped owning skills for receipt-sized work. Which should go into the bucket? Nothing is captured without your word (arose 2026-11-27; internal-20261127T194143Z)
-- **basic-* vs portable-* skills** — both docs/SDLC pairs are installed in `~\.claude\skills\` and can match the same request. Decide which is canonical (arose 2026-11-27; design doc Risks)
+- **portable-sdlc first-test findings** — five frictions from cs017 are still live: branch-pinned CS naming, the shared dirty worktree (commit/stash before launch, or worktrees), broken `materialize-history.ps1 -IndexOnly` (rewrites every Departed date; cs018's close had to edit the index by hand), `virtual-administrator` §6 still says "delete" the CS and plan (portable-sdlc says move to `Docs\history\`), and skipped owning skills for receipt-sized work. The sixth (the silent ashley-standards skip) went away when cs018 retired ashley-standards. Which should go into the bucket? Nothing is captured without your word (arose 2026-11-27; internal-20261127T194143Z)
 - **I-011 dropped, I-019 annotated** — the agent dropped I-011 (AshleyCode upgrade) and added a migration note to I-019 on its own reading. Confirm or redirect (arose 2026-11-27)
-- **Dual-runtime idea** — capture the proposed numbered idea (shared `~\.agents\` deploy, per-runtime instructions/permissions, runtime-neutral launcher, pwsh 7 profile gap)? It overlaps the "Migrate skills to .agents" bucket item. Not captured without your word (arose 2026-11-27)
+- **Dual-runtime idea** — capture the proposed numbered idea (per-runtime instructions/permissions, runtime-neutral launcher, pwsh 7 profile gap)? cs018 already moved the skills to `~\.agents\skills\` (junctioned), so it no longer overlaps that work. Not captured without your word (arose 2026-11-27)
 
 ## Act
 
-- **Grant cross-project inbox access** — add `permissions.additionalDirectories` (this repo's `inbox` and `logs`, and `~\.agents`) to `~\.claude\settings.json`. The agent's own write was denied as a self-grant. The exact JSON is in `Docs\profile-change-log.md`'s pending row and `virtual-session-collector` §4 (arose 2026-11-27)
+- **Grant cross-project inbox access** — add `permissions.additionalDirectories` (this repo's `inbox` and `logs`, and `~\.agents`) to `~\.claude\settings.json`. The agent's own write was denied as a self-grant, and the setting is still absent as of 23:01Z. The exact JSON is in `Docs\profile-change-log.md`'s pending row and `virtual-session-collector` §4 (arose 2026-11-27)

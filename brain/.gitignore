@@ -1,0 +1,8 @@
+# Obsidian desktop UI state - never committed (second-brain skill, the .obsidian\ contract)
+# Engine files (app.json, core-plugins.json, community-plugins.json, plugins\, graph.json) stay tracked.
+.obsidian/workspace*.json
+.obsidian/appearance.json
+.obsidian/hotkeys.json
+.obsidian/backlink.json
+.obsidian/outline.json
+.obsidian/snippets/

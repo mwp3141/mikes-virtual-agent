@@ -12,7 +12,7 @@ a skill disagree, the skill is the law; this guide is the map.
 
 ## 1. What the virtual agent is
 
-The virtual agent is **one dedicated AshleyCode session**, run in this
+The virtual agent is **one dedicated Claude Code session**, run in this
 repository, that holds command and control for your standing context: your
 board, your inbox of session reports, your activity log, your ideas, and the
 knowledge base built from all of it. You talk to it; it routes work.
@@ -29,7 +29,7 @@ Three things define it:
   with disposable context, section 3). The agent keeps the decisions, the
   state, and the receipts.
 - **It is also your administrator.** At every startup it ingests new inbox
-  reports, brings the EA Kanban current, refreshes your attention list, and
+  reports, brings the board current, refreshes your attention list, and
   fires a background brain-extraction run. That maintenance runs alongside
   whatever you ask for.
 
@@ -40,9 +40,10 @@ Three things define it:
 | *(launch)* `Virtual-Agent-Bootstrap` | A session starts: lock claimed, persona assumed, startup admin pass runs, and you get the **session-state report** (below). |
 | Give it a task ("analyze X", "draft Y") | That becomes the session's task; admin maintenance continues alongside. |
 | "show my attention list" / "what needs my attention?" | The current attention list, refreshed from live state, presented in the reply. |
-| "what's on the board?" | The EA Kanban state, full listing — one line per issue. |
-| "record this" (+ the activity) | One line in the activity log. Include the identifier (a request number, ticket key) — the ID is the record. |
-| "move EAT-#### to \<status\>" / "comment on EAT-####" | A direct board write through the `jira` CLI, receipt returned. |
+| "what's on the board?" | The board (`Docs\board.md`), full listing — one line per task. |
+| "record this" (+ the activity) | One line in the activity log. Include the identifier (a request number, task key) — the ID is the record. |
+| "add a task for X" | A new task on the board (`T-###`), in Up Next — or In Progress if the work is already underway. |
+| "move T-### to \<status\>" / "note on T-###: …" | A direct board write, logged, receipt returned. |
 | Direct a small change ("capture this…") | A **one-line bucket item** — the agent catches, never triages; what you merely say in passing produces nothing without an explicit handoff word. Sorted and applied at the next sweep. |
 | "start one idea, call it X" | A full idea record in the ideas doc, not a bucket line. |
 | Ask a knowledge question ("what repos do you know?") | Answered from the second brain, with citations (section 6). |
@@ -54,8 +55,8 @@ Every session opens with a session-state report. Expect these parts:
 
 - **What was ingested** — the inbox reports processed this pass (each moved
   to `inbox\internal\processed\` and recorded in the activity log).
-- **What is open on the board** — the full EA Kanban listing, one line per
-  issue (key, summary, status), never compressed.
+- **What is open on the board** — the full board listing, one line per
+  task (key, summary, status), never compressed.
 - **What needs your attention** — the attention list (section 2).
 - **The bucket line** — the ideas doc's open bucket: item count and the
   oldest item's age, flagging the incremental update overdue past 7 days
@@ -81,11 +82,20 @@ Ask for it any time; it is also refreshed automatically at startup and after
 anything that adds or clears an item. It is derived state — regenerated from
 a fresh board read, never hand-edited.
 
+### The board
+
+`Docs\board.md` is your work board — a plain markdown file, and the source
+of truth (the `board-manager` skill owns its format). Tasks carry `T-###`
+keys and sit under their status heading: **In Progress, Up Next, Blocked,
+In Review, Done**. Each task has dated notes in place of comments. Because
+it is a file, you can read or edit it directly in any editor; edits you make
+outside a session are noticed and logged at the next startup.
+
 ---
 
 ## 3. Minions
 
-A **minion** is a spawned AshleyCode session: a dedicated process in its own
+A **minion** is a spawned Claude Code session: a dedicated process in its own
 terminal window, bound to a repository, that assumes a persona from the
 framework roster and does bounded work. Minions exist so the virtual agent's
 context stays lean — the minion accumulates the messy middle (discovery,
@@ -169,9 +179,9 @@ them.
   routing), one commit per boundary, on the CS's branch.
 - **Finish:** verification against the CS's validation checklist; merge to
   `main`; the CS's design folds into the current-state docs.
-- **Close:** the CS, plan, and any CRs are **deleted** — git history retains
-  the text, and a traceability line in the activity log records the
-  disposition.
+- **Close:** the CS, plan, and any CRs **move to `Docs\history\`** (the
+  archive README indexes them), and a traceability line in the activity log
+  records the disposition.
 
 ### The change files
 
@@ -179,11 +189,11 @@ them.
 |---|---|---|
 | `cs###-<branch>.md` | The design + implementation plan for one iteration | `Docs\` while active; moved to `Docs\history\` at close (the archive README indexes it) |
 | `cs###-<branch>-plan.md` | The execution record for one CS | Same |
-| `cr###x-<branch>.md` | A standalone request to a team/repo you don't own (e.g. GTM) | Same — the issued CR is the record of what was asked |
+| `cr###x-<branch>.md` | A standalone request to a team/repo you don't own | Same — the issued CR is the record of what was asked |
 
 A change spanning repos uses the **same branch name in every repo** — the
 branch is the correlation key. Owned peer repos get a **secondary CS**;
-unowned teams get a **CR** (GTM-162 was issued this way).
+unowned teams get a **CR**.
 
 ### How you interact with it
 
@@ -193,8 +203,8 @@ unowned teams get a **CR** (GTM-162 was issued this way).
   one, decisions recorded, until the CS is Final.
 - You review the CR/CS text in the window or in the editor; your answers
   during the grill are the decisions.
-- After merge: the agent posts the completion comment and moves the board
-  task to **In Review** — **Done is always your assignment** on the board.
+- After merge: the agent adds the completion note and moves the board task
+  to **In Review** — **Done is always your assignment** on the board.
 
 ### Buckets and sweeps
 
@@ -207,7 +217,7 @@ proper, the attention list, board writes) is promotion, and promotion is
 your word. A numbered (I-###) or CS-ready idea you ask for generally means
 high priority. At each sweep (weekly default) you and the agent read the
 bucket together: items are sorted to standing buckets ("framework skills &
-profile", "this repo"), promoted to ideas or CSs, dropped, or applied in one
+configuration", "this repo"), promoted to ideas or CSs, dropped, or applied in one
 batched pass. Urgent or broken work skips the bucket and is handled ad hoc
 on your word.
 
@@ -218,15 +228,15 @@ on your word.
 | Phrase | Effect |
 |---|---|
 | `goodbye` | **The close-out keyword.** Complete shutdown immediately — every step, no clarifying question, no interpretation. Other farewell language ("see you Monday", "shut it down") is judged; when the intent is unclear, the agent asks one question rather than guessing. |
-| *(shutdown, any form)* | Pending writes confirmed → the session's own report posted to `inbox\internal\` → lock cleared → a what-remains report (open board items, what resumes next session), plus a reminder to complete your Jira kanban reviews **while the session is live** — a review made after shutdown is invisible to it. |
+| *(shutdown, any form)* | Pending writes confirmed → the session's own report posted to `inbox\internal\` → lock cleared → a what-remains report (open board items, what resumes next session), plus a reminder to complete your board review **while the session is live** so your dispositions are logged with it — or edit `Docs\board.md` afterwards and the next startup logs the changes. |
 | "show my attention list" | Refreshed attention list in the reply. |
 | "spawn a minion/developer on \<repo\>" | The spawn flow (section 3). |
 | "record this: …" | Activity-log entry (include the identifier). |
 | "slow down" / "start one idea, call it X" | Halts any premature CS drafting; records a full idea instead. |
 | "don't do anything except …" | Analysis-only turns: the agent analyzes and records, executes nothing. |
-| "move EAT-#### to Done" | The **only** path to Done — explicit user direction at the moment. Otherwise the agent stops at In Review. |
+| "move T-### to Done" | The agent's **only** path to Done — explicit user direction at the moment (or your own edit of the board). Otherwise the agent stops at In Review. |
 | Brain questions (section 6) | Answered from the vault with citations. |
-| "sync my permissions" / "push my approvals" | The approval sync (section 9) — what this session actually needed is merged into your central config; restart opencode to apply. |
+| "sync my permissions" / "push my approvals" | The approval sync (section 9) — the grants sessions actually needed are merged into your user settings; new sessions pick them up. |
 
 ---
 
@@ -284,8 +294,9 @@ it.
 
 ### How it is fed
 
-At each admin pass's tail, a fire-and-forget **extraction run** (a spawned
-background minion) converts newly processed inbox reports into session
+At each admin pass's tail, a fire-and-forget **extraction run** (a background
+Agent in the master's session, running `Tools\scripts\convert-to-brain.ps1`
+under PowerShell 7) converts newly processed inbox reports into session
 records, analysis reports, and preserved artifacts (the seam + reference
 notes), and refreshes the derived notes and the index. The run never
 commits; the master session commits the vault on `main` (at its next
@@ -295,7 +306,7 @@ unconverted backlog on the next startup report and self-heals.
 ### Interaction hints
 
 - **Just ask.** "What repos do you know?", "what work happened on
-  EAT-####?", "what did we decide about X last week?" The retrieval recipe:
+  T-###?", "what did we decide about X last week?" The retrieval recipe:
   orient on the index, scope by tag or property, read the self-contained
   notes, answer **with citations** to the notes used.
 - **Retrieval is read-only.** Answers never write back; nothing is invented.
@@ -321,8 +332,11 @@ unconverted backlog on the next startup report and self-heals.
 | `Docs\virtual-agent-design.md` | How the framework works inside (skills, decisions). |
 | `Docs\virtual-agent-ideas.md` | The ideas backlog, buckets, and Done records. |
 | `Docs\history\` | The closed-change archive: CSs, plans, and CRs move here at close; `README.md` indexes them; `Tools\scripts\materialize-history.ps1` materializes older history from git on demand. |
-| `Docs\kanban-summary.md` | Derived EA Kanban summary — regenerated, never hand-edited. |
+| `Docs\board.md` | The board — your tasks and their status; the source of truth (section 2). |
 | `Docs\attention-list.md` | What needs *your* attention (section 2). |
+| `Docs\profile-change-log.md` | The ledger of changes the framework makes to configuration outside this repo (`~\.claude\`, `~\.agents\`). |
+| `.claude\skills\` | The repo-local skills (bootstrap, administrator, board, brain). |
+| `Tools\user\` | Canonical user-level skills, personas, and rules; deployed with `Tools\scripts\deploy-user.ps1`. |
 | `logs\activity-log.md` | Append-only record of everything done for you; rotates monthly to `logs\archive\`. |
 | `inbox\internal\` | Framework posts awaiting ingestion (`status: new`) — session summaries, analysis reports, and artifact transport posts; the post's `kind:` header says which. Ingested copies move to `inbox\internal\processed\` and are never rewritten. |
 | `inbox\` root | The drop zone for informal documents — anything with no producer contract; the admin pass reports items awaiting curation, and on your word a curating session routes each arrival: the preserve-first default authors an artifact post (raw content preserved in the brain's `artifacts\` seam with a reference note), or an analysis session ships the set — never pooled. |
@@ -341,57 +355,52 @@ unconverted backlog on the next startup report and self-heals.
   assign Done yourself — or direct it explicitly in the moment.
 - **Posted reports are immutable.** An ingested session summary is never
   rewritten — only its status changes. Corrections become new records.
-- **Derived docs fix themselves.** The board summary and attention list are
-  regenerated from live state; drift is corrected on the next read, not
-  hand-patched.
-- **Approvals don't persist.** Permission grants die with the session — ask
-  for the approval sync (section 9) when the same prompts keep re-appearing.
+- **The attention list fixes itself.** It is regenerated from live state;
+  drift is corrected on the next read, not hand-patched. The board is
+  different — it is the record itself, edited in place.
+- **Approvals stay in their project.** A "don't ask again" grant is saved
+  only for the repo where you gave it — ask for the approval sync
+  (section 9) when the same prompts keep re-appearing across repos.
 - **The framework is skills.** Every behavior described here lives in a
-  skill in this repo (repo-local) or `Tools\user\skills\` (canonical,
-  deployed to `~\.agents\skills\`) — edited via the deploy-and-verify gate,
-  never in the deployed copy.
+  skill in this repo (`.claude\skills\`, repo-local) or `Tools\user\skills\`
+  (canonical, deployed to `~\.claude\skills\`) — edited via the
+  deploy-and-verify gate, never in the deployed copy.
+- **PowerShell 7 is required.** The framework scripts (deploy, verify, the
+  brain converter) run under `pwsh`, not Windows PowerShell 5.1.
 
 ---
 
 ## 9. Session permissions and the approval sync
 
-Permission approvals you give a session **do not persist**: an "allow once"
-grant dies with the session, and an "always allow" grant lives only in that
-running session's memory. Every new session therefore re-asks for the same
-operations. The fix is the **approval sync** — the session promotes what it
-actually needed into your central user config so later sessions, and
-restarts, run without re-approval.
+Claude Code saves a "don't ask again" approval only for the project where
+you gave it (in that repo's `.claude\settings.local.json`), so every other
+repo re-asks for the same operations. The fix is the **approval sync** — the
+session promotes what sessions actually needed into your user settings so
+every repo, and every later session, runs without re-approval.
 
 Ask for it with **"sync my permissions"** (or "push my approvals"). The
 session then:
 
-1. **Collects what prompted.** The bash command patterns the session ran
-   that were not already allowed, plus any outside-workspace paths it read —
-   a record of need, not a wish list. Pipelines are captured **per segment**:
-   a granted command still prompts when piped into an ungranted cmdlet, so
-   the PowerShell plumbing the session actually used (`Select-Object`,
-   `Where-Object`, `ConvertTo-Json`, …) is collected alongside the leading
-   cmdlets.
-2. **Merges, never weakens.** New rules go into
-   `~\.config\opencode\opencode.jsonc` — the global config every project
-   config deep-merges over, so one rule there covers every repo. Bash
-   `allow` entries are inserted **after the `"*": "ask"` catch-all but
-   before the redirect ask rules** (the last matching rule wins, so
-   ordering decides; appending at the end would silently override the
-   redirect and destructive-command asks). Outside-workspace reads become
-   `external_directory` path globs, scoped to the subtrees actually used —
-   never a credential-bearing tree in full (auth material lives in
-   `~\.local\share\opencode\`).
+1. **Collects what prompted.** The `permissions.allow` entries your projects'
+   local settings accumulated, plus any tool patterns the session was asked
+   about — a record of need, not a wish list.
+2. **Merges, never weakens.** New rules go into `~\.claude\settings.json`
+   (user scope — project and local settings merge over it), in Claude Code's
+   rule syntax (`Bash(git status:*)`, `PowerShell(Get-ChildItem:*)`,
+   `Read(…)`), using the narrowest prefix that covers the observed use.
+   Folders outside the working repo go in `permissions.additionalDirectories`
+   — never a credential-bearing path.
 3. **Keeps the gates.** Write commands (`New-Item`, `Set-Content`,
-   `Out-File`) and Jira writes stay `ask` unless you explicitly direct
-   otherwise; `ForEach-Object` stays `ask` (it executes arbitrary script
-   blocks). No existing `ask`/`deny` rule is ever converted to `allow`.
-4. **Preserves the file.** `$schema`, every existing rule, and the JSONC
-   comments all survive the merge.
-5. **Validates and reports.** The merged file is re-parsed and asserted
-   (the catch-all still first and still `ask`; the redirect asks still
-   follow the allows; nothing excluded became `allow`), then the receipt
-   names what was added and where it was inserted. The sync is logged in
-   the activity log like any other action.
-6. **Restart to apply.** Config is read once at startup — quit and restart
-   opencode for the new rules to take effect.
+   `Out-File`) stay prompted unless you explicitly direct otherwise;
+   `ForEach-Object` stays prompted (it executes arbitrary script blocks). No
+   existing `ask`/`deny` rule is ever converted to `allow`.
+4. **Preserves the file.** Every existing key (theme, update channel,
+   hooks) survives the merge.
+5. **Validates and reports.** The merged file is re-parsed and asserted,
+   then the receipt names what was added. The sync is logged in the activity
+   log and the configuration ledger like any other action. New sessions pick
+   up the change.
+
+Claude Code's auto mode may refuse an agent's write to the permission
+settings as a self-grant; when it does, the session gives you the exact
+JSON to add yourself.

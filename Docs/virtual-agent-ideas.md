@@ -23,7 +23,7 @@ consolidated five items into I-013)
 
 *(empty)*
 
-### Framework skills & profile
+### Framework skills & configuration
 
 *(empty)*
 
@@ -87,11 +87,22 @@ launch records already live in the activity log) stays the safety net for
 all three.
 
 **The id-stamping upgrade (added 2026-11-24):** the wrapper machinery also
-captures the launched session's opencode id — the new `ses_*` file appearing
-under `~\.local\share\opencode\storage\session_diff\` at spawn — and stamps
-it into the launch prompt, upgrading the session label with the true id when
-it exists (the label discipline in `virtual-session-collector` is the
-baseline; the true id is the upgrade).
+captures the launched session's id and stamps it into the launch prompt,
+upgrading the session label with the true id when it exists (the label
+discipline in `virtual-session-collector` is the baseline; the true id is
+the upgrade). As written this captured the opencode `ses_*` file; after the
+migration the Claude Code equivalent is the session's transcript under
+`~\.claude\projects\<project>\` or a launch with an explicit `--session-id`.
+
+**Migration note (2026-11-27, design D27):** the design is runtime-neutral
+and stands, but its mechanisms were written for opencode. Case 1's subject —
+the background extraction run — is now a background Agent inside the
+master's session, which reports its own completion; there is no window to
+close and no wrapper needed for it. Case 1 still applies to any future
+window-less minion launched as a separate process (`claude -p`, which exits
+by itself when its task ends). Cases 2 and 3 carry over unchanged. Open
+question 3 is re-framed accordingly; the grill should re-test the whole
+design against Claude Code before a CS.
 
 **Open questions** (the grill agenda):
 
@@ -101,8 +112,10 @@ baseline; the true id is the upgrade).
    resolves (strict) vs close-out with exceptions listed (proposed default:
    permissive-with-exceptions — a blocked close-out recreates the
    missing-close-out failure in new clothing).
-3. Case 1's self-exit — the wrapper-sentinel (implementable now) vs waiting
-   on an opencode-native exit path.
+3. Case 1's self-exit — the background Agent and `claude -p` both end on
+   their own, so the open part is detection: how the master notices a run
+   that ended without posting its close-out (the wrapper-sentinel was the
+   opencode-era answer).
 4. The reconciliation's exact shape — how the master's pass compares
    runs-fired against close-outs-received and where the result surfaces.
 
@@ -115,59 +128,11 @@ execution contract (the run's delivery and self-termination), and
 `virtual-session-collector` (the close-out contract gains the checklist
 audit).
 
-## I-011 — AshleyCode 0.3.7 upgrade: opt-in PAT tokens and resource reconciliation
-
-**Open** — AshleyCode 0.3.7 ships opt-in PAT token support (very beta); the
-upgrade may create a situation where the framework's AshleyCode resources
-need reconciliation or deletion (user direction, 2026-11-20).
-
-**The release** (user-provided notes, 2026-11-20):
-
-- **Upgrade path:** close all AshleyCode instances, then run `ashleycode
-  upgrade`. No visible changes out of the gate — PAT support is **opt-in**;
-  skip it if not wanted on the bleeding edge.
-- **The feature:** mint a PAT that can be **stored as the machine default**
-  (everything on the machine uses it, up to the TTL, max 720 days) or
-  **not stored** (prints once — save it yourself, carry it in
-  `ASHLEY_PAT=[token]` as needed for automation).
-- **Commands:**
-  `ashleycode key create --label my-laptop --scopes gateway:alias/fast,mcp:tools --ttl-days 720`
-  (add `--store` to store and make default on the current machine);
-  `ashleycode key list`; `ashleycode key revoke [keyid]`.
-- **Revocation:** a revoked key loses access within ~1 hour (internal
-  gateway cache).
-
-**The reconciliation question** (the user's stated concern):
-
-- The framework holds scattered AshleyCode resources the PAT model may
-  touch: the auth posture (`ashleycode auth exec` wrapping every session
-  launch), the env-carried credentials (`ASHLEY_AI_KEY`,
-  `ASHLEY_GATEWAY_URL`, `ASHLEY_STANDARDS_TOKEN` for the standards MCP
-  server's `mcp:tools` scope, `JIRA_API_TOKEN`), and the config surfaces
-  that carry them (opencode.jsonc, the launcher functions, the skills'
-  documentation of those variables).
-- Notable alignment: the release's example scopes
-  (`gateway:alias/fast,mcp:tools`) are exactly the framework's two live
-  credential uses — one PAT may subsume both the AI gateway key and the
-  standards-server token.
-- **Open questions:** what reconciliation/deletion the opt-in implies for
-  each resource (replace the env vars, keep them as fallback, revoke and
-  re-mint?); whether and when to opt in at all (beta); whether the upgrade
-  itself disturbs the profile or home resources beyond auth — I-002/I-006
-  history says assume a rebuild/upgrade can revert local deltas, so the
-  ledger check rides the upgrade.
-
-- **Affects:** the auth posture in every launcher (`ashleycode auth exec`),
-  the environment contract (the variables above), the standards-MCP
-  connection (AGENTS.md §5), possibly the profile/home resources if the
-  upgrade reshapes them; no board task (idea-stage work, seeded to Jira
-  when actioned).
-
 ## Candidates
 
 *(Empty — candidates land here named and unnumbered, scratch-grade; a
 candidate graduates to `## I-###` when the user assigns it to a CS.
-Grandfathered numbered ideas without a CS (I-019, I-011) stay in the open
+Grandfathered numbered ideas without a CS (I-019) stay in the open
 list above under the old regime — the two populations are side by side by
 design, cs015.)*
 
@@ -1108,3 +1073,55 @@ close-out's only further act was the structural placement.
   already exist. The brain the user tests must be the corrected one.
 
 ## Dropped
+
+## I-011 — AshleyCode 0.3.7 upgrade: opt-in PAT tokens and resource reconciliation
+
+**Dropped 2026-11-27** — AshleyCode does not exist in the migrated
+environment (design D27); the upgrade and its credential reconciliation have
+nothing to act on. The original capture follows.
+
+**Originally open** — AshleyCode 0.3.7 ships opt-in PAT token support (very
+beta); the upgrade may create a situation where the framework's AshleyCode resources
+need reconciliation or deletion (user direction, 2026-11-20).
+
+**The release** (user-provided notes, 2026-11-20):
+
+- **Upgrade path:** close all AshleyCode instances, then run `ashleycode
+  upgrade`. No visible changes out of the gate — PAT support is **opt-in**;
+  skip it if not wanted on the bleeding edge.
+- **The feature:** mint a PAT that can be **stored as the machine default**
+  (everything on the machine uses it, up to the TTL, max 720 days) or
+  **not stored** (prints once — save it yourself, carry it in
+  `ASHLEY_PAT=[token]` as needed for automation).
+- **Commands:**
+  `ashleycode key create --label my-laptop --scopes gateway:alias/fast,mcp:tools --ttl-days 720`
+  (add `--store` to store and make default on the current machine);
+  `ashleycode key list`; `ashleycode key revoke [keyid]`.
+- **Revocation:** a revoked key loses access within ~1 hour (internal
+  gateway cache).
+
+**The reconciliation question** (the user's stated concern):
+
+- The framework holds scattered AshleyCode resources the PAT model may
+  touch: the auth posture (`ashleycode auth exec` wrapping every session
+  launch), the env-carried credentials (`ASHLEY_AI_KEY`,
+  `ASHLEY_GATEWAY_URL`, `ASHLEY_STANDARDS_TOKEN` for the standards MCP
+  server's `mcp:tools` scope, `JIRA_API_TOKEN`), and the config surfaces
+  that carry them (opencode.jsonc, the launcher functions, the skills'
+  documentation of those variables).
+- Notable alignment: the release's example scopes
+  (`gateway:alias/fast,mcp:tools`) are exactly the framework's two live
+  credential uses — one PAT may subsume both the AI gateway key and the
+  standards-server token.
+- **Open questions:** what reconciliation/deletion the opt-in implies for
+  each resource (replace the env vars, keep them as fallback, revoke and
+  re-mint?); whether and when to opt in at all (beta); whether the upgrade
+  itself disturbs the profile or home resources beyond auth — I-002/I-006
+  history says assume a rebuild/upgrade can revert local deltas, so the
+  ledger check rides the upgrade.
+
+- **Affects:** the auth posture in every launcher (`ashleycode auth exec`),
+  the environment contract (the variables above), the standards-MCP
+  connection (AGENTS.md §5), possibly the profile/home resources if the
+  upgrade reshapes them; no board task (idea-stage work, seeded to Jira
+  when actioned).

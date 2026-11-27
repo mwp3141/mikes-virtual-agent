@@ -4,29 +4,31 @@ Current-state technical design for the virtual agent framework.
 
 ## Overview
 
-The virtual agent is a single dedicated opencode session — plus the family of
-session-variant skills it runs and spawns — that serves as the user's primary
-interaction point for work management. It owns the EA Kanban (Jira project
-EAT, board 5280), ingests session summaries through an inbox, maintains the
-activity log, and spawns minion sessions from a framework-owned agent roster
-for work in project repositories. Everything is authored as skills; this
-repository holds their canonical copies and the process documents.
+The virtual agent is a single dedicated Claude Code session — plus the family
+of session-variant skills it runs and spawns — that serves as the user's
+primary interaction point for work management. It owns the local markdown
+board (`Docs\board.md`), ingests session summaries through an inbox,
+maintains the activity log, feeds the second brain, and spawns minion
+sessions from a framework-owned agent roster for work in project
+repositories. Everything is authored as skills; this repository holds their
+canonical copies and the process documents. The framework runs in an
+isolated environment since the 2026-11-27 migration from AshleyCode
+(opencode) and Jira (D27).
 
 ## Scope
 
 - **In scope:** the session lifecycle, admin workflows, board mechanics, and
   SDLC methodology skills; the `Tools\user\` collections that hold the
-  framework's canonical copies (skills, agents, rules); this repository's
-  process documents (README, design, ideas,
-  change specs).
-- **Out of scope:** the managed opencode profile's contents
-  (`~\.config\opencode\` — CI-generated; local deltas are ledgered, and the
-  `jira-updates` delta is protected by its framework-owned canonical in
-  `Tools\user\skills\`); project repositories under
-  development (worked through their own sessions); the `basic-*` skills
-  (their rewrite to this methodology is gated on the opencode-configuration
-  inventory — satisfied 2026-11-18 by the preserved profile archive;
-  I-002 superseded).
+  framework's canonical copies (skills, agents, rules); their deployments to
+  `~\.claude\skills\` and `~\.agents\`; this repository's process documents
+  (README, guide, design, ideas, change specs).
+- **Out of scope:** Claude Code's own configuration beyond the framework's
+  deltas (`~\.claude\settings.json` and `~\.claude\CLAUDE.md` — changes the
+  framework makes there are ledgered in `Docs\profile-change-log.md`);
+  project repositories under development (worked through their own
+  sessions); the user-personal `basic-docs` / `basic-sdlc` / `grill-me`
+  skills in `~\.claude\skills\`, which predate the migration and are not
+  framework-owned.
 
 ## Architecture / internals
 
@@ -34,10 +36,12 @@ repository holds their canonical copies and the process documents.
 
 One virtual agent session at a time, enforced by
 `.state\session-lock.json` (24-hour staleness default). The session runs only
-in this repository and is launched with `ashleycode auth exec -- opencode
---prompt "Load the virtual-agent-bootstrap skill."`. Sub-agent variants
-launch the same way from the repository they work in: their own new window —
-one agent per window (placement policy 2026-11-19).
+in this repository and is launched with `claude "Load the
+virtual-agent-bootstrap skill."` (the `Virtual-Agent-Bootstrap` profile
+function). Minions launch with `claude` from the repository they work in,
+under `pwsh`: their own new window — one agent per window (placement policy
+2026-11-19). Background work the master offloads without a window (the
+extraction run) runs as a background Agent in the master's session.
 
 ### Admin loop (virtual-administrator)
 
@@ -48,12 +52,18 @@ Standing maintenance alongside any user task:
   `status: ingested`, and archived to `inbox\internal\processed\`.
 - **Activity log** — `logs\activity-log.md`, append-only, newest first,
   rotated monthly to `logs\archive\`.
-- **Kanban upkeep** — orchestration only; board mechanics belong to
-  `jira-kanban-manager` (board 5280, lifecycle To Do → In Progress →
-  In Review → Done, agent promotes to In Review, Done is the user's
-  assignment; derived summary in `Docs\kanban-summary.md`).
-- **Profile-changes ledger** — `Docs\profile-change-log.md`,
-  the append-only record of local deltas to the CI-generated profile.
+- **Board upkeep** — orchestration only; board mechanics belong to
+  `board-manager` (`Docs\board.md` is the source of truth; `T-###` keys;
+  lifecycle Up Next → In Progress → In Review → Done with Blocked as a side
+  state; the agent promotes to In Review, Done is the user's assignment;
+  dated notes replace board comments).
+- **Attention list** — `Docs\attention-list.md`, derived from the board and
+  session outcomes: what awaits the user's review, decision, or action.
+- **Configuration ledger** — `Docs\profile-change-log.md`, the append-only
+  record of changes to user-level configuration outside this repository
+  (`~\.claude\`, `~\.agents\`).
+- **Vault commits** — the master commits extraction-run changes to `brain\`
+  at its admin passes (the run never commits — cs007 D14).
 
 ### Session flow
 
@@ -97,7 +107,7 @@ with the selection injected in the launch prompt.
 | 3 | Plan | `writing-plans` — the plan spawns at CS Final on the user's accepted-to-proceed (the gate between Final and plan, D25) |
 | 4 | Execute | `test-driven-development` + `subagent-driven-development` or `executing-plans` |
 | 5 | Finish | `finishing-a-development-branch` |
-| 6 | Close | the CS merge — fold decisions into current-state docs, mark the idea Done, delete the CS and plan with the traceability line in the activity log (cs006 D11) |
+| 6 | Close | the CS merge — fold decisions into current-state docs, mark the idea Done, move the CS and plan to `Docs\history\` with the traceability line in the activity log (cs016 D5, amending cs006 D11) |
 
 The CS is the design, coordination, and closure record; the plan (spawned at
 CS Final on the user's accepted-to-proceed — the gate between Final and plan,
@@ -105,8 +115,8 @@ D25) is the executable record. Ideas move through the five-value lifecycle
 (Open / In progress / Done / Implemented / Dropped — D25), and the CS's
 **Sources:** section declares its intake linkage (N:1 and 0:1, CS-side).
 External asks become standalone change
-requests (`cr###x-<branch>.md`). Ideas are seeded to the EA Kanban as Jira
-tickets that reference the idea or its CS.
+requests (`cr###x-<branch>.md`). Actionable work from ideas is seeded to the
+board as tasks that reference the idea or its CS.
 
 ## Decisions and rationale
 
@@ -120,19 +130,19 @@ tickets that reference the idea or its CS.
 | D6 — Documentation tooling | Current-state docs are maintained incrementally through CS merges; wholesale generation (docs-architect) is out of process in converted repos. | Preserves sweep-don't-patch and doc-accuracy doctrine. |
 | D7 — Changelog | CSs and their plans are the history; changelog files are not maintained in converted repos. | Resolves the direct conflict with the history doctrine. |
 | D8 — First-pass boundary | cs001 changed repository resources only; user-level basic skills and managed-profile resources waited for the opencode-configuration inventory — satisfied 2026-11-18 by the preserved profile archive (I-002 superseded; cs003 then moved the framework's live dependencies out of the profile). | Unversioned resources must be inventoried before they are edited; repo changes are git-reversible. |
-| D9 — Methodology home | The methodology is a skill pair (cs005): canonical `Tools\user\skills\portable-sdlc\SKILL.md` (the six-stage process) with the document standard `Tools\user\skills\portable-docs\SKILL.md`, both deployed to `~\.agents\skills\`. The interim `Docs\virtual-agent-sdlc.md` was retired. | A skill triggers in every owned repo without a machine-specific path; in-repo and versioned. |
+| D9 — Methodology home | The methodology is a skill pair (cs005): canonical `Tools\user\skills\portable-sdlc\SKILL.md` (the six-stage process) with the document standard `Tools\user\skills\portable-docs\SKILL.md`, both deployed to `~\.agents\skills\`. The interim `Docs\virtual-agent-sdlc.md` was retired. | A skill triggers in every owned repo without a machine-specific path; in-repo and versioned. **[Deployed to `~\.claude\skills\` since D27.]** |
 | D10 — Formal design review | `multi-agent-brainstorming` is stage two's formal-review option for high-stakes or cross-repo designs; grill-me remains normal CS iteration. | Keeps normal iteration light. |
-| D11 — What lives where | Ideas are improvements to the product that owns the repo; actionable work is seeded to the EA Kanban referencing the idea or CS. Product docs in `Docs\`; derived operational state (`kanban-summary.md`) regenerated, never hand-edited; transport/audit/runtime in `inbox\`, `logs\`, `.state\`. | Stops the lowest-friction write location from absorbing work items; keeps design with the product and execution on the board. |
+| D11 — What lives where | Ideas are improvements to the product that owns the repo; actionable work is seeded to the EA Kanban referencing the idea or CS. Product docs in `Docs\`; derived operational state (`kanban-summary.md`) regenerated, never hand-edited; transport/audit/runtime in `inbox\`, `logs\`, `.state\`. | Stops the lowest-friction write location from absorbing work items; keeps design with the product and execution on the board. **[Amended by D27: the EA Kanban is now the local board `Docs\board.md` (source of truth, not derived); `kanban-summary.md` retired.]** |
 | D12 — Minion sessions | One universal `virtual-minion-bootstrap` binds spawned sessions; the master selects the agent from the framework roster and injects the selection in the launch prompt; the minion assumes the persona, works under the framework's session-lifecycle requirements (no session lock; board writes attach to board tasks through the invoking session), and delivers through `virtual-session-collector`. cs003 retired the two domain bootstraps (`virtual-developer-bootstrap`, `virtual-subagent-bootstrap`); domain behavior lives in the agent layer. | Selection at the layer with context; one bootstrap every future agent reuses; validated live on `gtm-customs-efiling` (cs003, 2026-11-18). |
-| D13 — Skill placement and the profile end state (cs004) | Placement doctrine: framework canonical = cross-variant workflow capability; domain- or product-specific knowledge = user-personal (home only, no canonical — `grill-me`, the class's sole member since cs005); repo-specific guidance = repo-local. Externality doctrine: organization-specific knowledge delegates to the `ashley-standards` corpus channel when it adequately serves the need; general craft always keeps a local skill, and the local skill is the artifact that gets improved. End state: the profile `skills\` folder is zero by design — a rebuild generates zero skills; the profile carries no live skill dependency. | Correct placement prevents the misplacement class the 2026-11-19 audit measured; the two-case externality doctrine (user, 2026-11-19) bounds the offline risk (case-1 loss = cannot verify compliance, warn-and-continue); the normalization contract and migration checklist live in `writing-skills`, verified by `Tools\scripts\verify-skills.ps1`. |
+| D13 — Skill placement and the profile end state (cs004) | Placement doctrine: framework canonical = cross-variant workflow capability; domain- or product-specific knowledge = user-personal (home only, no canonical — `grill-me`, the class's sole member since cs005); repo-specific guidance = repo-local. Externality doctrine: organization-specific knowledge delegates to the `ashley-standards` corpus channel when it adequately serves the need; general craft always keeps a local skill, and the local skill is the artifact that gets improved. End state: the profile `skills\` folder is zero by design — a rebuild generates zero skills; the profile carries no live skill dependency. | Correct placement prevents the misplacement class the 2026-11-19 audit measured; the two-case externality doctrine (user, 2026-11-19) bounds the offline risk (case-1 loss = cannot verify compliance, warn-and-continue); the normalization contract and migration checklist live in `writing-skills`, verified by `Tools\scripts\verify-skills.ps1`. **[The profile and the `ashley-standards` channel do not exist in the migrated environment (D27); the placement doctrine stands, with the home now `~\.claude\skills\`.]** |
 | D14 — The portable pair (cs005) | `portable-docs` (the document standard of record) and `portable-sdlc` (the six-stage methodology of record) replaced `basic-docs` and `virtual-agent-sdlc` — recreated, not rewritten: the change-file story integrated as one pipeline narrative (ideas → CS → plan → CR, the plan-document standard moved in from `writing-plans`), the applicability block making the owned-repo boundary explicit (unowned repos are read-only inputs; changes asked through standalone CRs), the stage cross-reference map with bidirectional framework-role lines across the 16 mapped skills, and the current-practice doctrine (the methodology describes today's practice; migrated skills never drive process creation). The old skills were deleted at merge with no preservation copies (user direction, 2026-11-19: neither came from the opencode profile corpus). | The old names said where the skills ran, not what they are; the plan conventions were scattered across three skills against the stated-once rule; the recreation absorbed the alignment audit's repairs instead of editing a day-old skill. |
 | D15 — The second brain (cs006) | The knowledge layer is a standalone Obsidian vault at `brain\` in this repo, flat, classified solely by a dual-duty tag taxonomy (`#session-record`, `#workspace`, the nested `#ea/repo` family, `#reference` with optional `#list`, `#research-report` reserved); one repo-local `second-brain` skill carries the whole vault concern and is the sole mechanism-writer (the extractor stream, fired fire-and-forget at the ingestion pass's tail and at startup backlog); minions are read-only; retrieval is a documented convention (algorithm-class, no MCP surface); the backfill converted only the session reports — change files stay in source control, and `Docs\history\` retired with the delete-plus-traceability-line close disposition. The capture stack (`engineering-knowledge-capture`, `opencode-session-export`) was deleted outright; canonicals 28 → 26. | The scale-shifting rule assumes a retrieve-on-demand layer; the owner browses by tags in Obsidian (the dual-duty taxonomy, not folders); workspace entities keyed on repos guarantee mapping to any credible ecosystem model (repos are the join key); the one-writer doctrine is the least brittle shape; git already is the change record. **[Taxonomy superseded by D23 (cs013): `#list` and the `#reference` family retired, `#analysis-report` standalone, `#artifact-summary` added.]** **[The history clause is amended by D26 (cs016): the close disposition is now move-and-index — `Docs\history\` reinstated as the browsing archive.]** |
-| D16 — The second-brain repairs (cs007) | The vault's records split into two classes: **workspace notes** (`<name>.md`, `#workspace`) carry generic-folder information — path, kind, derived launch history, session count, a derived Recent-sessions list (5 aliased wikilinks with titles), and the `repo:` link when one exists — and stay fully functional standalone; **repo notes** (`repo-<name>.md`, `#ea/repo`) are the EA entity records, **identity-gated on the remote** (a repo record exists only when a remote anchors it — the objectivity requirement), generated-snapshot bodies whose curated Relationships content survives regeneration, schema defined by the `enterprise-architect` skill. Cross-references are frontmatter wikilink properties within the vault (bodies stay self-contained); board keys are mined (`EAT-####`) onto session records and repo-note aggregates; the inbox `status` property no longer leaks into knowledge records; the extraction run never commits — the master session commits the vault on main at its passes; the vault was wiped and regenerated under the corrected contract (the backfill precedent). | User decisions 2026-11-20: remote-anchored identity (objectivity), the EA-snapshot repo shape, the schema owned by the enterprise-architect skill, master-owned commits; brain-test feedback produced the Recent-sessions window (D19 in the CS) and confirmed properties-only links. |
-| D17 — The first sweep (cs008) | The first bucket sweep's five items landed as one batch: the **static agent registry** (`registry.md` — one declared surface carrying existence, category, exclusions, and forward-declared profile selections; both spawn menus present from it, no folder scan; the gate pairwise-checks rows against agent files); the **generic-analyst** persona (category `Analysis`, profile `research` — the out-of-band discussion/analysis agent, nothing changed, minimal input context); the **second-brain link fix** (the update-path serializer quotes link-valued frontmatter values and normalizes leading blank lines — the harness surfaced a second defect, unbounded blank-line growth per update pass, fixed in the same change; the create path's shape is now the round-trip invariant); the **Jira transition path** recorded in `jira-kanban-manager` §4 (Blocked → `blocker fixed` → Up Next → `Launch` → In Progress); the **CRLF cleanup** (seven home copies byte-copied from LF canonical, raw hashes match) with the **byte-copy deploy rule** in the deployment disciplines. The registry's Profile column forward-declares the design thread's session-profiles (work/research/master) without building the mechanism. | The sweep applies its batch as one unit (the I-009 posture); discovery-to-declaration removes token spend and drift risk ("agents declare; concerns define" — the design thread); the quote defect had silenced the workspace→repo graph edges since the D19 rewrite (8dfdb11); byte-copy deployment kills the CRLF drift's root cause rather than its symptom. |
-| D18 — The repo relocation (cs009) | The host repository moves to GitHub — `https://github.com/afi-sandbox/mpennell-virtual-agent`, private (confirmed by evidence: the anonymous GitHub API 404) — and the working copy relocates from `source\projects\` to `source\repos\`: the **work-then-move sequencing** (all work at the old path; the physical move is the user's manual procedure after both sessions end — process handles hold the directory — with the profile launcher function repointed ahead of it and `myagent` not run until the move lands); the **reference sweep's inventory** (the README launcher, `virtual-agent-bootstrap` §1 binding + §5 launchers, the home-deployed `virtual-minion-bootstrap` vault location, `virtual-session-collector` paths including the two escaped permission forms, the shell-profile function; home deploys byte-copied and hash-verified; deliberate survivals: the converter's dual-root probe, the archive repo's path, historical records); the **converter path rule** (`Update-WorkspaceComputed` refreshes the workspace note's `path:` frontmatter property and body Path line for locally-present workspaces at every run; the empty-path remote-machine case preserved); direct-to-main commits stay (no PR flow, no branch protection); the `second-brain` branch deletes before the first push so the remote's initial state is the closed repo. | The move relocates the repo out from under the running sessions, so the machine-local procedure separates cleanly from the git work; the brain's live local-only identity case closes when origin exists and the next extraction run creates the repo note (the I-010 analysis's standing example); the path rule makes workspace notes self-heal instead of carrying a stale `path:` after the move. |
+| D16 — The second-brain repairs (cs007) | The vault's records split into two classes: **workspace notes** (`<name>.md`, `#workspace`) carry generic-folder information — path, kind, derived launch history, session count, a derived Recent-sessions list (5 aliased wikilinks with titles), and the `repo:` link when one exists — and stay fully functional standalone; **repo notes** (`repo-<name>.md`, `#ea/repo`) are the EA entity records, **identity-gated on the remote** (a repo record exists only when a remote anchors it — the objectivity requirement), generated-snapshot bodies whose curated Relationships content survives regeneration, schema defined by the `enterprise-architect` skill. Cross-references are frontmatter wikilink properties within the vault (bodies stay self-contained); board keys are mined (`EAT-####`) onto session records and repo-note aggregates; the inbox `status` property no longer leaks into knowledge records; the extraction run never commits — the master session commits the vault on main at its passes; the vault was wiped and regenerated under the corrected contract (the backfill precedent). | User decisions 2026-11-20: remote-anchored identity (objectivity), the EA-snapshot repo shape, the schema owned by the enterprise-architect skill, master-owned commits; brain-test feedback produced the Recent-sessions window (D19 in the CS) and confirmed properties-only links. **[Board keys mined are `T-###` since D27.]** |
+| D17 — The first sweep (cs008) | The first bucket sweep's five items landed as one batch: the **static agent registry** (`registry.md` — one declared surface carrying existence, category, exclusions, and forward-declared profile selections; both spawn menus present from it, no folder scan; the gate pairwise-checks rows against agent files); the **generic-analyst** persona (category `Analysis`, profile `research` — the out-of-band discussion/analysis agent, nothing changed, minimal input context); the **second-brain link fix** (the update-path serializer quotes link-valued frontmatter values and normalizes leading blank lines — the harness surfaced a second defect, unbounded blank-line growth per update pass, fixed in the same change; the create path's shape is now the round-trip invariant); the **Jira transition path** recorded in `jira-kanban-manager` §4 (Blocked → `blocker fixed` → Up Next → `Launch` → In Progress); the **CRLF cleanup** (seven home copies byte-copied from LF canonical, raw hashes match) with the **byte-copy deploy rule** in the deployment disciplines. The registry's Profile column forward-declares the design thread's session-profiles (work/research/master) without building the mechanism. | The sweep applies its batch as one unit (the I-009 posture); discovery-to-declaration removes token spend and drift risk ("agents declare; concerns define" — the design thread); the quote defect had silenced the workspace→repo graph edges since the D19 rewrite (8dfdb11); byte-copy deployment kills the CRLF drift's root cause rather than its symptom. **[The Jira transition path retired with Jira (D27); the local board has no workflow engine.]** |
+| D18 — The repo relocation (cs009) | The host repository moves to GitHub — `https://github.com/afi-sandbox/mpennell-virtual-agent`, private (confirmed by evidence: the anonymous GitHub API 404) — and the working copy relocates from `source\projects\` to `source\repos\`: the **work-then-move sequencing** (all work at the old path; the physical move is the user's manual procedure after both sessions end — process handles hold the directory — with the profile launcher function repointed ahead of it and `myagent` not run until the move lands); the **reference sweep's inventory** (the README launcher, `virtual-agent-bootstrap` §1 binding + §5 launchers, the home-deployed `virtual-minion-bootstrap` vault location, `virtual-session-collector` paths including the two escaped permission forms, the shell-profile function; home deploys byte-copied and hash-verified; deliberate survivals: the converter's dual-root probe, the archive repo's path, historical records); the **converter path rule** (`Update-WorkspaceComputed` refreshes the workspace note's `path:` frontmatter property and body Path line for locally-present workspaces at every run; the empty-path remote-machine case preserved); direct-to-main commits stay (no PR flow, no branch protection); the `second-brain` branch deletes before the first push so the remote's initial state is the closed repo. | The move relocates the repo out from under the running sessions, so the machine-local procedure separates cleanly from the git work; the brain's live local-only identity case closes when origin exists and the next extraction run creates the repo note (the I-010 analysis's standing example); the path rule makes workspace notes self-heal instead of carrying a stale `path:` after the move. **[Superseded in location by D27: the repo is `mwp3141/mikes-virtual-agent` at `C:\Users\mwp31\source\repos\mikes-virtual-agent`.]** |
 | D19 — The analysis report, the reference family, the locationless workspace (cs010) | The analysis session's refined output becomes a record class: **analysis reports** (`#reference/analysis-report`, plus `#list` when list-form) are authored once at the analysis close (the optionality criterion: bounded, decision-relevant output), live-reviewed in the analyst's window, posted as **artifact posts**, and converted write-once by the extraction run — **immutable thereafter**, no update path; `question:` groups a re-analysis series, supersession deferred until a second instance exists. The collector's contract gains the `kind:` router of record inside the **one `internal` producer lane** (folders key on producer contracts, never on post kinds or taxonomy); the inbox root is the **informal drop zone** (no auto-curation; the admin pass reports items awaiting curation). The document-kind side activates as the **`#reference` family** (`#reference/analysis-report`, `#reference/unfiled` catch-all; the bare prefix never a tag; `#research-report` retired unproduced), and the naming doctrine's first application renames `#ea/repo` → `#ea-entity/repo` — zero manual vault edits, the converter regenerates the generated classes. The **locationless workspace** (`locationless.md`, one shared, kind set by the binding, no path, no repo link) binds question-only work by the relevance rule instead of run-location; the no-location spawn option appears on **every spawn** and is decoupled from the artifact duty — the analyst persona alone carries artifact-at-close, declared pointer-not-copy per the flat-contract doctrine (the second-brain skill defines, the collector transports). The analyst's "nothing changes" posture gains two authorized writes: the artifact post and scratch inside its own `temp\<session-ref>\` subfolder (gitignored, host-repo-homed, no cleanup machinery). The conversion mechanics are harness-tested (`Tools\scripts\test-convert-to-brain.ps1`, 47 assertions). | The user grill, 2026-11-22: the one-producer-lane inbox with header discrimination; the flat model applied to contracts (declared once, defined once, transported once); the rename rides with the doctrine that begat it; the partial workspace redefinition (a total one would invent data — session records are never rewritten); the relevance binding rule; one shared locationless note; the option universal, binding decoupled from the artifact; the temp scratch space. **[Taxonomy and drop-zone routing superseded by D23 (cs013): the `#reference` family dissolved, `#list` retired, the drop zone routes preserve-first (artifact path or analysis session) — never pooled.]** |
 
-| D20 — The repo-analysis skill (cs011) | The standardized repo-analysis run lives in **one home-deployed skill** (`Tools\user\skills\repo-analysis\`, canonical + home deploy) carrying both sides of the flow in one contract: the **master side** locates-or-clones (the standard path `C:\Users\mpennell\source\repos\<repo-name>`; a locally-present target is reused as-is — never pulled, never mutated; the clone-then-bind flow overrides the §5 location ask) and spawns the `generic-analyst` minion with the run's investigative question(s); the **analyst side** is the **standardized baseline** — three fixed areas every run covers: the condensed GitHub-maintained profile (REST `GET /repos/{owner}/{repo}` + languages; auth via `GITHUB_TOKEN`/`GH_TOKEN` then `git credential fill`, graceful degradation without a token; a condensed field set recorded in the skill), the deployment environment, and the external dependencies (sources: the clone's own declarations — package, container/orchestrator, CI/CD, and IaC manifests — plus the user; unknowns marked as limitations) — pursued alongside the investigative questions, and composed in **one analysis-report artifact**: `findings` opens with a standardized `Baseline` subsection (fixed heading, fixed order), the cs010 class contract unamended, the repo note untouched (mechanism-generated; the authored/generated boundary holds). Runs are on-demand, user-initiated; re-runs produce new reports grouped by `question:` (no supersession machinery); the `generic-analyst` persona unchanged (its artifact-at-close duty already covers the output). | The user grill, 2026-11-23 (all seven open questions resolved in-window): one skill, two roles — home-deployed because the analyst's cwd is the clone, where repo-local skills don't load; the baseline lives in the skill (the analyst is the only consumer — the escalation doctrine governs any future data-file split); sections of one report beat splitting baseline into the repo note (the converter cannot author); the registration rides existing machinery (memory master-side, workspace/repo notes at the next extraction run). **First live use 2026-11-23:** `afi-internal/gtm-customs-api` — clone-then-bind, the analyst's baseline+cr002a artifact, and the four record classes verified in the vault (the workspace, session-record, analysis-report, and repo notes materialized with resolved graph joins; the user's Obsidian receipt). |
+| D20 — The repo-analysis skill (cs011) | The standardized repo-analysis run lives in **one home-deployed skill** (`Tools\user\skills\repo-analysis\`, canonical + home deploy) carrying both sides of the flow in one contract: the **master side** locates-or-clones (the standard path `C:\Users\mpennell\source\repos\<repo-name>`, now `C:\Users\mwp31\source\repos\<repo-name>` per D27; a locally-present target is reused as-is — never pulled, never mutated; the clone-then-bind flow overrides the §5 location ask) and spawns the `generic-analyst` minion with the run's investigative question(s); the **analyst side** is the **standardized baseline** — three fixed areas every run covers: the condensed GitHub-maintained profile (REST `GET /repos/{owner}/{repo}` + languages; auth via `GITHUB_TOKEN`/`GH_TOKEN` then `git credential fill`, graceful degradation without a token; a condensed field set recorded in the skill), the deployment environment, and the external dependencies (sources: the clone's own declarations — package, container/orchestrator, CI/CD, and IaC manifests — plus the user; unknowns marked as limitations) — pursued alongside the investigative questions, and composed in **one analysis-report artifact**: `findings` opens with a standardized `Baseline` subsection (fixed heading, fixed order), the cs010 class contract unamended, the repo note untouched (mechanism-generated; the authored/generated boundary holds). Runs are on-demand, user-initiated; re-runs produce new reports grouped by `question:` (no supersession machinery); the `generic-analyst` persona unchanged (its artifact-at-close duty already covers the output). | The user grill, 2026-11-23 (all seven open questions resolved in-window): one skill, two roles — home-deployed because the analyst's cwd is the clone, where repo-local skills don't load; the baseline lives in the skill (the analyst is the only consumer — the escalation doctrine governs any future data-file split); sections of one report beat splitting baseline into the repo note (the converter cannot author); the registration rides existing machinery (memory master-side, workspace/repo notes at the next extraction run). **First live use 2026-11-23:** `afi-internal/gtm-customs-api` — clone-then-bind, the analyst's baseline+cr002a artifact, and the four record classes verified in the vault (the workspace, session-record, analysis-report, and repo notes materialized with resolved graph joins; the user's Obsidian receipt). |
 
 | D21 — The dot-name normalization (cs012) | One rule at the converter's parse boundary: a dot-prefixed workspace/project name (`.platform`) strips its leading dot for every derived surface — note names, `workspace:` wikilinks, `project:` properties, and the path probe — while disk paths, `remote:` URLs, and body text keep their true dotted forms; the path probe falls back to the dot-restored folder (`platform` → `…\platform`, then `…\.platform`), exact match first; a distinct-folders collision merges under the normalized name with exact-match winning the probe (accepted, recorded limitation); the phantom case (a dot-stripped note derived from a dot-dropped artifact slug) dissolves in the migration. | Dot-prefixed note names are invisible in Obsidian (dot-files), so the note name must be the visible normalized form while the facts stay true; one rule at the mechanism boundary avoids a second classification surface (a rename map) that would drift, and lets posts carry the true folder name at the source. |
 | D22 — The dot-name migration mode (cs012) | `-MigrateDotNames` on the converter: generic over any dot-name family (scanned from dot-named workspace notes, `repo-.<name>.md` repo notes, and dot-valued `workspace:` links), re-runnable, idempotent, DryRun-supported; it relinks **mechanism-authored frontmatter property lines only** (`workspace:`, `project:` — bodies untouched, the authored-once rule intact; user-ruled 2026-11-23), renames-or-merges the repo note (curated Relationships/Key-docs lines carry over), retires the dot-named workspace note, then falls through to the normal pipeline, which recomputes counts, history, and recent sessions from the relinked records. Parse-time normalization is the no-regeneration guarantee; protection is normalization + re-runnability + master-owned vault commits (cs007 D14) keeping the pre-migration state in git history. First live use 2026-11-23: the `.platform` family reconciled — `platform.md` (kind repo, the real dotted path, `repo-platform` link, sessions 2), `repo-platform.md` (the true remote), the dot-named pair retired, the split record relinked. | The converter is the vault's sole mechanism-writer — a vault merge/rename/relink is mechanism work, so it belongs in the mechanism as a mode, not in a one-time owner-side script (unharnessable, dead at close) or a hand edit (the idea's own not-durable ruling); re-runnability covers any future dot-name family. |
@@ -144,12 +154,15 @@ tickets that reference the idea or its CS.
 
 | D26 — The 2026-11-26 sweep bundle (cs016) | D1 the bucket-line format — `- <date> — **Title (≤5 words)**: <change> — <target>`, the full spec in `portable-docs`, `portable-sdlc`'s phrase synced, the cap author discipline; D2 the idea-authority rule — capture is user-initiated only (ask-first), the asked default the open bucket, a user-asked numbered/CS-ready idea bypasses the bucket and correlates to high priority, ask-first replaces the two-sided capture and dissolves the ONE-question capture move (the formal-or-extension test's clause survives), full text in `portable-sdlc` stage 1 + the ideas-doc bucket header + the guide §4; D3 the editorial-layer rule — the report is the shared output, the artifact set the internal evidence layer handed over on challenge, internal ≠ lesser, the preserved class the evidence-grade tier compounding as the citation bank — in the analyst persona (after ship-the-set) + the guide §6; D4 the milestone verdict — one sentence in this doc's brain line: the record classes and link configurations proven end-to-end live 2026-11-24 (the attachments test), the phase ahead knowledge-capture; D5 the document history — the close amends from delete-at-close (cs006 D11) to **move-and-index**: the CS and plan move to `Docs\history\` with the index README regenerated, `Tools\scripts\materialize-history.ps1` materializes the past from git on demand (idempotent); D6 the I-019 disposition — I-019 stays standing awaiting its spawn word, recorded not designed; D7 the vault-curation posture — a standing curation policy: the same-question collision surfaces to the user before converting (keep both / supersede / skip), the four-element per-workspace set (workspace, repo, session record, analysis report) written doctrine in the store contract, no converter change (D20's no-supersession-machinery note stands — the policy governs); D8 informal-item linking — discharged by cs013's routing + D23/D24's link configuration, verified by direct reads, disposition recorded. | The second bucket sweep's eight items, grilled to Final 2026-11-26 with all nine open questions resolved in-window; the acceptance-to-proceed gate passed in-window the same day. **[Amends D15's history clause and the D11 posture: delete-at-close becomes move-and-index; D20's re-run note gains the curation policy.]** |
 
+| D27 — The environment migration (2026-11-27, ad hoc on the user's direction) | The framework moves from the work environment (AshleyCode/opencode, Jira, `C:\Users\mpennell\…\mpennell-virtual-agent`) to an isolated one: **runtime** — Claude Code replaces opencode; repo-local skills live in `.claude\skills\`, user-level canonicals deploy to `~\.claude\skills\` (Claude Code's native home), the roster and rules deploy to `~\.agents\` (no native slot: personas are adopted, not Claude Code subagents), the rules load through `@` imports in `~\.claude\CLAUDE.md`; launchers use `claude` under `pwsh`; the extraction run is a background Agent; `Tools\scripts\deploy-user.ps1` byte-copies the deployment and `verify-skills.ps1` gates it. **PowerShell 7 is a prerequisite** — the converter and harness use .NET Core APIs and fail under Windows PowerShell 5.1. **Board** — the Jira EA Kanban is replaced by `Docs\board.md`, owned by the new `board-manager` skill: the source of truth (not a derived summary), `T-###` keys, dated notes as comments, the lifecycle policy carried over unchanged (agent promotes to In Review, Done is the user's; status follows activity; 7-day progress and 14-day neglect cadences), assignee and workflow-engine rules dropped; `jira-kanban-manager`, `jira-cli-adapter`, `jira-updates`, and `kanban-summary.md` deleted; the converter mines `T-###`. **State** — the brain and inbox were wiped (all content originated in the prior environment; the brain's shape is generic and unchanged), the attention list reset, the AshleyCode integration doc and profile ledger archived to `Docs\history\`, and the ledger restarted for `~\.claude\` and `~\.agents\`. | The prior tooling does not exist here and the prior git history did not survive the move; the CS history in `Docs\history\` is the only history the user keeps. Native homes where Claude Code has them avoid a discovery shim; the lifecycle policies are user policy and outlived their storage; wiping the brain lets the new self workspace (`mikes-virtual-agent`) materialize correctly from the first post-migration session report. |
+
 ## Implementation structure
 
-- `Tools\user\` — the framework's canonical user-level resources, one parent
-  mirroring the deployed home `~\.agents\`:
+- `Tools\user\` — the framework's canonical user-level resources, each kind
+  deployed to Claude Code's native home where one fits and to `~\.agents\`
+  where none does (D27):
   - `user\skills\` — canonical copies of the skills deployed to
-    `~\.agents\skills\` (27 canonicals as of 2026-11-23, cs011: the
+    `~\.claude\skills\` (26 canonicals as of 2026-11-27: the
     repo-analysis run skill; the
     portable pair — `portable-docs` (the document standard) and
     `portable-sdlc` (the six-stage methodology) — the execution stack,
@@ -158,26 +171,32 @@ tickets that reference the idea or its CS.
     domain skills — `mermaid-expert`, `systematic-debugging`,
     `using-git-worktrees`, `powershell-windows`, `python-testing-patterns`,
     `dotnet-backend-patterns`, `k8s-manifest-generator`,
-    `github-actions-templates` — `jira-updates`, the `virtual-*`
-    workflow skills, `enterprise-architect`). Edit canonical,
-    redeploy with a content-normalized SHA256 check (cs004 D12), and run
+    `github-actions-templates` — the `virtual-*` workflow skills,
+    `enterprise-architect`). Edit canonical, deploy with
+    `Tools\scripts\deploy-user.ps1` (byte copies), and run
     `Tools\scripts\verify-skills.ps1` — the standing verification
-    instrument (normalized canonical↔home hashes plus the
-    reference-integrity gate). The home also holds the user-personal
-    skills (`grill-me` — domain knowledge, no canonical; the class's
-    sole member since cs005).
+    instrument (normalized canonical↔home hashes, the reference-integrity
+    gate, and the registry pairwise check). The home also holds
+    user-personal skills that are not framework-owned (`basic-docs`,
+    `basic-sdlc`, `grill-me`, `synced`).
   - `user\agents\` — the framework roster: the agent definitions plus the
     static registry (`registry.md`, the declared surface the spawn menus
     present from and the gate pairwise-checks), bound by
-    `virtual-minion-bootstrap`; deployed to `~\.agents\agents\`.
+    `virtual-minion-bootstrap`; deployed to `~\.agents\agents\`. Personas
+    are adopted by sessions, never registered as Claude Code subagents;
+    `model: inherit` and `permission:` are declared intent.
   - `user\rules\` — the constitution (scale-shifting, delegation,
     command-altitude); deployed to `~\.agents\rules\` and loaded by every
-    session through the config instructions glob.
-- `.agents\skills\` — repo-local skills deployed from the repository itself:
-  `virtual-agent-bootstrap`, `virtual-administrator`,
-  `jira-kanban-manager`, `jira-cli-adapter`, `second-brain` (cs006 — the
-  whole vault concern: store contract, extraction, retrieval, memory
-  mechanics, execution contract).
+    session through `@` imports in `~\.claude\CLAUDE.md`.
+- `Tools\scripts\` — `deploy-user.ps1`, `verify-skills.ps1`,
+  `convert-to-brain.ps1` (the extraction converter) with its harness
+  `test-convert-to-brain.ps1`, and `materialize-history.ps1`. All require
+  PowerShell 7.
+- `.claude\skills\` — repo-local skills, loaded by sessions started in this
+  repository: `virtual-agent-bootstrap`, `virtual-administrator`,
+  `board-manager` (the board), `second-brain` (cs006 — the whole vault
+  concern: store contract, extraction, retrieval, memory mechanics,
+  execution contract).
 - `brain\` — the second brain (cs006; restructured by cs007; the reference
   family and the locationless kind by cs010; the artifact seam, the
   reference notes, and the resolved taxonomy by cs013): a standalone
@@ -198,55 +217,61 @@ tickets that reference the idea or its CS.
   configurations are proven end-to-end live (2026-11-24, the attachments
   test) — structure-building is done and the phase ahead is
   knowledge-capture (the user's milestone verdict, cs016 D4).
-- `Docs\` — product documents: this design doc, the ideas doc, active CSs,
-  the derived `kanban-summary.md`, and the profile-changes ledger; closed
-  CSs and plans move to `Docs\history\` at close (the archive README
-  indexes them; `materialize-history.ps1` materializes older history from
-  git on demand — cs016 D5) and the close records the traceability line in
-  the activity log; git history retains every version.
+- `Docs\` — product documents (this design doc, the guide, the ideas doc,
+  active CSs) and operational state (`board.md` — the board, the source of
+  truth; `attention-list.md` — derived; `profile-change-log.md` — the
+  configuration ledger); closed CSs and plans move to `Docs\history\` at
+  close (the archive README indexes them — cs016 D5) and the close records
+  the traceability line in the activity log. `Docs\history\` also holds the
+  documents retired by the migration (D27); git history before the
+  migration did not survive it.
 - `inbox\internal\` (`processed\` for ingested items), `logs\`
-  (`archive\` for rotated months), `.state\session-lock.json` — transport,
+  (`archive\` for rotated months and the board's Done archive),
+  `.state\` (`session-lock.json`, `recent-workspaces.json`) — transport,
   audit, and runtime records.
 
 ## Configuration
 
 - `.state\session-lock.json` — the single-instance lock.
-- `opencode.jsonc` (repo root) — project opencode configuration.
-- Board facts (project EAT, board 5280, assignee and status defaults) live
-  in the `jira-kanban-manager` skill.
-- Session approval promotion into the central config is procedure §4 of
+- `.claude\skills\` — the repo-local skills; no project `settings.json` is
+  committed.
+- `~\.claude\CLAUDE.md` — imports the deployed rules.
+- `~\.claude\settings.json` — `permissions.additionalDirectories` grants
+  other projects' sessions this repo's `inbox\` and `logs\` and the
+  `~\.agents\` deployment (`virtual-session-collector` §4).
+- The board format, keys, and lifecycle policy live in the `board-manager`
+  skill.
+- Session approval promotion into the user settings is procedure §4 of
   `virtual-session-tools`.
 
 ## Dependencies
 
-- opencode via the `ashleycode auth exec` wrapper.
-- `jira` CLI configured for EAT (`JIRA_API_TOKEN` in the environment).
+- Claude Code (`claude` on PATH).
+- PowerShell 7 (`pwsh`) — required by every framework script.
 - Windows Terminal (`wt`) for window/tab placement.
-- The managed profile at `~\.config\opencode\` — CI-generated from
-  `ci/policy/skill-tiers.yaml`; a rebuild reverts local deltas.
+- Git; the remote is `https://github.com/mwp3141/mikes-virtual-agent`.
+- Obsidian (optional) for browsing `brain\`.
 
 ## Risks / known gaps
 
-- **Remaining profile edits are revertible by a rebuild.** cs003 moved the
-  framework's live dependencies out of the CI-generated profile to
-  `~\.agents\` (I-006 Done 2026-11-18 — the last live dependency, the
-  profile `jira-updates` copy, was deleted that day and the framework's
-  skills now load from the home), and cs004 completed the abandonment
-  2026-11-19: the profile `skills\` folder is zero by design (D11) — a
-  rebuild generates zero skills, the eliminated corpus is retained in the
-  `ashleycode-resource-archive`, and the two capture-stack profile edits
-  are ledgered. The remaining exposure is two config
-  edits (the profile AGENTS.md rewrite, the opencode.jsonc `instructions`
-  array), **accepted-with-ledger**: the profile-changes ledger records
-  every delta and the preserved profile archive holds the abandoned
-  corpus (the ten migrated skill copies were removed from it at user
-  direction, 2026-11-18 — the framework canonicals are their only home).
+- **The post-migration lifecycle is unproven live.** Logging, session
+  capture, and brain extraction are harness-tested and the skills are
+  deployed GREEN, but no session has yet run start → `goodbye` → restart in
+  this environment; the first such cycle materializes the `mikes-virtual-agent`
+  workspace note and is the acceptance test. The pre-migration activity log
+  is kept until that cycle passes, then truncated (user direction,
+  2026-11-27).
+- **Two docs/SDLC skill pairs are installed.** The user-personal
+  `basic-docs` / `basic-sdlc` in `~\.claude\skills\` overlap the framework's
+  `portable-docs` / `portable-sdlc`, and both pairs' descriptions can match
+  the same request. Which pair is canonical is an open user decision.
 - **`Docs\` vs the standard's lowercase `docs\`.** The folder name predates
   the conversion; renaming it would churn every skill-referenced path
-  (`Docs\kanban-summary.md`, inbox contract). Deferred to a later conversion
-  pass.
-- **Session approvals are not persisted.** An always-allow grant lives only
-  in the running session's memory; the §4 sync procedure promotes them into
-  the central config, which opencode reads at startup.
-- **No git remote yet** (planned after the ideas complete); main advances by
-  local merge only.
+  (`Docs\board.md`, inbox contract). Deferred to a later conversion pass.
+- **Cross-project permission grants are user-applied.** Sessions in other
+  repos can post to this repo's inbox only after the user adds the
+  `additionalDirectories` grant to `~\.claude\settings.json` (the agent may
+  not self-grant permissions).
+- **Board edits outside a session are unlogged until the next startup.**
+  The board is a plain file the user may edit directly; the startup pass
+  detects the drift against the last commit and logs it.

@@ -117,7 +117,12 @@ contract lives in `skill://second-brain`; transport per
 the three areas in the fixed order above — followed by the investigative
 findings organized toward the decision served. Body sections that do not
 apply (options, recommendation on a baseline-only run) are omitted rather
-than padded. A baseline-only run carries the short-form question
+than padded. When the run surfaces actions that belong to the target repo
+(pin a dependency, fix a doc line), the findings close with an optional
+**`Follow-ups`** subsection — fixed heading, one action per line, each
+naming its target (`file:line` or component) — cs017 D4. Follow-ups are
+captured in the report only: nothing routes them at ingestion; the report
+and its vault note are the record. A baseline-only run carries the short-form question
 `standard baseline assessment`. Draft in the host repo's
 `temp\<session-ref>\`, live-review with the user, post at close.
 

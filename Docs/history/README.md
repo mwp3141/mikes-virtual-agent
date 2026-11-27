@@ -38,5 +38,7 @@ older history from git on demand).
 | [cs015-portable-pair-bundle.md](cs015-portable-pair-bundle.md) | cs015 — The portable-pair bundle | 2026-11-25 |
 | [cs016-sweep-bundle-2-plan.md](cs016-sweep-bundle-2-plan.md) | cs016 Implementation Plan — the 2026-11-26 sweep bundle | 2026-11-26 |
 | [cs016-sweep-bundle-2.md](cs016-sweep-bundle-2.md) | cs016 — The 2026-11-26 sweep bundle: the framework's open items consolidated | 2026-11-26 |
+| [cs017-migrate-isolated-env-plan.md](cs017-migrate-isolated-env-plan.md) | cs017 plan — admin-loop reliability | 2026-11-27 |
+| [cs017-migrate-isolated-env.md](cs017-migrate-isolated-env.md) | cs017 — Admin-loop reliability: abandoned-session recovery, backslash-safe records, analysis follow-up capture | 2026-11-27 |
 | [ashleycode-integration.md](ashleycode-integration.md) | AshleyCode integration (retired at the environment migration) | 2026-11-27 |
 | [profile-change-log-ashleycode.md](profile-change-log-ashleycode.md) | OpenCode profile changes ledger (the AshleyCode era) | 2026-11-27 |

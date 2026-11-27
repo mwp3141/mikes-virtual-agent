@@ -138,6 +138,42 @@ design, cs015.)*
 
 ## Done
 
+## I-023 — Admin-loop reliability: abandoned-session recovery, backslash-safe records, and analysis follow-up routing
+
+**✅ Done 2026-11-27** (cs017, closed 2026-11-27 on the minion's own verification — no user-side hold: D1 the master lock refusal shows evidence (close-out received by frontmatter match, transcript idle age, no threshold), D2 a reconstructed close-out posted on takeover at the user's in-session word, D3 framework records written only via Edit/Write or PowerShell, never bash, D4 an optional `Follow-ups` subsection in repo-analysis reports, captured in the report only, D5 I-019 kept separate — [cs017](history/cs017-migrate-isolated-env.md))
+
+Minted 2026-11-27 on the user's direction ("pick the least risky
+batch and make a numbered idea"). The open bucket was split into two batches
+by what each item changes: layout (the skills move to `.agents\`, the
+ashley-standards retirement, the Obsidian untrack — left in the bucket) and
+behavior (this bundle). This batch is the lower-risk one: it changes how
+three skills behave and moves nothing. It should land after the layout batch
+if both are scheduled, since the layout batch moves the files these edits
+touch. Three bucket items consolidated below, verbatim as captured.
+
+- 2026-11-27 — **Recover abandoned master sessions**: at startup, detect a predecessor that ended without `goodbye` (live-looking lock, no close-out), rebuild its close-out from the activity log, and flag what was lost instead of only refusing — today's `28b8b5dd` case — `virtual-agent-bootstrap` §2–§3
+- 2026-11-27 — **Backslash-safe log writes**: log lines lost their backslashes when written through bash (`inboxinternalinternal-20261127T174130Z-…`); require Edit/PowerShell for record writes or normalize paths — `virtual-administrator` §3
+- 2026-11-27 — **Route analysis follow-ups**: analysis-report follow-ups that belong to the target repo (e.g. pin LiteLLM, fix home-lab-operations `README.md:115`) have no path off `processed\`; define one (target repo ideas doc, or a standing ask) — `repo-analysis`, `virtual-administrator` §2
+
+**Open questions** (the grill agenda):
+
+1. Abandoned-session detection — what marks a predecessor abandoned (lock
+   present with no close-out posted since its start time?) and whether the
+   takeover still needs the user's word or becomes automatic with a flag.
+2. The rebuilt close-out — posted to the inbox as a normal session summary
+   (marked reconstructed) or recorded only in the activity log.
+3. Record writes — a rule (Edit/PowerShell only for log, board, and
+   attention-list writes) or path normalization (forward slashes) or both.
+4. Follow-up routing — where target-repo follow-ups go: a companion note in
+   the target repo's ideas doc (a cross-repo write the master does not make
+   today), a standing ask at ingestion, or a board task per report.
+
+**Relationships:** overlaps I-019's reconciliation (runs fired vs close-outs
+received) — abandoned-session recovery is the master-side twin of the
+minion's missing close-out; the grill should decide whether one mechanism
+serves both. Spans `virtual-agent-bootstrap` §2–§3, `virtual-administrator`
+§2–§3, and `repo-analysis`.
+
 ## I-022 — The 2026-11-26 sweep bundle: the framework's open items consolidated
 
 **✅ Done 2026-11-26** (cs016, merged to `main` 2026-11-26 on the user's

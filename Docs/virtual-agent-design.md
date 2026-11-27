@@ -35,7 +35,10 @@ isolated environment since the 2026-11-27 migration from AshleyCode
 ### Session model
 
 One virtual agent session at a time, enforced by
-`.state\session-lock.json` (24-hour staleness default). The session runs only
+`.state\session-lock.json` (24-hour staleness default); a live lock is
+refused with evidence (close-out received, transcript idle age), and a
+takeover on the user's word posts a reconstructed close-out of the abandoned
+session (cs017). The session runs only
 in this repository and is launched with `claude "Load the
 virtual-agent-bootstrap skill."` (the `Virtual-Agent-Bootstrap` profile
 function). Minions launch with `claude` from the repository they work in,

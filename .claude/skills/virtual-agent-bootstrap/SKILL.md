@@ -40,9 +40,31 @@ Exactly one virtual agent session may exist at a time. Enforce it with a lock fi
 - Path: `.state\session-lock.json` at the repository root (create `.state\` on first use).
 - **On startup, before claiming the role:** read the lock. If it holds a live session
   (start time newer than the staleness threshold and a session id other than the current
-  one), refuse to start a second instance - name the existing session's start time to
-  the user and stop. The user may confirm the other instance is gone and delete the
-  lock to take over; do not delete it silently.
+  one), refuse to start a second instance and stop - but show the evidence, so the user
+  can judge whether the predecessor is still running or was abandoned (cs017 D1):
+  - the predecessor's session id and start time;
+  - whether a master session report exists for it in `inbox\internal\` (root or
+    `processed\`) - a clean shutdown posts one (§4). Match on frontmatter, never a text
+    search (a later report may merely mention the id): `kind: session-summary` with
+    `session:` equal to the lock's session id, or with a `virtual-agent-master-*`
+    session label and `captured:` after the lock's start (master reports carry labels,
+    not ids);
+  - the age of its last transcript write - the modified time of
+    `~\.claude\projects\<project-key>\<session-id>.jsonl`, reported as an age, no
+    threshold (the 2026-11-27 abandoned session `28b8b5dd` was idle only 13 minutes).
+
+  Close the refusal by telling the user: if that session is gone, say so here rather
+  than deleting the lock, so its close-out can be rebuilt. Never delete the lock
+  silently. This evidence check ("master close-out present for session X since T?") is
+  stated to be reusable by I-019's minion reconciliation.
+- **Takeover on the user's word (cs017 D2):** when the user confirms in-session that the
+  predecessor is gone, take over the lock and post a **reconstructed session report** to
+  `inbox\internal\` per the `virtual-session-collector` contract, with `reconstructed:
+  true` in its frontmatter. Build it from the activity-log lines and commits between the
+  predecessor's start and the takeover, and add a **What was lost** section - anything
+  decided in conversation but never logged is unrecoverable; say so rather than invent
+  it. The startup admin pass that follows (§3 step 4) ingests it like any other report.
+  A lock the user deletes by hand still frees the role, but skips this recovery.
 - **On startup, as the session begins:** write the lock - the Claude Code session id if
   known, plus the start timestamp in ISO 8601 UTC.
 - **Staleness:** a lock whose start time is older than 24 hours is stale by default.

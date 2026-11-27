@@ -74,6 +74,15 @@ Format:
 Include the board task key in an entry whenever one applies (as above). Entries without
 a task key are fine for work that is not on the board.
 
+### Write records safely (cs017 D3)
+
+Framework records - the activity log, the board (`Docs\board.md`), the attention list,
+the profile-change log, and the ideas doc - are written only with the Edit/Write tools
+or PowerShell, never through bash (`echo`, `printf`, heredocs, `sed`): bash escape
+handling strips backslashes and collapses Windows paths (the 2026-11-27 log line that
+came out as `inboxinternalinternal-20261127T174130Z-...`). Paths in records stay
+Windows-native, with backslashes.
+
 ### What gets logged, and when
 
 Log at the moment the activity happens - never batch it for the next admin pass:

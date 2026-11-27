@@ -21,9 +21,13 @@ Three things define it:
 
 - **It is a singleton.** Exactly one virtual agent session exists at a time,
   guarded by a lock file (`.state\session-lock.json`). Starting a second is
-  refused — it names the existing session's start time. If that session is
-  truly gone, delete the lock and start fresh (24 hours of staleness also
-  frees the lock automatically).
+  refused — the refusal shows the evidence: the existing session's id and
+  start time, whether it posted a shutdown report, and how long since its
+  transcript was last written. If that session is truly gone, tell the new
+  session so (rather than deleting the lock): it takes over and posts a
+  reconstructed close-out of the lost session from the activity log and
+  commits (cs017). Deleting the lock by hand still works but skips that
+  recovery; 24 hours of staleness also frees the lock automatically.
 - **It holds command, not execution.** Big work — development, CS
   implementation, batch conversion — goes to **minions** (spawned sessions
   with disposable context, section 3). The agent keeps the decisions, the

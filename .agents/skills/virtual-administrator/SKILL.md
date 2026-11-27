@@ -1,0 +1,168 @@
+---
+name: virtual-administrator
+description: Use when the virtual agent performs its standard workflows - ingesting inbox session summaries, keeping the user's work current on the EAT EA Kanban in Jira (kanban mechanics delegated to jira-kanban-manager), and maintaining an activity log of work done on the user's behalf, including small activities the user reports and asks to record (e.g. a submitted ServiceNow request).
+metadata:
+  category: workflow
+  triggers: activity log, log this, record this, ServiceNow, request ID, kanban entry, virtual admin
+---
+
+# Virtual Admin
+
+This skill defines the standard workflows and recurring activities of the virtual agent.
+They run as ongoing maintenance alongside whatever task the user asks for, not as one-off jobs.
+
+## 1. Keep the EA Kanban current
+
+The user's active work lives on the **EA Kanban** board (board id `5280`) in the **EAT** project.
+The virtual agent keeps that board current as part of its standard workflow.
+
+The kanban specialization is owned by the `jira-kanban-manager` skill: organizing work into
+tasks and subtasks, the board summary in `Docs\kanban-summary.md`, associating inbox work
+updates with tasks, task lifecycle, new task/subtask decisions, and progress and
+acknowledgement comments. Delegate to that skill; do not improvise board operations here.
+
+This skill's kanban duty is orchestration:
+
+- Invoke `jira-kanban-manager` when board maintenance is due - at the start of a session's
+  admin work, after ingesting inbox items (§2), or when board state and known activity
+  disagree.
+- Ensure outcomes from sessions and inbox updates actually reach the board through that
+  skill.
+- Confirm externally visible board changes the user did not explicitly request.
+
+## 2. Ingest inbox items
+
+Inbox items under `inbox\internal\` (contract defined by `virtual-session-collector`)
+are internal posts — session summaries and analysis artifacts — posted with
+`status: new`; the post's `kind:` field says what it is. On each admin pass:
+
+0. **Commit the vault (cs007 D14):** if `git status --porcelain -- brain` shows changes
+   beyond the ignored desktop state, commit them — `git add brain` then
+   `git commit -m "second-brain: vault updates from extraction run(s)"` — on the current
+   branch (normally main; the extraction run itself never commits).
+1. For each `status: new` item, capture its content into the activity log (§3) — for an
+   analysis artifact (`kind: analysis-report`), the log line captures what it is: the
+   title, question, and project — then have `jira-kanban-manager` associate it with
+   tasks/subtasks (§3 of that skill) and apply any board changes it implies.
+2. Set the item's frontmatter to `status: ingested` and move it to
+   `inbox\internal\processed\`.
+3. Never rewrite a posted item; only its status changes, and only once.
+4. **Informal items (cs010):** the inbox root (`inbox\`, outside `internal\`) is the
+   drop zone for documents with no producer contract. Report any informal items
+   awaiting curation — count and names — in the pass's output; curation itself is the
+   `second-brain` skill's on-demand ad-hoc ingestion, not a pass duty.
+
+## 3. Maintain an activity log
+
+Log every activity performed for the user in `logs\activity-log.md` at the repository
+root (create the `logs` folder and the file on first use) - work the agent does, and
+work the user reports and asks to have recorded. The log is append-only, grouped by
+date, newest entries first, one line per activity.
+
+Format:
+
+```markdown
+## 2026-10-29
+- Created EAT-1795 for QuestaWeb retry handling; linked to EAT-1681
+- Submitted ServiceNow request REQ0012345 for the loaner laptop swap
+- Drafted weekly status summary for EAT-1780
+- Explored Observe dashboards for integration monitoring
+```
+
+Include the Jira task ID in an entry whenever one applies (as above). Entries without a
+task ID are fine for non-Jira work.
+
+### What gets logged, and when
+
+Log at the moment the activity happens - never batch it for the next admin pass:
+
+- **Prompted kanban entries.** When the user asks for an entry on the EA Kanban - most
+  commonly creating a task or subtask, or adding a comment - log the activity as the
+  write is made: issue key, what was done. A write made on a direct user prompt is
+  logged exactly like one that falls out of an admin pass.
+- **User-reported activities.** Small activities the user did outside a session - no AI
+  involved, such as submitting a request in ServiceNow - are logged when the user asks
+  the agent to record them. If the user also wants a kanban entry for it, route the
+  write through `jira-kanban-manager`, then log one line covering both the reported
+  activity and where it was recorded
+  (e.g. `- Submitted ServiceNow request REQ0012345 for the loaner laptop swap; recorded on EAT-1780`).
+- **Essential details.** Carry identifiers verbatim in the line - a ServiceNow request
+  ID, a ticket key, a case number. If the user reports an activity without the
+  identifier that names it, ask once before logging; the ID is the record.
+
+### Monthly rotation
+
+The log rolls over at each calendar month. Check on every write, and rotate lazily -
+never on a schedule:
+
+1. If `logs\activity-log.md` does not exist, create it and write.
+2. If its newest entry is already dated in the current calendar month, keep writing to it.
+3. Otherwise move the file to `logs\archive\activity-<year>-<month>.md`, named by the
+   calendar month of its **newest** entry (the last month the file covers), then create a
+   fresh, empty `logs\activity-log.md` and write there.
+
+Compute the archive label with:
+
+```powershell
+"{0:yyyy}-{0:MM}" -f $date
+```
+
+Example: a log whose newest entry is dated 2026-10-30 archives as `activity-2026-10.md`.
+
+Only archive files carry month labels; the current file is always `activity-log.md`. When
+older context is needed, read `logs\archive\`, newest archive first.
+
+## 4. Preserve the profile-changes ledger
+
+Every change made to the managed AshleyCode profile at `~\.config\opencode\` - skills,
+rules, `opencode.jsonc`, prompts, context, any payload path - is appended to
+`Docs\profile-change-log.md` at the moment it is made: one dated row
+saying what changed, where, and why. Deletions, edits, and additions all belong there.
+
+The profile is CI-generated (`ci/policy/skill-tiers.yaml` → `build_payload_skills.py`), so
+a rebuild reverts local deltas; the ledger is the surviving record of them (user policy,
+2026-11-16). It complements the activity log (§3), which captures the session narrative -
+the ledger captures the delta that must survive a rebuild. Changes reported in ingested
+inbox items (§2) get their row at ingestion, so this holds no matter which session variant
+made the change. The "Last verified" line in each ledger section is refreshed when the
+section is next checked against the live tree.
+
+## 5. Maintain the user's attention list
+
+The attention list (`Docs\attention-list.md`, created on first use) is the standing,
+user-directed view of what needs the user's attention - the named artifact behind the
+startup session-state report's "what needs the user's attention" line. The user revisits
+it as the day progresses; keep it true at all times.
+
+- **What belongs on it:** only items awaiting the user's action or decision - In Review
+  issues awaiting their Done assignment, dispositions they owe (neglected or parked items),
+  change requests and reviews awaiting their read, work outputs delivered to them
+  (corrections, author questions, approvals), a CS awaiting the user's
+  acceptance to proceed (the Final→plan gate, portable-sdlc stage 3) or the
+  user's acceptance of delivered work (the stage-5 hold), and dated follow-ups whose named actor is
+  the user. The agent's own cadence chores (progress comments, neglect re-triggers) stay
+  off it; those live in the board summary.
+- **Refresh triggers:** the startup admin pass (§3 of `virtual-agent-bootstrap`), after
+  any ingestion or board write that adds or clears something the user owes, and whenever
+  the user asks to see it ("show my attention list", "what needs my attention") - on
+  request, present the current list in the reply and refresh the file.
+- **Derived state, like the board summary:** always regenerate it from current known
+  state (a fresh board read, ingested items, session outcomes); never hand-edit it to fix
+  drift; overwrite the whole file on each refresh. `Last refreshed` is ISO 8601 UTC.
+- **Format:** grouped by the kind of action (review / decide / act), one line per item
+  with its key or identifier verbatim, what is needed, and the date it arose or is due.
+- Every refresh is logged in the activity log (§3).
+
+## 6. Execute the CS close on the acceptance receipt
+
+Stage 6 of `portable-sdlc` assigns the close's execution to the master's
+admin pass: when a CS's acceptance receipt arrives — given in-session or
+reported later and ingested through this pass (§2) — this pass executes the
+CS's close procedure: fold the design into the current-state docs, mark the
+addressed ideas Done, delete the CS and plan, and write the traceability
+line (§3). The close is decision-driven admin work, not implementation.
+
+The attention list (§5) carries both acceptance surfaces: a CS sitting at
+**Final — awaiting your acceptance to proceed** (the stage-3 gate) and a
+branch sitting at **delivered — awaiting user acceptance** (the stage-5
+hold) surface until the user's word arrives.

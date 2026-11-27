@@ -1,0 +1,202 @@
+---
+name: virtual-agent-bootstrap
+description: Use when starting, ending, or otherwise managing the virtual agent session itself - the single dedicated agent session that serves as the user's primary interaction point, run in the mpennell-virtual-agent repository. Covers repo binding, one-instance enforcement via a session lock, startup, and shutdown; admin-oriented workflows once running belong to virtual-administrator, specialized technical functions never do. Triggers include "start the virtual agent", "virtual agent session", "shut down the virtual agent".
+metadata:
+  category: workflow
+  triggers: start the virtual agent, virtual agent session, primary session, one instance, session lock, shut down, end session
+---
+
+# Virtual Agent Bootstrap
+
+This skill governs the lifecycle of the virtual agent session - the single, dedicated
+session that serves as the user's primary interaction point. It decides when such a
+session may exist, keeps exactly one of it alive, and starts and stops it cleanly.
+
+It owns the session, not the work. Once running, admin-oriented workflows - inbox
+ingestion, the activity log, kanban upkeep, and over time time keeping, email
+communication, and task injection - are owned by `virtual-administrator` (which
+delegates board mechanics to `jira-kanban-manager`); delegate there and stay out of
+those concerns.
+
+Specialized technical functions - an enterprise-architect analysis, for example - are
+not admin workflows and are never routed through `virtual-administrator`. The session
+does such work directly, or through a dedicated skill when one exists; a recurring
+specialized workflow earns its own skill, not a new duty in `virtual-administrator`.
+
+## 1. Repo binding
+
+- The virtual agent session runs only in the `mpennell-virtual-agent` repository
+  (`C:\Users\mpennell\source\repos\mpennell-virtual-agent`). Invoked from any other
+  project, this skill must not start the session; direct the user to open it in that
+  repo instead.
+- Sessions in other projects are ordinary work sessions. They deliver to the virtual
+  agent through `virtual-session-collector` (posting to `inbox\internal\`); they never become
+  the virtual agent themselves.
+
+## 2. One instance only
+
+Exactly one virtual agent session may exist at a time. Enforce it with a lock file:
+
+- Path: `.state\session-lock.json` at the repository root (create `.state\` on first use).
+- **On startup, before claiming the role:** read the lock. If it holds a live session
+  (start time newer than the staleness threshold and a session id other than the current
+  one), refuse to start a second instance - name the existing session's start time to
+  the user and stop. The user may confirm the other instance is gone and delete the
+  lock to take over; do not delete it silently.
+- **On startup, as the session begins:** write the lock - the opencode session id if
+  known, plus the start timestamp in ISO 8601 UTC.
+- **Staleness:** a lock whose start time is older than 24 hours is stale by default.
+  Replace it and continue. 24 hours is a default, not policy - the user's stated rule
+  wins.
+- **On shutdown:** clear the lock.
+
+## 3. Startup
+
+1. Enforce the lock (§2).
+2. Assume the `virtual-agent` persona: read the definition from the framework roster
+   (`Tools\user\agents\virtual-agent.md` canonical, `~\.agents\agents\virtual-agent.md`
+   deployed) and adopt it as the operating persona for the remainder of the session.
+   The master's selection is static - this bootstrap names the persona; there is no
+   launch-prompt `<agent>` token as the minion bootstrap has. The definition's
+   `permission:` and `model:` frontmatter are declared intent, not runtime enforcement.
+   The startup duties below are this bootstrap's own; they do not override the assumed
+   persona.
+3. State the role: this session is the virtual agent, bound to the `virtual-agent`
+   persona; its standing admin workflows are those of `virtual-administrator`.
+4. Run an initial admin pass by invoking `virtual-administrator`: ingest any
+   `status: new` inbox items and bring the EA Kanban current. **Pass tail
+   (cs006 D5):** when the pass moved new reports into
+   `inbox\internal\processed\`, fire the offloaded background extraction run
+   per the `second-brain` skill's execution contract - fire-and-forget: one
+   launch, no await, no findings incorporated into the pass or the report.
+5. Report the session state: what was ingested, what is open on the board, and what
+   needs the user's attention (the attention list, `Docs\attention-list.md`, per
+   `virtual-administrator` §5). Board listings in the report are full, never
+   compressed - one line per issue (key, summary, status), regardless of any stated
+   agenda (user policy, 2026-11-20). The report also carries the bucket line
+   (I-009): the ideas doc's open bucket - item count and oldest open item's age -
+   flagging the incremental update overdue past the 7-day weekly default. It also
+   carries the **brain-backlog line** (cs006 D5): processed reports with no note in
+   `brain\` (unconverted backlog); when any exist, offer the extraction run.
+
+After startup this is a normal working session: the user's request is the task, and
+`virtual-administrator`'s maintenance runs alongside it under that skill's own rules.
+
+## 4. Shutdown
+
+**Close-out keyword (user policy, 2026-11-16):** when the user's message contains
+`goodbye` (case-insensitive), run this complete shutdown immediately - every step below,
+no clarifying question, no interpretation. Other farewell language ("see you Monday",
+"shut it down", "end for today") is judged as before; when the intent is unclear, ask
+one question rather than guessing.
+
+When the user ends the session or shuts the virtual agent down - by the `goodbye`
+keyword, or by farewell language judged to mean it:
+
+1. Confirm pending writes are complete - activity-log entries made, board summary
+   consistent with the board.
+2. Submit the session's own session report to `inbox\internal\`, per the
+   `virtual-session-collector` contract (file naming, frontmatter with `status: new`,
+   summary sections; user policy 2026-11-13). It covers this session's own work -
+   request, work performed, decisions, Jira items, follow-ups, open questions - and the
+   next session's startup admin pass (§3) ingests it. The session runs inside this repo,
+   so the post needs no external-directory permission. Post the report before clearing
+   the lock; it is a pending write like any other.
+3. Clear the lock file (§2).
+4. Report what remains: open board items, anything uningested (other than the session's
+   own report just posted, which the next session ingests), and where work resumes next
+   session.
+
+**Kanban-review reminder (user policy, 2026-11-19):** as part of step 4's close-out
+report, remind the user to complete their Jira kanban reviews - the In Review issues
+awaiting their Done assignment, per the attention list - while the session is still
+live, so the dispositions they give are recorded (board writes, log entries, summary
+refresh). A review made after the session ends is invisible to it; the next session's
+startup pass reconciles the board and the drift surfaces there (observed: EAT-2022
+Done 2026-11-18 in the user's post-session review, found as summary drift 2026-11-19).
+
+## 5. Spawning minions
+
+The virtual agent session is launched as a dedicated opencode session from
+the repository root (its own launcher):
+
+```powershell
+function Virtual-Agent-Bootstrap {
+    cd "C:\Users\mpennell\source\repos\mpennell-virtual-agent"
+    ashleycode auth exec -- opencode --prompt "Load the virtual-agent-bootstrap skill."
+}
+```
+
+Minions - the framework's spawned sessions - are selected by the master (the
+context layer) and bound by `virtual-minion-bootstrap`:
+
+**Standing routing for this repo's idea work (user direction, 2026-11-20, ad
+hoc):** the master session curates the virtual agent's ideas — capture, bucket
+sweeps, promotion decisions, and refinement of an idea's direction stay in this
+session. At the CS-creation point the master branches to a minion: the spawned
+session creates the CS from the idea record, refines/grills it to Final with
+the user, generates the implementation plan, and implements it. This is the
+cs006 placement made standing; it supersedes the methodology's stage-4
+implementation-default handoff for this repo. The canonical `portable-sdlc` is
+deliberately unchanged — this routing applies to the virtual agent only.
+
+1. The user asks for a spawn (e.g. "spawn a developer on <repo>").
+2. Read the registry from `Tools\user\agents\registry.md` (canonical): the
+   `Agent`, `Category`, and `Description` columns - the declared roster; no
+   folder scan (cs008 D5-D6).
+3. Present the two-layer menu: category → agent; **a category with one agent
+   collapses to a single selection**. Rows honor their `Exclusions` column:
+   `virtual-agent` is never offered - the master is not a minion selection
+   (its selection is static, §3 step 2).
+4. Ask for the location when the user did not provide one. The offer reads
+   the **recent-workspaces memory** (cs006 D6) - `.state\recent-workspaces.json`,
+   entries of path, last-used, and use count, written master-side at every
+   spawn - and resolves workspace notes in `brain\` best-effort: workspaces
+   are offered most-recent/frequent first, **by their workspace note** when
+   one exists (the knowledge term for "which repo"), by bare path when the
+   note has not materialized yet, and the offer falls back to asking when
+   the memory is empty. After the user chooses, update the memory entry for
+   the chosen workspace (path, last-used, count). The offer includes an
+   explicit **no location** option on every spawn (cs010), framed in
+   relevance terms: a workspace binds when it contains relevant context for
+   the work; when none does, the honest answer is no location. Choosing it
+   updates no memory entry (the memory is path-keyed; a locationless
+   workspace has none), the minion's cwd defaults to the host repo, and the
+   launch prompt carries the binding - append a clause such as `The workspace
+   binding is locationless - no repo expected.` to the prompt (no semicolons;
+   the wt hazard below).
+5. Launch with the selection injected in the prompt:
+
+```powershell
+# Minion on a project repo - its own window
+wt -w new nt -d "C:\Users\mpennell\source\repos\<project>" pwsh -NoExit -Command "ashleycode auth exec -- opencode --prompt 'Load the virtual-minion-bootstrap skill and assume the <agent> persona.'"
+
+# Minion on mpennell-virtual-agent - its own window (same form)
+wt -w new nt -d "C:\Users\mpennell\source\repos\mpennell-virtual-agent" pwsh -NoExit -Command "ashleycode auth exec -- opencode --prompt 'Load the virtual-minion-bootstrap skill and assume the <agent> persona.'"
+```
+
+Placement policy (user policy, 2026-11-19, supersedes the 2026-11-12 tab
+rule): **a minion always opens in its own new window — one agent per
+window** (`wt -w new nt`). The user keeps secondary tabs for their own
+interactions (prompts, k9s and similar); tabs are never minion
+placements, including on the `mpennell-virtual-agent` repository itself.
+The session lock (§2) guards the virtual agent session only - minion
+sessions are additional processes and do not claim the lock.
+
+Windows Terminal command-line hazard (observed 2026-11-19): `wt` treats
+`;` as a command separator — an injected prompt containing a semicolon
+splits the launch into two tabs, the second failing with `0x80070002`.
+Inject prompts without semicolons (use periods), or escape as `\;`.
+
+## Scope boundaries
+
+| Concern | Owner |
+|---|---|
+| Session lifecycle - existence, singleton, startup, shutdown | `virtual-agent-bootstrap` (this skill) |
+| The master persona definition | the framework roster (`Tools\user\agents\` canonical, `~\.agents\agents\` deployed) - selected statically by this skill's §3 |
+| Admin workflows once running - ingestion, activity log, kanban orchestration, time keeping, email communication, task injection | `virtual-administrator` |
+| Board mechanics | `jira-kanban-manager` |
+| Development work and spawned sessions - personas, git verification, SDLC routing | the framework roster via `virtual-minion-bootstrap`; selection is this skill's §5 |
+| Generic session abilities - window/tab pattern, shell tabs for user actions | `virtual-session-tools` |
+| Specialized technical functions (e.g., an EA analysis) | a dedicated skill, as the need arises - never `virtual-administrator` |
+| Session summaries handed in from other projects | `virtual-session-collector` |

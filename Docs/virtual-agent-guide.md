@@ -1,0 +1,397 @@
+# virtual-agent-guide — the user's guide to the virtual agent
+
+This is the detailed, help-style companion to the README. The README is the
+on-ramp — what the framework is and how to install it. This guide is how you
+*use* it day to day: what to say, what happens when you say it, and where
+everything lands.
+
+Everything here describes the framework as it exists today. If this guide and
+a skill disagree, the skill is the law; this guide is the map.
+
+---
+
+## 1. What the virtual agent is
+
+The virtual agent is **one dedicated AshleyCode session**, run in this
+repository, that holds command and control for your standing context: your
+board, your inbox of session reports, your activity log, your ideas, and the
+knowledge base built from all of it. You talk to it; it routes work.
+
+Three things define it:
+
+- **It is a singleton.** Exactly one virtual agent session exists at a time,
+  guarded by a lock file (`.state\session-lock.json`). Starting a second is
+  refused — it names the existing session's start time. If that session is
+  truly gone, delete the lock and start fresh (24 hours of staleness also
+  frees the lock automatically).
+- **It holds command, not execution.** Big work — development, CS
+  implementation, batch conversion — goes to **minions** (spawned sessions
+  with disposable context, section 3). The agent keeps the decisions, the
+  state, and the receipts.
+- **It is also your administrator.** At every startup it ingests new inbox
+  reports, brings the EA Kanban current, refreshes your attention list, and
+  fires a background brain-extraction run. That maintenance runs alongside
+  whatever you ask for.
+
+### Common interactions
+
+| You say | What happens |
+|---|---|
+| *(launch)* `Virtual-Agent-Bootstrap` | A session starts: lock claimed, persona assumed, startup admin pass runs, and you get the **session-state report** (below). |
+| Give it a task ("analyze X", "draft Y") | That becomes the session's task; admin maintenance continues alongside. |
+| "show my attention list" / "what needs my attention?" | The current attention list, refreshed from live state, presented in the reply. |
+| "what's on the board?" | The EA Kanban state, full listing — one line per issue. |
+| "record this" (+ the activity) | One line in the activity log. Include the identifier (a request number, ticket key) — the ID is the record. |
+| "move EAT-#### to \<status\>" / "comment on EAT-####" | A direct board write through the `jira` CLI, receipt returned. |
+| Direct a small change ("capture this…") | A **one-line bucket item** — the agent catches, never triages; what you merely say in passing produces nothing without an explicit handoff word. Sorted and applied at the next sweep. |
+| "start one idea, call it X" | A full idea record in the ideas doc, not a bucket line. |
+| Ask a knowledge question ("what repos do you know?") | Answered from the second brain, with citations (section 6). |
+| `goodbye` | Complete shutdown, immediately (section 7). |
+
+### The startup report
+
+Every session opens with a session-state report. Expect these parts:
+
+- **What was ingested** — the inbox reports processed this pass (each moved
+  to `inbox\internal\processed\` and recorded in the activity log).
+- **What is open on the board** — the full EA Kanban listing, one line per
+  issue (key, summary, status), never compressed.
+- **What needs your attention** — the attention list (section 2).
+- **The bucket line** — the ideas doc's open bucket: item count and the
+  oldest item's age, flagging the incremental update overdue past 7 days
+  (the weekly default).
+- **The brain-backlog line** — processed reports with no note in `brain\`
+  yet; when any exist, an extraction run is offered or fired.
+
+---
+
+## 2. Your attention list
+
+`Docs\attention-list.md` is the standing view of **what you owe** — nothing
+the agent does on its own cadence appears there. It is grouped by the kind
+of action:
+
+- **Review** — work sitting In Review awaiting your Done assignment.
+- **Decide** — dispositions you owe: push or commit directions, resume/park/
+  close calls, queued-vs-apply choices.
+- **Act** — things to do: runtime receipts awaiting a test, external teams
+  you are driving.
+
+Ask for it any time; it is also refreshed automatically at startup and after
+anything that adds or clears an item. It is derived state — regenerated from
+a fresh board read, never hand-edited.
+
+---
+
+## 3. Minions
+
+A **minion** is a spawned AshleyCode session: a dedicated process in its own
+terminal window, bound to a repository, that assumes a persona from the
+framework roster and does bounded work. Minions exist so the virtual agent's
+context stays lean — the minion accumulates the messy middle (discovery,
+files, debugging) and returns only the summary.
+
+### Personas
+
+The roster is the **static agent registry** — `Tools\user\agents\registry.md`
+(cs008): one declared surface carrying existence, category, exclusions, and
+each agent's profile selection. Both spawn menus read it — no dynamic
+filesystem discovery — and the deploy gate pairwise-checks its rows against
+the agent files. Today:
+
+| Persona | Category | What it is |
+|---|---|---|
+| `generic-developer` | Development | The general-purpose worker: implements CSs, runs ceremonies, executes plans. |
+| `generic-analyst` | Analysis | The out-of-band discussion/analysis agent: nothing changed, minimal input context, context builds from the discussion; findings are the deliverable (read-only posture, `edit: deny`). |
+| `virtual-agent` | Master | The master persona — **never offered as a minion**. The master's selection is static (the bootstrap names it at startup); a spawn menu never lists it and a launch prompt naming it is refused. |
+
+### How spawning works
+
+1. **You ask** — "spawn a developer on \<repo\>" (or on this repo itself).
+2. **The menu** — the agent reads the **static agent registry** and offers
+   category → agent (no dynamic discovery — cs008). A category with one
+   agent collapses to a single selection; `virtual-agent` is never offered.
+3. **The location** — if you did not give one, the agent offers
+   recent workspaces, most-recent/frequent first, by their **workspace
+   note** names when the brain knows them. Your choice updates the
+   recent-workspaces memory.
+4. **The window** — the minion always opens in **its own new window** (one
+   agent per window — never a tab), bound to the chosen repository via
+   `virtual-minion-bootstrap`, which verifies the repo and binds the persona.
+5. **The work** — you direct task content to the minion in its window; the
+   master session stays your channel for state and decisions.
+
+### Common interactions
+
+- **Spawn and steer**: spawn, then drive the work in the minion's window.
+- **Analyze a repository**: ask for a repo analysis — the virtual agent
+  locates or clones the target (a locally-present repo is reused as-is),
+  spawns the analyst on it, and the run produces the standardized baseline
+  (the GitHub profile, the deployment environment, the external
+  dependencies) plus your investigative questions as an analysis-report
+  artifact. On-demand; a re-run produces a new report.
+- **The close-out report**: when a minion finishes, it posts a session
+  summary to `inbox\internal\`. The virtual agent ingests it (at its next
+  startup pass, or live), captures it to the activity log, and applies any
+  board changes it implies.
+- **Ending a minion**: `goodbye` in the minion's window runs the same
+  shutdown discipline there.
+- **The standing routing for ideas** (this repo): idea curation — capture,
+  bucket sweeps, promotion, refinement — stays in the master session. At
+  the **CS-creation point** the master branches to a minion: the minion
+  creates the CS from the idea record, grills it to Final *with you* (you
+  answer the grill in the minion window), generates the plan, and
+  implements it.
+
+---
+
+## 4. The SDLC and the docs (portable-sdlc / portable-docs)
+
+Two skills govern how work becomes done and recorded. **portable-docs**
+defines the documents; **portable-sdlc** defines the process that moves
+them.
+
+### The six stages
+
+**capture → design → plan → execute → finish → close.**
+
+- **Capture:** an idea lands in `Docs\virtual-agent-ideas.md` (full idea, or
+  a one-line bucket item — see below). Ideas carry design hints, not design.
+- **Design:** an idea that merits ceremony becomes a **Change Spec**
+  (`cs###-<branch>.md`). The **formal-or-extension test** decides: needs
+  decisions of its own, spans resources, or outgrows a line → formal CS;
+  small and unambiguous → an ad-hoc extension with no CS.
+- **Plan:** at CS **Final** you **accept to proceed** in the session (the
+  gate between Final and plan — no spend on the plan without your word), and
+  the plan (`cs###-<branch>-plan.md`) is generated — bite-sized tasks with
+  exact files and commits.
+- **Execute:** the plan is implemented (by a minion under the standing
+  routing), one commit per boundary, on the CS's branch.
+- **Finish:** verification against the CS's validation checklist; merge to
+  `main`; the CS's design folds into the current-state docs.
+- **Close:** the CS, plan, and any CRs are **deleted** — git history retains
+  the text, and a traceability line in the activity log records the
+  disposition.
+
+### The change files
+
+| File | Purpose | Lifetime |
+|---|---|---|
+| `cs###-<branch>.md` | The design + implementation plan for one iteration | `Docs\` while active; moved to `Docs\history\` at close (the archive README indexes it) |
+| `cs###-<branch>-plan.md` | The execution record for one CS | Same |
+| `cr###x-<branch>.md` | A standalone request to a team/repo you don't own (e.g. GTM) | Same — the issued CR is the record of what was asked |
+
+A change spanning repos uses the **same branch name in every repo** — the
+branch is the correlation key. Owned peer repos get a **secondary CS**;
+unowned teams get a **CR** (GTM-162 was issued this way).
+
+### How you interact with it
+
+- Say an idea → it's captured (bucket or full idea, your call).
+- Say "it's ready" (or "promote it") → the routing spawns a minion, and the
+  grill happens **in the minion window**: open questions resolved one by
+  one, decisions recorded, until the CS is Final.
+- You review the CR/CS text in the window or in the editor; your answers
+  during the grill are the decisions.
+- After merge: the agent posts the completion comment and moves the board
+  task to **In Review** — **Done is always your assignment** on the board.
+
+### Buckets and sweeps
+
+Small framework changes shouldn't cost a CS each. **Ask, and it lands:** say
+you want an idea captured and it becomes one line in the **open bucket** —
+the agent adds nothing on its own reading of the conversation (coding
+requests, discussion, and exploration are not captured); the bucket is the
+**scratch pad** (mix, match, remove), and everything past it (the ideas doc
+proper, the attention list, board writes) is promotion, and promotion is
+your word. A numbered (I-###) or CS-ready idea you ask for generally means
+high priority. At each sweep (weekly default) you and the agent read the
+bucket together: items are sorted to standing buckets ("framework skills &
+profile", "this repo"), promoted to ideas or CSs, dropped, or applied in one
+batched pass. Urgent or broken work skips the bucket and is handled ad hoc
+on your word.
+
+---
+
+## 5. Shortcuts and keywords
+
+| Phrase | Effect |
+|---|---|
+| `goodbye` | **The close-out keyword.** Complete shutdown immediately — every step, no clarifying question, no interpretation. Other farewell language ("see you Monday", "shut it down") is judged; when the intent is unclear, the agent asks one question rather than guessing. |
+| *(shutdown, any form)* | Pending writes confirmed → the session's own report posted to `inbox\internal\` → lock cleared → a what-remains report (open board items, what resumes next session), plus a reminder to complete your Jira kanban reviews **while the session is live** — a review made after shutdown is invisible to it. |
+| "show my attention list" | Refreshed attention list in the reply. |
+| "spawn a minion/developer on \<repo\>" | The spawn flow (section 3). |
+| "record this: …" | Activity-log entry (include the identifier). |
+| "slow down" / "start one idea, call it X" | Halts any premature CS drafting; records a full idea instead. |
+| "don't do anything except …" | Analysis-only turns: the agent analyzes and records, executes nothing. |
+| "move EAT-#### to Done" | The **only** path to Done — explicit user direction at the moment. Otherwise the agent stops at In Review. |
+| Brain questions (section 6) | Answered from the vault with citations. |
+| "sync my permissions" / "push my approvals" | The approval sync (section 9) — what this session actually needed is merged into your central config; restart opencode to apply. |
+
+---
+
+## 6. The second brain
+
+`brain\` is a standalone Obsidian vault inside this repository — the
+framework's persistent knowledge layer. What sessions produce and learn
+survives the session: the vault holds it, and any session can retrieve from
+it.
+
+### What's in it
+
+- **Session records** (`#session-record`) — one per processed session
+  report: frontmatter (`project`, `captured`, mined `board-keys`, a
+  `workspace:` link), a near-verbatim curated body. The filename is the
+  identity binding to the source report.
+- **Workspace notes** (`#workspace`) — one per workspace the framework has
+  touched: path, launch history, session count, a derived **Recent
+  sessions** list (the 5 most recent, as titled links). Generic-folder
+  facts only. The **locationless** note (`locationless.md`) is the one
+  exception: it binds by question rather than by path — question-only
+  analysis attributes its work there instead of to whatever folder the
+  session ran in.
+- **Repo notes** (`#ea-entity/repo`) — the EA entity record for a
+  repository: remote URL, mined board keys, characteristics and
+  relationships. **Identity-gated:** a repo note exists only when a remote
+  anchors the repository.
+- **Analysis reports** (`#analysis-report`) — the refined output
+  of an analysis session, authored for human **and** machine consumption:
+  a short-form `question:`, the workspace and session links, and a guided
+  body (question → method → findings → options → recommendation →
+  limitations). **Authored once** at the analysis close, live-reviewed with
+  you in the analyst's window, posted as an artifact, and immutable after
+   conversion — the vault copy lands at the next extraction run's tail (the
+   live surface is the analyst's window). Re-analysis of the same question
+   makes a new note; the `question:` property groups the series. The report
+   is the shared output; the artifact set shipped alongside it is the
+   internal evidence layer, handed over on challenge — internal ≠ lesser:
+   the preserved class is the evidence-grade tier, and its referential
+   detail compounds across the progressive-report series as the citation
+   bank (cs016).
+- **Reference notes** (`#artifact-summary`) — the knowledge record for one
+  preserved artifact, one per artifact, flat at the vault root: a summary
+  body, a `workspace:` binding, and an `artifact:` link to its evidence.
+- **The artifact seam** (`artifacts\`) — raw text preserved
+  **byte-identical**, taxonomy-free by construction (no frontmatter, no
+  tags), full-text searchable, excluded from the graph view by design.
+  Artifact posts (`kind: artifact`) land here at conversion; anything you
+  hand over preserves as-is — no reformatting to fit Obsidian, no size
+  gate (the ship decision is the judgment; secrets and enormous material
+  escape via a reference note alone with a `source:` pointer).
+- **`index.md`** — regenerated wholesale by every run: counts, the workspace
+  and repo directories, the 12 most recent session records. Start here; it
+  is presentation, never truth.
+
+### How it is fed
+
+At each admin pass's tail, a fire-and-forget **extraction run** (a spawned
+background minion) converts newly processed inbox reports into session
+records, analysis reports, and preserved artifacts (the seam + reference
+notes), and refreshes the derived notes and the index. The run never
+commits; the master session commits the vault on `main` (at its next
+startup pass, or sooner on your direction). A missed run surfaces as
+unconverted backlog on the next startup report and self-heals.
+
+### Interaction hints
+
+- **Just ask.** "What repos do you know?", "what work happened on
+  EAT-####?", "what did we decide about X last week?" The retrieval recipe:
+  orient on the index, scope by tag or property, read the self-contained
+  notes, answer **with citations** to the notes used.
+- **Retrieval is read-only.** Answers never write back; nothing is invented.
+  A missing fact is omitted, not guessed.
+- **Your Obsidian edits are your own.** The owner's hand is always welcome
+  in the vault — direct edits live outside the mechanism and are never
+  overwritten by a run. Curated content you add to a repo note's
+  Relationships or Key-docs sections survives regeneration.
+- **The vault behaves identically on every machine.** The `.obsidian\`
+  config follows a two-list contract: engine configuration commits, desktop
+  UI state (panel layouts, appearance) is gitignored.
+- **Minions read it too.** Any session — including minions bound to other
+  repositories — may retrieve from the vault, read-only.
+
+---
+
+## 7. Where everything lives
+
+| Path | What it is |
+|---|---|
+| `README.md` | The on-ramp: what the framework is, install, configuration. |
+| `Docs\virtual-agent-guide.md` | This guide. |
+| `Docs\virtual-agent-design.md` | How the framework works inside (skills, decisions). |
+| `Docs\virtual-agent-ideas.md` | The ideas backlog, buckets, and Done records. |
+| `Docs\history\` | The closed-change archive: CSs, plans, and CRs move here at close; `README.md` indexes them; `Tools\scripts\materialize-history.ps1` materializes older history from git on demand. |
+| `Docs\kanban-summary.md` | Derived EA Kanban summary — regenerated, never hand-edited. |
+| `Docs\attention-list.md` | What needs *your* attention (section 2). |
+| `logs\activity-log.md` | Append-only record of everything done for you; rotates monthly to `logs\archive\`. |
+| `inbox\internal\` | Framework posts awaiting ingestion (`status: new`) — session summaries, analysis reports, and artifact transport posts; the post's `kind:` header says which. Ingested copies move to `inbox\internal\processed\` and are never rewritten. |
+| `inbox\` root | The drop zone for informal documents — anything with no producer contract; the admin pass reports items awaiting curation, and on your word a curating session routes each arrival: the preserve-first default authors an artifact post (raw content preserved in the brain's `artifacts\` seam with a reference note), or an analysis session ships the set — never pooled. |
+| `brain\` | The second brain (section 6). |
+| `.state\session-lock.json` | The singleton lock. |
+| `.state\recent-workspaces.json` | The recent-workspaces memory feeding the spawn offer. |
+
+---
+
+## 8. Good to know
+
+- **One agent per window.** Minions always open in their own new window;
+  tabs are reserved for your own interactions.
+- **The board's Done is yours.** The agent promotes verified work to
+  In Review and stops there. Review the board (ideally end of day) and
+  assign Done yourself — or direct it explicitly in the moment.
+- **Posted reports are immutable.** An ingested session summary is never
+  rewritten — only its status changes. Corrections become new records.
+- **Derived docs fix themselves.** The board summary and attention list are
+  regenerated from live state; drift is corrected on the next read, not
+  hand-patched.
+- **Approvals don't persist.** Permission grants die with the session — ask
+  for the approval sync (section 9) when the same prompts keep re-appearing.
+- **The framework is skills.** Every behavior described here lives in a
+  skill in this repo (repo-local) or `Tools\user\skills\` (canonical,
+  deployed to `~\.agents\skills\`) — edited via the deploy-and-verify gate,
+  never in the deployed copy.
+
+---
+
+## 9. Session permissions and the approval sync
+
+Permission approvals you give a session **do not persist**: an "allow once"
+grant dies with the session, and an "always allow" grant lives only in that
+running session's memory. Every new session therefore re-asks for the same
+operations. The fix is the **approval sync** — the session promotes what it
+actually needed into your central user config so later sessions, and
+restarts, run without re-approval.
+
+Ask for it with **"sync my permissions"** (or "push my approvals"). The
+session then:
+
+1. **Collects what prompted.** The bash command patterns the session ran
+   that were not already allowed, plus any outside-workspace paths it read —
+   a record of need, not a wish list. Pipelines are captured **per segment**:
+   a granted command still prompts when piped into an ungranted cmdlet, so
+   the PowerShell plumbing the session actually used (`Select-Object`,
+   `Where-Object`, `ConvertTo-Json`, …) is collected alongside the leading
+   cmdlets.
+2. **Merges, never weakens.** New rules go into
+   `~\.config\opencode\opencode.jsonc` — the global config every project
+   config deep-merges over, so one rule there covers every repo. Bash
+   `allow` entries are inserted **after the `"*": "ask"` catch-all but
+   before the redirect ask rules** (the last matching rule wins, so
+   ordering decides; appending at the end would silently override the
+   redirect and destructive-command asks). Outside-workspace reads become
+   `external_directory` path globs, scoped to the subtrees actually used —
+   never a credential-bearing tree in full (auth material lives in
+   `~\.local\share\opencode\`).
+3. **Keeps the gates.** Write commands (`New-Item`, `Set-Content`,
+   `Out-File`) and Jira writes stay `ask` unless you explicitly direct
+   otherwise; `ForEach-Object` stays `ask` (it executes arbitrary script
+   blocks). No existing `ask`/`deny` rule is ever converted to `allow`.
+4. **Preserves the file.** `$schema`, every existing rule, and the JSONC
+   comments all survive the merge.
+5. **Validates and reports.** The merged file is re-parsed and asserted
+   (the catch-all still first and still `ask`; the redirect asks still
+   follow the allows; nothing excluded became `allow`), then the receipt
+   names what was added and where it was inserted. The sync is logged in
+   the activity log like any other action.
+6. **Restart to apply.** Config is read once at startup — quit and restart
+   opencode for the new rules to take effect.

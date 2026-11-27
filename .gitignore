@@ -1,0 +1,5 @@
+# Runtime state - session-specific, never committed
+.state/
+
+# Analysis scratch space - transient artifacts, session-scoped, never committed (cs010)
+temp/

@@ -382,7 +382,7 @@ Rules:
     original idea and the primary CS, using the cross-project reference
     format.
   - **Sources:** the CS's intake entries — its `I-###` ideas and/or
-    `EAT-####` Jira tasks (two intake streams, one CS sequence). The
+    `T-###` board tasks (two intake streams, one CS sequence). The
     linkage is N:1 and 0:1, declared here on the CS side.
   - **Overview:** what's changing, in scope, out of scope, and dependencies
     (with their state, e.g. ✅ when already satisfied).

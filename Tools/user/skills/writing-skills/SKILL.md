@@ -174,13 +174,13 @@ Before deploying any skill:
 
 **Create a Tier 1 skill:**
 ```bash
-mkdir -p ~/.config/opencode/skills/my-technique
-touch ~/.config/opencode/skills/my-technique/SKILL.md
+mkdir -p ~/.claude/skills/my-technique
+touch ~/.claude/skills/my-technique/SKILL.md
 ```
 
 **Create a Tier 2 skill:**
 ```bash
-mkdir -p ~/.config/opencode/skills/my-skill/references/core
-touch ~/.config/opencode/skills/my-skill/{SKILL.md,gotchas.md}
-touch ~/.config/opencode/skills/my-skill/references/core/README.md
+mkdir -p ~/.claude/skills/my-skill/references/core
+touch ~/.claude/skills/my-skill/{SKILL.md,gotchas.md}
+touch ~/.claude/skills/my-skill/references/core/README.md
 ```

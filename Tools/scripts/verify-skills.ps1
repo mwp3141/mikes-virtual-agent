@@ -2,8 +2,8 @@
 # Content-normalized: line endings never cause failures (cs004 D12).
 param(
     [string]$CanonicalRoot = (Join-Path $PSScriptRoot "..\user\skills"),
-    [string]$HomeSkillsRoot = (Join-Path $env:USERPROFILE ".agents\skills"),
-    [string]$RepoSkillsRoot = (Join-Path $PSScriptRoot "..\..\.agents\skills"),
+    [string]$HomeSkillsRoot = (Join-Path $env:USERPROFILE ".claude\skills"),
+    [string]$RepoSkillsRoot = (Join-Path $PSScriptRoot "..\..\.claude\skills"),
     [switch]$Quiet
 )
 $ErrorActionPreference = "Stop"
@@ -83,4 +83,4 @@ foreach ($name in ($registryRows.Keys | Where-Object { $agentFiles.BaseName -not
     Write-Host "REGISTRY row without agent file: $name"; $fail++
 }
 if (-not $Quiet) { Write-Host "`nResult: $(if ($fail -eq 0) { 'GREEN' } else { "$fail finding(s)" })" }
-exit ($fail -eq 0 ? 0 : 1)
+if ($fail -eq 0) { exit 0 } else { exit 1 }

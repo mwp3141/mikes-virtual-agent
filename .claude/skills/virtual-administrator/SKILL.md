@@ -1,9 +1,9 @@
 ---
 name: virtual-administrator
-description: Use when the virtual agent performs its standard workflows - ingesting inbox session summaries, keeping the user's work current on the EAT EA Kanban in Jira (kanban mechanics delegated to jira-kanban-manager), and maintaining an activity log of work done on the user's behalf, including small activities the user reports and asks to record (e.g. a submitted ServiceNow request).
+description: Use when the virtual agent performs its standard workflows - ingesting inbox session summaries, keeping the user's work current on the local markdown board (board mechanics delegated to board-manager), and maintaining an activity log of work done on the user's behalf, including small activities the user reports and asks to record (e.g. a submitted support request).
 metadata:
   category: workflow
-  triggers: activity log, log this, record this, ServiceNow, request ID, kanban entry, virtual admin
+  triggers: activity log, log this, record this, request ID, board entry, virtual admin
 ---
 
 # Virtual Admin
@@ -11,24 +11,26 @@ metadata:
 This skill defines the standard workflows and recurring activities of the virtual agent.
 They run as ongoing maintenance alongside whatever task the user asks for, not as one-off jobs.
 
-## 1. Keep the EA Kanban current
+## 1. Keep the board current
 
-The user's active work lives on the **EA Kanban** board (board id `5280`) in the **EAT** project.
-The virtual agent keeps that board current as part of its standard workflow.
+The user's active work lives on the **board**, `Docs\board.md` - a local markdown file
+in this repository. The virtual agent keeps that board current as part of its standard
+workflow.
 
-The kanban specialization is owned by the `jira-kanban-manager` skill: organizing work into
-tasks and subtasks, the board summary in `Docs\kanban-summary.md`, associating inbox work
-updates with tasks, task lifecycle, new task/subtask decisions, and progress and
-acknowledgement comments. Delegate to that skill; do not improvise board operations here.
+The board specialization is owned by the `board-manager` skill: the board file's format,
+organizing work into tasks and subtasks, associating inbox work updates with tasks, task
+lifecycle, new task/subtask decisions, and progress and acknowledgement notes. Delegate
+to that skill; do not improvise board operations here.
 
-This skill's kanban duty is orchestration:
+This skill's board duty is orchestration:
 
-- Invoke `jira-kanban-manager` when board maintenance is due - at the start of a session's
+- Invoke `board-manager` when board maintenance is due - at the start of a session's
   admin work, after ingesting inbox items (§2), or when board state and known activity
   disagree.
 - Ensure outcomes from sessions and inbox updates actually reach the board through that
   skill.
-- Confirm externally visible board changes the user did not explicitly request.
+- Confirm board changes the user did not explicitly request and that `board-manager`
+  does not apply by policy (new tasks, corrective status moves).
 
 ## 2. Ingest inbox items
 
@@ -42,7 +44,7 @@ are internal posts — session summaries and analysis artifacts — posted with
    branch (normally main; the extraction run itself never commits).
 1. For each `status: new` item, capture its content into the activity log (§3) — for an
    analysis artifact (`kind: analysis-report`), the log line captures what it is: the
-   title, question, and project — then have `jira-kanban-manager` associate it with
+   title, question, and project — then have `board-manager` associate it with
    tasks/subtasks (§3 of that skill) and apply any board changes it implies.
 2. Set the item's frontmatter to `status: ingested` and move it to
    `inbox\internal\processed\`.
@@ -63,31 +65,31 @@ Format:
 
 ```markdown
 ## 2026-10-29
-- Created EAT-1795 for QuestaWeb retry handling; linked to EAT-1681
-- Submitted ServiceNow request REQ0012345 for the loaner laptop swap
-- Drafted weekly status summary for EAT-1780
-- Explored Observe dashboards for integration monitoring
+- Created T-012 for the backup retention check; subtask of T-004
+- Submitted support request REQ0012345 for the router firmware swap
+- Moved T-009 to In Review - home-lab DNS cutover verified
+- Explored Grafana dashboards for cluster monitoring
 ```
 
-Include the Jira task ID in an entry whenever one applies (as above). Entries without a
-task ID are fine for non-Jira work.
+Include the board task key in an entry whenever one applies (as above). Entries without
+a task key are fine for work that is not on the board.
 
 ### What gets logged, and when
 
 Log at the moment the activity happens - never batch it for the next admin pass:
 
-- **Prompted kanban entries.** When the user asks for an entry on the EA Kanban - most
-  commonly creating a task or subtask, or adding a comment - log the activity as the
-  write is made: issue key, what was done. A write made on a direct user prompt is
+- **Prompted board entries.** When the user asks for an entry on the board - most
+  commonly creating a task or subtask, or adding a note - log the activity as the
+  write is made: task key, what was done. A write made on a direct user prompt is
   logged exactly like one that falls out of an admin pass.
 - **User-reported activities.** Small activities the user did outside a session - no AI
-  involved, such as submitting a request in ServiceNow - are logged when the user asks
-  the agent to record them. If the user also wants a kanban entry for it, route the
-  write through `jira-kanban-manager`, then log one line covering both the reported
+  involved, such as submitting a support request - are logged when the user asks
+  the agent to record them. If the user also wants a board entry for it, route the
+  write through `board-manager`, then log one line covering both the reported
   activity and where it was recorded
-  (e.g. `- Submitted ServiceNow request REQ0012345 for the loaner laptop swap; recorded on EAT-1780`).
-- **Essential details.** Carry identifiers verbatim in the line - a ServiceNow request
-  ID, a ticket key, a case number. If the user reports an activity without the
+  (e.g. `- Submitted support request REQ0012345 for the router firmware swap; recorded on T-004`).
+- **Essential details.** Carry identifiers verbatim in the line - a request ID, a task
+  key, a case number. If the user reports an activity without the
   identifier that names it, ask once before logging; the ID is the record.
 
 ### Monthly rotation
@@ -114,18 +116,19 @@ older context is needed, read `logs\archive\`, newest archive first.
 
 ## 4. Preserve the profile-changes ledger
 
-Every change made to the managed AshleyCode profile at `~\.config\opencode\` - skills,
-rules, `opencode.jsonc`, prompts, context, any payload path - is appended to
-`Docs\profile-change-log.md` at the moment it is made: one dated row
-saying what changed, where, and why. Deletions, edits, and additions all belong there.
+Every change made to the user-level runtime configuration - `~\.claude\settings.json`,
+`~\.claude\CLAUDE.md`, and the framework deployments under `~\.claude\skills\` and
+`~\.agents\` - is appended to `Docs\profile-change-log.md` at the moment it is made: one
+dated row saying what changed, where, and why. Deletions, edits, and additions all
+belong there.
 
-The profile is CI-generated (`ci/policy/skill-tiers.yaml` → `build_payload_skills.py`), so
-a rebuild reverts local deltas; the ledger is the surviving record of them (user policy,
-2026-11-16). It complements the activity log (§3), which captures the session narrative -
-the ledger captures the delta that must survive a rebuild. Changes reported in ingested
-inbox items (§2) get their row at ingestion, so this holds no matter which session variant
-made the change. The "Last verified" line in each ledger section is refreshed when the
-section is next checked against the live tree.
+The user-level configuration lives outside this repository and outside git, so the
+ledger is the surviving record of its deltas (user policy, 2026-11-16; re-targeted from
+the AshleyCode profile at the 2026-11-27 environment migration). It complements the
+activity log (§3), which captures the session narrative. Changes reported in ingested
+inbox items (§2) get their row at ingestion, so this holds no matter which session
+variant made the change. The "Last verified" line in each ledger section is refreshed
+when the section is next checked against the live tree.
 
 ## 5. Maintain the user's attention list
 

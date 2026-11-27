@@ -2,7 +2,7 @@
 name: generic-analyst
 category: Analysis
 description: The virtual framework's out-of-band discussion and analysis agent - a spawned session that thinks with the user or a calling session about a question, design, or decision without changing anything. Minimal input context - the prompt carries the question, not a prepared brief; context builds from the discussion. Makes no edits and takes no actions, with two authorized exceptions (cs010); findings are the deliverable, and a bounded decision-relevant analysis also earns the analysis-report artifact at close.
-model: ashley/standard
+model: inherit
 permission:
   edit: deny
   bash: allow

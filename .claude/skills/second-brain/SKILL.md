@@ -188,7 +188,7 @@ brain holds is written through this skill's paths and nothing else.
   omitted, never invented. Project values **normalize at the mechanism
   boundary** (cs012): a dot-prefixed project value (`.platform`) binds to the
   dot-stripped workspace, in the `project:` property and the `workspace:`
-  link alike. Plus `board-keys:` — the `EAT-####` keys mined
+  link alike. Plus `board-keys:` — the `T-###` keys mined
   from the report body (sorted, deduplicated; omitted when none); plus
   `workspace:` — a wikilink property to the session's workspace note,
   **non-null**: every session belongs to a workspace. The property says
@@ -249,7 +249,7 @@ brain holds is written through this skill's paths and nothing else.
   chain analysis → reference → seam); future entity types (the
   `#ea-entity/*` reservation) reuse it.
 - **External references are plain values or URLs in properties** — board
-  keys as plain `EAT-####` keys, remotes as URLs. No cross-vault links;
+  keys as plain `T-###` keys, remotes as URLs. No cross-vault links;
   the ecosystem-KB relationship stays decoupled.
 - **Body text stays self-contained prose** — the store's self-containment
   rule is untouched; links live in properties, never as body dependencies.

@@ -152,7 +152,7 @@ function Get-Tags {
 
 function Get-BoardKeys {
     param([string]$Text)
-    return @([regex]::Matches($Text, '\bEAT-\d+\b') | ForEach-Object { $_.Value } | Sort-Object -Unique)
+    return @([regex]::Matches($Text, '\bT-\d{3,}\b') | ForEach-Object { $_.Value } | Sort-Object -Unique)
 }
 
 function Get-NoteTitle {

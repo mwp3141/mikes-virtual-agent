@@ -27,7 +27,7 @@ name: skill-name
 description: Purpose and triggers.
 metadata:
   license: MIT
-  compatibility: opencode
+  compatibility: claude-code
   author: "your-name"
   version: "1.0.0"
   category: "reference"

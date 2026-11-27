@@ -1,13 +1,13 @@
 ---
 name: virtual-session-collector
-description: Use when the user asks to collect, hand off, or report the current agent session to the virtual agent - reviews the virtual-administrator activity log for background context, authors a structured session summary (and, for analyst sessions, the analysis artifact post at close) and posts it to the mpennell-virtual-agent inbox for ingestion. Triggers include "collect session", "send to the virtual agent", "session summary", "hand off this session", "post the analysis artifact". Does not cover Obsidian archiving or general session-history capture.
+description: Use when the user asks to collect, hand off, or report the current agent session to the virtual agent - reviews the virtual-administrator activity log for background context, authors a structured session summary (and, for analyst sessions, the analysis artifact post at close) and posts it to the mikes-virtual-agent inbox for ingestion. Triggers include "collect session", "send to the virtual agent", "session summary", "hand off this session", "post the analysis artifact". Does not cover Obsidian archiving or general session-history capture.
 ---
 
 # Virtual Session Collector
 
 This skill bridges the current agent session — which may run in any project folder — to
-the virtual agent maintained in the `mpennell-virtual-agent` repository
-(`C:\Users\mpennell\source\repos\mpennell-virtual-agent`). It collects what happened in
+the virtual agent maintained in the `mikes-virtual-agent` repository
+(`C:\Users\mwp31\source\repos\mikes-virtual-agent`). It collects what happened in
 this session and posts a structured summary to an inbox that the `virtual-administrator`
 skill later ingests.
 
@@ -16,10 +16,10 @@ end, and it never posts trivial exchanges unless asked. One standing exception: 
 virtual agent session itself submits its own session report when it shuts down — that
 auto-post is pre-authorized by user policy (2026-11-13; see `virtual-agent-bootstrap`
 §4) and needs no per-session ask. Everything below applies to that self-report exactly
-as to a requested hand-off; its project slug is `mpennell-virtual-agent`, and being
+as to a requested hand-off; its project slug is `mikes-virtual-agent`, and being
 inside the repo it needs none of the §4 permissions.
 
-Because the session usually runs outside the `mpennell-virtual-agent` repo, every path it
+Because the session usually runs outside the `mikes-virtual-agent` repo, every path it
 touches there is an external directory and needs permission. See "Configuration
 prerequisite".
 
@@ -28,13 +28,13 @@ prerequisite".
 Before authoring anything, review what the virtual agent already knows:
 
 - The activity log maintained by `virtual-administrator`:
-  `C:\Users\mpennell\source\repos\mpennell-virtual-agent\logs\activity-log.md`.
+  `C:\Users\mwp31\source\repos\mikes-virtual-agent\logs\activity-log.md`.
   The log rolls over at each calendar month; months that have already closed are
-  archived in `C:\Users\mpennell\source\repos\mpennell-virtual-agent\logs\archive\`
+  archived in `C:\Users\mwp31\source\repos\mikes-virtual-agent\logs\archive\`
   as `activity-<year>-<month>.md` (e.g. `activity-2026-10.md`). Read the current log
   first, and go to the archive (newest file first) only when older context is needed.
 - Use it to avoid re-reporting work that is already recorded, and to reference recent
-  context such as recent Jira items and ongoing threads.
+  context such as recent board items and ongoing threads.
 - If the read is permission-blocked from this project, continue without it and say so in
   the summary ("activity log not readable from this project"). A missing background read
   never blocks the hand-off.
@@ -50,7 +50,7 @@ Sections (omit any with nothing to report):
 - **Request** — what the user asked for, in their terms.
 - **Work performed** — what was actually done, with file paths where relevant.
 - **Decisions** — choices made and why.
-- **Jira items** — every issue key the session touched or created (`EAT-####`) and what
+- **Board items** — every task key the session touched or created (`T-###`) and what
   happened to it. This matches the activity log format; never omit keys.
 - **Follow-ups** — work the user agreed to, or that clearly remains.
 - **Open questions** — anything needing a later decision.
@@ -62,7 +62,7 @@ Never include secrets, tokens, or credentials in a summary.
 Post one file per hand-off to:
 
 ```
-C:\Users\mpennell\source\repos\mpennell-virtual-agent\inbox\internal\
+C:\Users\mwp31\source\repos\mikes-virtual-agent\inbox\internal\
 ```
 
 `internal` is the one **producer lane** of the inbox: everything a framework
@@ -98,9 +98,9 @@ Every summary carries this frontmatter:
 category: internal
 kind: session-summary
 project: <project-slug>
-session: <a stable session label - minion-<persona>-<date>[-<n>], or the opencode id when known - stamped identically in every post this session makes>
+session: <a stable session label - minion-<persona>-<date>[-<n>], or the Claude Code session id when known - stamped identically in every post this session makes>
 captured: <YYYY-MM-DDTHH:MM:SS.sssZ>
-agent: opencode
+agent: claude-code
 status: new
 ---
 ```
@@ -197,23 +197,21 @@ status: new
 
 ## 4. Configuration prerequisite
 
-From a project other than `mpennell-virtual-agent`, the inbox write and the activity-log
-read are external-directory accesses. The user's `~/.config/opencode/opencode.jsonc` must
-allow them. Permission rules evaluate the LAST matching pattern, so these allow entries
-must be added after the broad `external_directory` deny rule, at the end of the object:
+From a project other than `mikes-virtual-agent`, the inbox write and the activity-log
+read reach outside the session's working folder. The user-level Claude Code settings
+(`~\.claude\settings.json`) must grant them:
 
-```jsonc
-"permission": {
-  "external_directory": {
-    // ... existing entries ...
-    "C:\\Users\\mpennell\\source\\repos\\mpennell-virtual-agent\\inbox\\**": "allow",
-    "C:\\Users\\mpennell\\source\\repos\\mpennell-virtual-agent\\logs\\**": "allow"
-  }
+```json
+"permissions": {
+  "additionalDirectories": [
+    "C:\\Users\\mwp31\\source\\repos\\mikes-virtual-agent\\inbox",
+    "C:\\Users\\mwp31\\source\\repos\\mikes-virtual-agent\\logs"
+  ]
 }
 ```
 
-Config is loaded once at startup — restart opencode after editing. When the session runs
-inside `mpennell-virtual-agent` itself, no extra permission is needed.
+Settings apply to sessions started after the edit. When the session runs inside
+`mikes-virtual-agent` itself, no extra permission is needed.
 
 If a post is denied anyway, do not retry blindly: give the user the exact rule above,
 offer to write the summary to a local file in the current project so nothing is lost, and
@@ -223,14 +221,14 @@ continue.
 
 - This skill posts files with `status: new` and never touches a posted file again.
 - `virtual-administrator` reads `inbox\internal\`, ingests each post into the activity
-  log (and Jira, where applicable), sets `status: ingested`, and moves the file to
+  log (and the board, where applicable), sets `status: ingested`, and moves the file to
   `inbox\internal\processed\`. Session summaries and artifact posts flow through the
   same pass; the post's `kind:` says what it is.
 - One file per hand-off; never append to or rewrite a posted summary or artifact.
 
 ## 6. Maintenance
 
-The canonical copy of this skill lives in the `mpennell-virtual-agent` repository at
+The canonical copy of this skill lives in the `mikes-virtual-agent` repository at
 `Tools\user\skills\virtual-session-collector\`. The user-level deployment
-(`C:\Users\mpennell\.agents\skills\virtual-session-collector\`) is a copy — edit the
+(`C:\Users\mwp31\.claude\skills\virtual-session-collector\`) is a copy — edit the
 canonical version here, then re-deploy it there.

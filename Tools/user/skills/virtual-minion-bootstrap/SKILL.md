@@ -1,6 +1,6 @@
 ---
 name: virtual-minion-bootstrap
-description: Use when a spawned opencode session starts as a minion of the virtual framework - a dedicated session launched per the launcher pattern, bound to the repository the work targets, that assumes the persona of the agent named in its launch prompt, verifies its working repository, operates under the virtual framework's session-lifecycle requirements, and delivers its outcomes back to the invoking session. Triggers include "minion", "spawned session", "assume the persona".
+description: Use when a spawned Claude Code session starts as a minion of the virtual framework - a dedicated session launched per the launcher pattern, bound to the repository the work targets, that assumes the persona of the agent named in its launch prompt, verifies its working repository, operates under the virtual framework's session-lifecycle requirements, and delivers its outcomes back to the invoking session. Triggers include "minion", "spawned session", "assume the persona".
 metadata:
   category: workflow
   triggers: minion, spawned session, assume the persona, agent session
@@ -9,7 +9,7 @@ metadata:
 # Virtual Minion Bootstrap
 
 This skill is the universal subagent bootstrap of the virtual framework. It
-is loaded as the first prompt of a dedicated opencode session, spawned with
+is loaded as the first prompt of a dedicated Claude Code session, spawned with
 the launcher pattern in §5 of `virtual-agent-bootstrap` and bound to the
 repository the work targets. Loading the skill is what makes a session a
 minion; a project session that has not loaded it is an ordinary work session.
@@ -33,14 +33,14 @@ layer); the minion is persona-agnostic plumbing.
   `virtual-session-collector` (a session summary posted to
   `inbox\internal\`), which `virtual-administrator` ingests.
 - **The second brain (cs006):** the framework's knowledge vault lives at
-  `C:\Users\mpennell\source\repos\mpennell-virtual-agent\brain\` — minions
+  `C:\Users\mwp31\source\repos\mikes-virtual-agent\brain\` — minions
   are **read-only** to it; retrieval follows the `second-brain` skill's
   convention (repo-local to the framework repository). Writes to the vault
   belong to that skill alone; no minion ever writes the vault.
-- When the work serves a task on the EA Kanban, the launching session names
+- When the work serves a task on the board, the launching session names
   it; outcomes reach the board through the invoking session's admin
   workflow — this session never writes the board directly
-  (`jira-kanban-manager` owns board mechanics).
+  (`board-manager` owns board mechanics).
 - **Close-out keyword (user policy, 2026-11-16):** when the user's message
   contains `goodbye` (case-insensitive), this session completely closes out
   — deliver the session summary through `virtual-session-collector`, report
@@ -51,7 +51,7 @@ layer); the minion is persona-agnostic plumbing.
 ## 2. Assume the persona from the launch prompt
 
 - Read the `<agent>` token from the launch prompt and load the named
-  definition from `C:\Users\mpennell\.agents\agents\<agent>.md` — one `.md`
+  definition from `C:\Users\mwp31\.agents\agents\<agent>.md` — one `.md`
   per agent; the frontmatter `name` is the agent's identity; use it exactly
   as written. Never guess from the filename; read the name from the file.
 - The master persona (`virtual-agent`) is refused: a launch prompt naming it
@@ -116,9 +116,9 @@ git status --short --branch        # branch plus uncommitted state
 
 ## 6. Maintenance
 
-The canonical copy of this skill lives in the `mpennell-virtual-agent`
+The canonical copy of this skill lives in the `mikes-virtual-agent`
 repository at `Tools\user\skills\virtual-minion-bootstrap\`. The user-level
-deployment (`C:\Users\mpennell\.agents\skills\virtual-minion-bootstrap\`) is
+deployment (`C:\Users\mwp31\.claude\skills\virtual-minion-bootstrap\`) is
 a copy — edit the canonical version, then re-deploy it SHA256-verified.
 
 ## Scope boundaries
@@ -129,6 +129,6 @@ a copy — edit the canonical version, then re-deploy it SHA256-verified.
 | Selection - which agent a spawn becomes | the invoking session (the master's spawn section) |
 | The agent definitions themselves | the framework roster (`Tools\user\agents\` canonical, `~\.agents\agents\` deployed) |
 | Session lifecycle - existence, singleton, startup, shutdown | `virtual-agent-bootstrap` |
-| Admin workflows - activity log, inbox, kanban | `virtual-administrator` (board mechanics: `jira-kanban-manager`) |
-| Board mechanics | `jira-kanban-manager` |
+| Admin workflows - activity log, inbox, kanban | `virtual-administrator` (board mechanics: `board-manager`) |
+| Board mechanics | `board-manager` |
 | Session summaries handed in from other projects | `virtual-session-collector` |

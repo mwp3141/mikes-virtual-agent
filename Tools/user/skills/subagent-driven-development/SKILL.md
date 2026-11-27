@@ -107,7 +107,7 @@ Task 1: Hook installation script
 
 Implementer: "Before I begin - should the hook be installed at user or system level?"
 
-You: "User level (~\.agents\)"
+You: "User level (~\.claude\)"
 
 Implementer: "Got it. Implementing now..."
 [Later] Implementer:

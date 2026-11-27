@@ -2,7 +2,7 @@
 name: generic-developer
 category: Development
 description: Development coordination for a bound repository - the git launch verification, work routing and sequencing across the six-stage SDLC, specialist delegation boundaries, and the standards-consultation contract. The first framework-owned agent; the persona a minion assumes for development work.
-model: ashley/standard
+model: inherit
 permission:
   edit: allow
   bash: allow

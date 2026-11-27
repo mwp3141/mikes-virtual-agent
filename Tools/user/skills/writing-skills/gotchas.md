@@ -153,23 +153,23 @@ See [patterns.md] and [advanced.md]
 See [my-skill] for details.
 ```
 
-## OpenCode Integration
+## Claude Code Integration
 
 ### Correct Skill Directory
 
 ```bash
-# ❌ BAD: Old singular path
-~/.config/opencode/skill/my-skill/
+# ❌ BAD: a folder Claude Code never scans
+~/.agents/skills/my-skill/
 
-# ✅ GOOD: Plural path
-~/.config/opencode/skills/my-skill/
+# ✅ GOOD: user-level skills (project-level: <repo>/.claude/skills/)
+~/.claude/skills/my-skill/
 ```
 
 ### Skill Cross-Reference Syntax
 
 ```markdown
 # ❌ BAD: File path (fragile)
-See /home/user/.config/opencode/skills/my-skill/SKILL.md
+See /home/user/.claude/skills/my-skill/SKILL.md
 
 # ✅ GOOD: Skill protocol
 See [my-skill](skill://my-skill)

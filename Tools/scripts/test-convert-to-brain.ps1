@@ -50,7 +50,7 @@ status: ingested
 "@ @"
 # Fixture session one
 
-Worked on EAT-1234 fixture things.
+Worked on T-1234 fixture things.
 "@
 
 # 2. kind'd session summary
@@ -65,7 +65,7 @@ status: ingested
 "@ @"
 # Fixture session two
 
-More EAT-1234 fixture work.
+More T-1234 fixture work.
 "@
 
 # 3. locationless session summary
@@ -107,7 +107,7 @@ The harness fixtures only.
 
 ## Findings
 
-EAT-1234 is referenced. The harness proves the artifact path.
+T-1234 is referenced. The harness proves the artifact path.
 
 ## Options
 
@@ -344,7 +344,7 @@ function Read-Note([string]$Name) {
 $n1 = Read-Note "internal-20261120T100000Z-fixtureproj.md"
 Assert-Match $n1 '(?m)^  - session-record\s*$' "note 1 carries the session-record tag"
 Assert-Match $n1 'workspace: "\[\[fixtureproj\]\]"' "note 1 binds workspace fixtureproj"
-Assert-Match $n1 '(?m)^board-keys:\r?\n  - EAT-1234\s*$' "note 1 mines board key EAT-1234"
+Assert-Match $n1 '(?m)^board-keys:\r?\n  - T-1234\s*$' "note 1 mines board key T-1234"
 $n2 = Read-Note "internal-20261121T100000Z-fixtureproj.md"
 Assert-Match $n2 '(?m)^  - session-record\s*$' "note 2 carries the session-record tag"
 $n6 = Read-Note "internal-20261121T140000Z-remoteproj.md"
@@ -359,7 +359,7 @@ Assert-Match $a4 'workspace: "\[\[fixtureproj\]\]"' "artifact 4 derives workspac
 Assert-Match $a4 'session: "\[\[internal-20261120T100000Z-fixtureproj\]\]"' "artifact 4 resolves session id to the session-record note"
 Assert-Match $a4 '(?m)^source: .+/analysis-20261121T120000Z-fixtureproj-fixture-analysis\.md\s*$' "artifact 4 carries source provenance"
 Assert-Match $a4 '(?m)^agent: generic-analyst\s*$' "artifact 4 records the authoring agent"
-Assert-Match $a4 '(?m)^board-keys:\r?\n  - EAT-1234\s*$' "artifact 4 mines board keys from its body"
+Assert-Match $a4 '(?m)^board-keys:\r?\n  - T-1234\s*$' "artifact 4 mines board keys from its body"
 Assert-Match $a4 '(?m)^# Fixture analysis\s*$' "artifact 4 body verbatim (H1 intact)"
 Assert-Match $a4 '(?m)^## Findings\s*$' "artifact 4 body verbatim (Findings intact)"
 Assert-NotMatch $a4 '(?m)^status:' "artifact 4 never carries inbox lifecycle state"

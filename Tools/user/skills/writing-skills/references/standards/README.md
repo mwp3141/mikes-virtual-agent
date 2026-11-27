@@ -11,7 +11,7 @@ Comprehensive reference for creating effective agent skills.
 ## Directory Structure
 
 ```
-~/.config/opencode/skills/
+~/.claude/skills/
   {skill-name}/           # kebab-case, matches `name` field
     SKILL.md              # Required: main skill definition
     references/           # Optional: supporting documentation

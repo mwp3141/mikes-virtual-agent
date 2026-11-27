@@ -73,12 +73,12 @@ hold below (2026-11-24).
 
 | Stage | Owning skill(s) | Serving skills (role) |
 |---|---|---|
-| 1 — Capture | the ideas doc (format: `portable-docs`) | `jira-updates` (Discovery Idea issuance and the external CR's Jira channel); `jira-kanban-manager` (board intake and task lifecycle); `jira-cli-adapter` (the CLI mechanics beneath both); the intake reports are also what the `second-brain` extractor consumes (out-of-band, cs006 D5) |
+| 1 — Capture | the ideas doc (format: `portable-docs`) | `board-manager` (board intake and task lifecycle); the intake reports are also what the `second-brain` extractor consumes (out-of-band, cs006 D5) |
 | 2 — Design | `brainstorming` (facilitate); `grill-me` (iterate the CS to Final) | `multi-agent-brainstorming` (optional formal review for high-stakes/cross-repo designs, user opt-in); the CS structure itself is `portable-docs` |
 | 3 — Plan | `writing-plans` (the writing discipline) | the plan document standard lives in `portable-docs` |
 | 4 — Execute | `test-driven-development`; `subagent-driven-development` or `executing-plans` (the two dispatch shapes); `verification-before-completion` (throughout) | `requesting-code-review` / `receiving-code-review` (the two-stage review's code-quality leg); `systematic-debugging` (the bug discipline inside execution); `using-git-worktrees` (optional isolation mechanics, invoked only when isolation is actually needed) |
 | 5 — Finish | `finishing-a-development-branch` | — |
-| 6 — Close | this skill's merge procedure | `jira-kanban-manager` (the board disposition of the work); the close writes the traceability line to the activity log (cs006 D11) |
+| 6 — Close | this skill's merge procedure | `board-manager` (the board disposition of the work); the close writes the traceability line to the activity log (cs006 D11) |
 
 Out of the map by design: the capture stack is dissolved (cs006) — the
 `second-brain` extractor serves session variants rather than owning a stage
@@ -279,8 +279,8 @@ choosing the ceremony level.
   with their refinement notes, and add the **In progress** pointer to each
   idea. A secondary CS starts from the primary CS instead, and has no
   local idea to pull in or mark.
-- Add the **Sources:** section listing the CS's `I-###` and/or `EAT-####`
-  entries — two intake streams (the ideas doc and Jira tasks), one CS
+- Add the **Sources:** section listing the CS's `I-###` and/or `T-###`
+  entries — two intake streams (the ideas doc and board tasks), one CS
   sequence; the linkage is N:1 and 0:1, declared on the CS side.
 - Use the CS structure from portable-docs, starting in **Draft** status. Record
   what the user has already decided as Decided, and leave genuine unknowns
@@ -395,7 +395,7 @@ for the accepted state, not the implemented state.
    docs, so they describe the new current state.
 2. Move repeatable build and deploy steps into the relevant README.
 3. Mark the addressed ideas as Done, linking the CS. The ideas doc's Done
-   marking is this procedure's procedural act; the Jira board's Done
+   marking is this procedure's procedural act; the board's Done
    assignment remains the user's (board policy). A secondary CS has no
    local idea to mark. Then re-examine every other open idea whose substance
    the CS's outcome touched — implemented, superseded, or made moot — and
@@ -573,10 +573,8 @@ Beyond that:
   cross-references use the `[repo-name] cr###x` format.
 - **Teams are domains; intake is theirs.** Different teams are free to run their own
   work intake - there is no universal issuance channel, and process-interaction details
-  by team and situation are tracked outside Jira (user policy, 2026-11-18). Agree the
-  channel with each owning team before issuing and record it in the CR's status log.
-  The Jira Discovery-Idea pattern is validated for GTM only (2026-11-18) and applies
-  when the target team requests it - one observed channel, not a default.
+  by team and situation are tracked outside the board (user policy, 2026-11-18). Agree
+  the channel with each owning team before issuing and record it in the CR's status log.
 - **Track the requesting side's activity, not the owning team's
   implementation.** The owning team manages its own work; what belongs to
   the requesting side is the alignment and follow-up activity, tracked in
@@ -595,16 +593,16 @@ Beyond that:
 
 - **Ideas are improvements to the product that owns the repo.** Actionable
   work — anything that happens to the user's work, including rollouts of these
-  ideas — is seeded with Jira tickets on the EA Kanban; a ticket references
-  the idea or its change spec. A work item written in an ideas doc is
+  ideas — is seeded as tasks on the board; a task references the idea or
+  its change spec. A work item written in an ideas doc is
   misplaced: move it to the board.
 - **Folder classification in the framework repository**
-  (`mpennell-virtual-agent`): product documents (README, ideas, change specs)
-  live in `Docs\`; derived operational state (`kanban-summary.md`) is
-  regenerated from the board and never hand-edited; transport, audit, and
+  (`mikes-virtual-agent`): product documents (README, ideas, change specs)
+  live in `Docs\`; operational state (`board.md`, the board itself, and
+  `attention-list.md`, derived from it) also lives there; transport, audit, and
   runtime records live in `inbox\`, `logs\`, and `.state\`. This skill is the
   process record; the canonical copy lives at
-  `Tools\user\skills\portable-sdlc\` and is deployed to `~\.agents\skills\`.
+  `Tools\user\skills\portable-sdlc\` and is deployed to `~\.claude\skills\`.
 
 Pass two (the basic-docs conversion) was absorbed by cs005 — this recreation
 is that conversion; pass three (the profile's duplicate stage owners) is

@@ -31,7 +31,7 @@ question(s), if any, come from the user's request.
 
 1. **Determine the location.**
    - If a local path is already known — the standard path
-     `C:\Users\mpennell\source\repos\<repo-name>`, an entry in the
+     `C:\Users\mwp31\source\repos\<repo-name>`, an entry in the
      recent-workspaces memory (`.state\recent-workspaces.json`), or a path
      the user names — and its `origin` matches the target remote, **use it
      as-is**: never pull, never mutate a workspace the user may be working
@@ -40,7 +40,7 @@ question(s), if any, come from the user's request.
    - If the standard path exists but is not the target repo, do not clobber
      it — ask the user.
    - Otherwise **clone**:
-     `git clone https://github.com/<org>/<repo>.git C:\Users\mpennell\source\repos\<repo-name>`
+     `git clone https://github.com/<org>/<repo>.git C:\Users\mwp31\source\repos\<repo-name>`
      When the org is not stated and cannot be resolved from context, ask the
      user — never guess.
 2. **Update the recent-workspaces memory** for the chosen location (path,

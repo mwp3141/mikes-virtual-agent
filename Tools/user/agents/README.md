@@ -7,9 +7,12 @@ the profile-agnostic endgame's first slice).
 
 ## What belongs here
 
-Agent definitions in opencode's standard form: frontmatter (`name`,
-`description`, `model`, `permission`) plus a persona body. Definitions here
-are framework-owned, git-protected, and versioned with the repo.
+Agent definitions with frontmatter (`name`, `category`, `description`,
+`model`, `permission`) plus a persona body. Definitions here are
+framework-owned, git-protected, and versioned with the repo. They are
+personas a session adopts, not Claude Code subagents: they deploy to
+`~\.agents\agents\`, never `~\.claude\agents\`, and `model`/`permission`
+are declared intent (`model: inherit` = the session's own model).
 
 - The `name` frontmatter is the roster identity — it is what the registry row
   declares (the spawn menus present from `registry.md`, not the folder) and
@@ -30,9 +33,9 @@ became the roster's declared surface — the spawn menus present from it and
 the gate pairwise-checks it. User decision 2026-11-17
 stands: the profile's 16 definitions are abandoned as a live dependency
 (the profile's `agents\` folder was deleted 2026-11-18) and retained as an
-idea source — when authoring a framework-owned agent, consult the preserved
-corpus (`C:\Users\mpennell\source\projects\ashleycode-resource-archive`)
-for ideas, then author fresh against the framework's doctrine.
+idea source. The preserved corpus (`ashleycode-resource-archive`) stayed
+in the prior environment and is not available here (2026-11-27 migration);
+author fresh against the framework's doctrine.
 
 ## Deployment
 

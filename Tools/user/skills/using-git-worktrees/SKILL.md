@@ -36,7 +36,7 @@ Test-Path worktrees      # Alternative
 ### 2. Check the project's agent config
 
 ```powershell
-Select-String -Path AGENTS.md, opencode.jsonc -Pattern "worktree.*director" -ErrorAction SilentlyContinue
+Select-String -Path CLAUDE.md, .claude\settings.json -Pattern "worktree.*director" -ErrorAction SilentlyContinue
 ```
 
 **If preference specified:** Use it without asking.

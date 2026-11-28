@@ -5,22 +5,22 @@ generated: true
 
 # Second Brain - Index
 
-Generated 2026-11-27T22:59:53Z by convert-to-brain.ps1. Presentation, never truth - every fact here derives from the notes.
+Generated 2026-11-28T13:19:03Z by convert-to-brain.ps1. Presentation, never truth - every fact here derives from the notes.
 
 ## Counts
 
 - `analysis-report`: 2
 - `artifact-summary`: 0
 - `ea-entity/repo`: 3
-- `session-record`: 14
+- `session-record`: 17
 - `workspace`: 3
 - Artifacts: 0
 
 ## Workspaces
 
 - [[home-lab-kreature]] - repo, last-used 2026-11-27T17:52:37.881Z, 1 session record(s)
-- [[home-lab-operations]] - repo, last-used 2026-11-27T17:39:37.136Z, 1 session record(s)
-- [[mikes-virtual-agent]] - repo, last-used 2026-11-27T21:07:17.635Z, 12 session record(s)
+- [[home-lab-operations]] - repo, last-used 2026-11-27T23:16:35.611Z, 2 session record(s)
+- [[mikes-virtual-agent]] - repo, last-used 2026-11-27T23:18:54.000Z, 14 session record(s)
 
 ## Repos
 
@@ -30,6 +30,9 @@ Generated 2026-11-27T22:59:53Z by convert-to-brain.ps1. Presentation, never trut
 
 ## Recent session records
 
+- [[internal-20261127T231854Z-mikes-virtual-agent-cs018-ingest-brain-ignore-hlo-migration]] - 2026-11-27T23:18:54.000Z - mikes-virtual-agent
+- [[internal-20261127T231635Z-home-lab-operations]] - 2026-11-27T23:16:35.611Z - home-lab-operations
+- [[internal-20261127T230005Z-mikes-virtual-agent-second-brain-extraction-6]] - 2026-11-27T23:00:05.155Z - mikes-virtual-agent
 - [[internal-20261127T210717Z-mikes-virtual-agent-cs018-close]] - 2026-11-27T21:07:17.635Z - mikes-virtual-agent
 - [[internal-20261127T210125Z-mikes-virtual-agent-cs018]] - 2026-11-27T21:01:25.453Z - mikes-virtual-agent
 - [[internal-20261127T205300Z-mikes-virtual-agent-push-to-main-and-i-024]] - 2026-11-27T20:53:00.000Z - mikes-virtual-agent
@@ -39,6 +42,3 @@ Generated 2026-11-27T22:59:53Z by convert-to-brain.ps1. Presentation, never trut
 - [[internal-20261127T192939Z-mikes-virtual-agent-cs017]] - 2026-11-27T19:29:39.923Z - mikes-virtual-agent
 - [[internal-20261127T175522Z-mikes-virtual-agent-second-brain-extraction-2]] - 2026-11-27T17:55:22.000Z - mikes-virtual-agent
 - [[internal-20261127T175237Z-home-lab-kreature-minion-generic-analyst-2026-11-27-2]] - 2026-11-27T17:52:37.881Z - home-lab-kreature
-- [[internal-20261127T174349Z-mikes-virtual-agent-second-brain-extraction]] - 2026-11-27T17:43:49.000Z - mikes-virtual-agent
-- [[internal-20261127T174130Z-mikes-virtual-agent-minion-launch-fix]] - 2026-11-27T17:41:30.000Z - mikes-virtual-agent
-- [[internal-20261127T173937Z-home-lab-operations-minion-generic-analyst]] - 2026-11-27T17:39:37.136Z - home-lab-operations

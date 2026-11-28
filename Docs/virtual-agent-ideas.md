@@ -32,6 +32,59 @@ five items into I-013)
 
 *(empty)*
 
+## I-025 — Session-bound workstation sync: git pull at startup, push at shutdown, a host-stamped lock visible across machines
+
+Minted 2026-11-28 on the user's direction ("create a numbered idea for this
+automation then launch a minion to complete"). It comes from a discussion
+weighing a shared drive (the repo on a `V:` share served from JUPITER, with a
+local mapping as the fallback) against git sync. The user chose git sync
+(user, 2026-11-28: "fine"). The share's one real advantage, a lock that every
+machine can see, is kept here by pushing the lock instead.
+
+- **Pull at startup:** `virtual-agent-bootstrap` §3 runs
+  `Tools\scripts\sync-workstation.ps1 -Direction In` before the lock step
+  (§2). If the remote can't be reached, warn and continue on the local copy
+  rather than refuse.
+- **Push at shutdown:** §4 runs `-Direction Out` after the session report is
+  posted and the lock is cleared, so the report travels with the push. If the
+  push fails, say so loudly and still complete the shutdown.
+- **Host-stamped lock** (user, 2026-11-28: "the lock file should include the
+  host name"): the lock records `host` next to the session id and start time.
+  The refusal evidence names the host. On a different host, the
+  transcript-age check can't see that machine's files, so the refusal says so
+  rather than report a misleading age. `sync-workstation.ps1`'s lock guard
+  names the host too.
+- **A lock every machine can see:** the claim is committed and pushed right
+  after the startup pull, and the lock is cleared as part of the final push.
+  A second workstation's pull then sees "held by <host> since <time>" and
+  refuses. Today `.state\` is gitignored and the lock is per machine.
+
+**Open questions** (the grill agenda):
+
+1. Lock location: move the lock out of the gitignored `.state\` into a
+   tracked path, or track `.state\session-lock.json` alone? What happens to
+   `.state\recent-workspaces.json`?
+2. Running minions: `-Direction Out` asks when `claude` processes are
+   running, and minions trigger it. Should the master ask, skip the check, or
+   report the minions and push anyway?
+3. Offline claim: if the remote can't be reached at startup, the claim can't
+   be pushed. Claim locally with a warning, or refuse?
+4. Dirty tree at startup: `-Direction In` refuses on a dirty tree, for
+   example after a session ended without `goodbye`. How does that fit with
+   the abandoned-session takeover (§2, cs017 D2)?
+5. Commit noise: two extra commits per session (the claim and the
+   depart/clear). Accept them, or fold the claim into an existing commit?
+6. Stranded work: a crashed session's uncommitted work stays on its machine
+   until you're back there. Record it as an accepted limit, or detect it
+   (for example, the lock pushed with no matching close-out)?
+
+**Relationships:** builds on the 2026-11-28 workstation work
+(`sync-workstation.ps1`, `setup-workstation.ps1`, the `pullagent` and
+`pushagent` aliases) and on cs017 D1-D2 (refusal evidence, takeover). It
+touches `virtual-agent-bootstrap` §2-§4, `Tools\scripts\sync-workstation.ps1`,
+`.gitignore`, the README and the user guide §10. Per the standing routing
+(`virtual-agent-bootstrap` §5), CS creation onward goes to a minion.
+
 ## I-024 — Framework layout cleanup: skills to `.agents\`, ashley-standards retired, Obsidian UI state untracked
 
 **✅ Done 2026-11-27** (cs018, closed 2026-11-27 on the user's close direction as the acceptance receipt: D1-D3 deployed skills in `~\.agents\skills\`, each junctioned into `~\.claude\skills\` and gated by `verify-skills.ps1`, D4 the ashley-standards consultation removed, D5 root `.obsidian\` ignored; the `brain\.obsidian\` untrack item **dropped** (user ruling); the dual-runtime idea kept separate — [cs018](history/cs018-migrate-isolated-env.md))

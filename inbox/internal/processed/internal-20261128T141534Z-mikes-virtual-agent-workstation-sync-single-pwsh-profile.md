@@ -5,7 +5,7 @@ project: mikes-virtual-agent
 session: virtual-agent-master-2026-11-28
 captured: 2026-11-28T14:15:34.000Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # Multi-workstation sync, migration branch retired, single PowerShell 7 profile

@@ -340,7 +340,8 @@ unconverted backlog on the next startup report and self-heals.
 | `Docs\attention-list.md` | What needs *your* attention (section 2). |
 | `Docs\profile-change-log.md` | The ledger of changes the framework makes to configuration outside this repo (`~\.claude\`, `~\.agents\`). |
 | `.claude\skills\` | The repo-local skills (bootstrap, administrator, board, brain). |
-| `Tools\user\` | Canonical user-level skills, personas, and rules; deployed with `Tools\scripts\deploy-user.ps1`. |
+| `Tools\user\` | Canonical user-level skills, personas, and rules (deployed with `Tools\scripts\deploy-user.ps1`), plus your shell profile (`shell\profile.ps1`) and `claude\CLAUDE.md` — all deployed by `Tools\scripts\setup-workstation.ps1` (section 10). |
+| `Tools\scripts\sync-workstation.ps1` | The workstation move behind `pullagent` / `pushagent` (section 10). |
 | `logs\activity-log.md` | Append-only record of everything done for you; rotates monthly to `logs\archive\`. |
 | `inbox\internal\` | Framework posts awaiting ingestion (`status: new`) — session summaries, analysis reports, and artifact transport posts; the post's `kind:` header says which. Ingested copies move to `inbox\internal\processed\` and are never rewritten. |
 | `inbox\` root | The drop zone for informal documents — anything with no producer contract; the admin pass reports items awaiting curation, and on your word a curating session routes each arrival: the preserve-first default authors an artifact post (raw content preserved in the brain's `artifacts\` seam with a reference note), or an analysis session ships the set — never pooled. |
@@ -369,8 +370,11 @@ unconverted backlog on the next startup report and self-heals.
   skill in this repo (`.claude\skills\`, repo-local) or `Tools\user\skills\`
   (canonical, deployed to `~\.agents\skills\`, junctioned into `~\.claude\skills\`) — edited via the
   deploy-and-verify gate, never in the deployed copy.
-- **PowerShell 7 is required.** The framework scripts (deploy, verify, the
-  brain converter) run under `pwsh`, not Windows PowerShell 5.1.
+- **PowerShell 7 is the only shell.** The framework scripts (deploy, verify,
+  the brain converter, the workstation pair) run under `pwsh`; Windows
+  PowerShell 5.1 is retired, and your one profile is `$PROFILE` (section 10).
+- **One workstation at a time.** `pushagent` when you leave a machine,
+  `pullagent` when you arrive (section 10).
 
 ---
 
@@ -408,3 +412,51 @@ session then:
 Claude Code's auto mode may refuse an agent's write to the permission
 settings as a self-grant; when it does, the session gives you the exact
 JSON to add yourself.
+
+---
+
+## 10. Workstations
+
+The agent runs on three Windows 11 workstations under the same Microsoft
+account — **one at a time, never simultaneously**. The repo on GitHub is
+what carries it between them; the session lock does not travel (`.state\` is
+gitignored), so the one-at-a-time rule is yours to keep.
+
+**The repo's configuration takes precedence.** Your PowerShell profile,
+`~\.claude\CLAUDE.md`, and the framework skills, personas, and rules all have
+canonical copies under `Tools\user\`; every workstation is set up from them
+and live copies are overwritten without backups. To change your profile,
+edit `Tools\user\shell\profile.ps1` (or ask the agent) — an edit made only in
+`$PROFILE` is lost at the next setup.
+
+**One shell, one profile.** PowerShell 7 (`pwsh`) is the only shell;
+Windows PowerShell 5.1 is retired. The single profile is `$PROFILE`
+(`notepad $profile` opens it), and it carries three commands:
+
+| Command | When | What it does |
+|---|---|---|
+| `pullagent` | Before the first start on a workstation | Refuses if the session lock is held or the tree has uncommitted changes; fetches, switches to the most recently pushed branch, fast-forward pulls, then runs `setup-workstation.ps1` to apply what was pulled. |
+| `runagent` | To start the agent | Opens Claude Code in this repo and loads `virtual-agent-bootstrap`. |
+| `pushagent` | After the last shutdown (`goodbye`) on a workstation | Refuses if the session lock is held; asks first if any `claude` process is still running (close minion windows); commits everything as `sync: depart <host> <utc>` and pushes. |
+
+**Moving to another workstation:**
+
+1. On the one you are leaving: say `goodbye`, close any minion windows, then
+   run `pushagent`.
+2. On the one you are arriving at: open a new pwsh tab, run `pullagent`,
+   then `runagent`.
+
+**A brand-new workstation** (once):
+
+```powershell
+winget install Microsoft.PowerShell Git.Git      # plus Claude Code
+git clone https://github.com/mwp3141/mikes-virtual-agent "$HOME\source\repos\mikes-virtual-agent"
+pwsh -File "$HOME\source\repos\mikes-virtual-agent\Tools\scripts\setup-workstation.ps1"
+```
+
+`setup-workstation.ps1` is idempotent: it checks git and Claude Code,
+deploys the profile to `$PROFILE` (removing any 5.1 or all-hosts profile),
+sets PowerShell 7 as the Windows Terminal default, deploys `CLAUDE.md`, runs
+the framework deploy, and verifies it (`GREEN`). Open Windows Terminal once
+before the first run so its settings file exists. `-DryRun` shows what it
+would change. `~\.claude\settings.json` stays yours to manage.

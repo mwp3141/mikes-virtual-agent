@@ -1,6 +1,6 @@
 # Attention list
 
-Last refreshed: 2026-11-27T23:01:00Z (UTC) · user-directed items only
+Last refreshed: 2026-11-28T13:23:00Z (UTC) · user-directed items only
 
 ## Review
 
@@ -15,4 +15,5 @@ Last refreshed: 2026-11-27T23:01:00Z (UTC) · user-directed items only
 
 ## Act
 
+- **home-lab-operations portable migration strategy awaits approval** — the -7 minion ended before you approved; no files changed. Strategy: (1) annotated tag `cs001-precursor` on 52c692d, (2) migrate `hogwarts-ideas.md` to the portable format, (3) rewrite cs001 (Sources, Owned/External dependencies, Acceptance, struck-in-place questions, `cr001` script comments). Open: add a Buckets section to the ideas doc? push the tag to origin? Approve to have a new minion pick it up from internal-20261127T231635Z (arose 2026-11-27)
 - **Grant cross-project inbox access** — add `permissions.additionalDirectories` (this repo's `inbox` and `logs`, and `~\.agents`) to `~\.claude\settings.json`. The agent's own write was denied as a self-grant, and the setting is still absent as of 23:01Z. The exact JSON is in `Docs\profile-change-log.md`'s pending row and `virtual-session-collector` §4 (arose 2026-11-27)

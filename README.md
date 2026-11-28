@@ -44,8 +44,12 @@ function run-virtual-agent {
     cd "$HOME\source\repos\mikes-virtual-agent"
     claude.exe "Load the virtual-agent-bootstrap skill"
 }
-Set-Alias -Name myagent -Value run-virtual-agent
+Set-Alias -Name runagent -Value run-virtual-agent
 ```
+
+The same profile (canonical `Tools\user\shell\profile.ps1`) carries
+`pullagent` and `pushagent`, which wrap `sync-workstation.ps1 -Direction
+In` and `-Direction Out`.
 
 Repo-local skills (`virtual-agent-bootstrap`, `virtual-administrator`,
 `board-manager`, `second-brain`) live in `.claude\skills\` and load in
@@ -81,6 +85,23 @@ result `GREEN`). Record each deployment in `Docs\profile-change-log.md`.
 - **Shutdown:** pending writes are confirmed, the session submits its own
   session report to `inbox\internal\` (ingested by the next session), the
   lock is cleared, and what remains is reported.
+- **Changing workstations:** the agent runs on one workstation at a time and
+  moves between them through the remote. Run `pullagent` before the first
+  start on a workstation (pulls, then runs `setup-workstation.ps1` to apply
+  what was pulled) and `pushagent` after the last shutdown there (commits
+  everything and pushes).
+- **New workstation:** install PowerShell 7, git, and Claude Code
+  (`winget install Microsoft.PowerShell Git.Git`), clone the repo to
+  `$HOME\source\repos\mikes-virtual-agent`, then run
+  `pwsh -File Tools\scripts\setup-workstation.ps1`. It deploys the single
+  PowerShell 7 profile (`Tools\user\shell\profile.ps1` to `$PROFILE`), retires Windows
+  PowerShell 5.1 profiles, sets PowerShell 7 as the Windows Terminal default,
+  deploys `~\.claude\CLAUDE.md` (`Tools\user\claude\CLAUDE.md`) and the
+  framework, and verifies it. Idempotent: re-run it on any workstation after
+  changing a canonical file under `Tools\user\`. Every workstation is
+  Windows 11 under the same Microsoft account, and the repo's configuration
+  takes precedence: live files are overwritten without backups, so edit the
+  canonicals, never the deployed copies.
 
 ## Configuration
 

@@ -41,7 +41,7 @@ takeover on the user's word posts a reconstructed close-out of the abandoned
 session (cs017). The session runs only
 in this repository and is launched with `claude.exe "Load the
 virtual-agent-bootstrap skill"` (the `run-virtual-agent` profile function,
-alias `myagent`). Minions launch with `claude.exe` from the repository they
+alias `runagent`; `pullagent`/`pushagent` wrap the workstation move). Minions launch with `claude.exe` from the repository they
 work in, under `pwsh`: their own new window — one agent per window
 (placement policy 2026-11-19). The extraction run is a minion too — a
 `generic-developer` on this repo in its own window (corrected 2026-11-27;
@@ -196,7 +196,13 @@ board as tasks that reference the idea or its CS.
 - `Tools\scripts\` — `deploy-user.ps1`, `verify-skills.ps1`,
   `convert-to-brain.ps1` (the extraction converter) with its harness
   `test-convert-to-brain.ps1`, and `materialize-history.ps1`. All require
-  PowerShell 7.
+  PowerShell 7, as do the workstation pair: `setup-workstation.ps1` (idempotent
+  per-machine setup - the canonical shell profile `Tools\user\shell\profile.ps1`
+  and `Tools\user\claude\CLAUDE.md` deployed, 5.1 profiles retired, Windows
+  Terminal defaulted to pwsh, then `deploy-user.ps1` and `verify-skills.ps1`) and
+  `sync-workstation.ps1` (the workstation move: `-Direction In` pulls before the
+  first start on a workstation, `-Direction Out` commits and pushes after the
+  last shutdown).
 - `.claude\skills\` — repo-local skills, loaded by sessions started in this
   repository: `virtual-agent-bootstrap`, `virtual-administrator`,
   `board-manager` (the board), `second-brain` (cs006 — the whole vault

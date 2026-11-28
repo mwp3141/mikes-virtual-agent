@@ -155,12 +155,13 @@ function run-virtual-agent {
     cd "$HOME\source\repos\mikes-virtual-agent"
     claude.exe "Load the virtual-agent-bootstrap skill"
 }
-Set-Alias -Name myagent -Value run-virtual-agent
+Set-Alias -Name runagent -Value run-virtual-agent
 ```
 
-(As of 2026-11-27 this lives in the Windows PowerShell 5.1 profile; pwsh 7
-has no profile, so minion windows - launched under `pwsh` - carry no
-profile functions. Launch lines therefore call `claude.exe` directly.)
+(As of 2026-11-28 this lives in the single PowerShell 7 profile,
+canonical in `Tools\user\shell\profile.ps1` and deployed to `$PROFILE` by `Tools\scripts\setup-workstation.ps1`; the
+Windows PowerShell 5.1 profiles are retired. Launch lines still call `claude.exe` directly, so a
+minion launch never depends on a profile function.)
 
 Minions - the framework's spawned sessions - are selected by the master (the
 context layer) and bound by `virtual-minion-bootstrap`:

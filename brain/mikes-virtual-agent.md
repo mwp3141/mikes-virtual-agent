@@ -3,7 +3,7 @@ tags:
   - workspace
 first-captured: 2026-11-27T13:52:23.000Z
 kind: repo
-last-used: 2026-11-28T20:18:16.000Z
+last-used: 2026-11-29T00:08:55.000Z
 path: C:\Users\mwp31\source\repos\mikes-virtual-agent
 repo: "[[repo-mikes-virtual-agent]]"
 sessions: 19
@@ -14,12 +14,9 @@ sessions: 19
 ## Operational
 
 - Path: C:\Users\mwp31\source\repos\mikes-virtual-agent
-- Launch history: first captured 2026-11-27T13:52:23.000Z, last used 2026-11-28T20:18:16.000Z, 19 session record(s).
+- Launch history: first captured 2026-11-27T13:52:23.000Z, last used 2026-11-29T00:08:55.000Z, 19 session record(s).
 
 ## Recent sessions
 
-- [[internal-20261128T201816Z-mikes-virtual-agent-second-brain-extraction-10|Second-brain extraction run — minion-generic-developer-2026-11-28-4]]
-- [[internal-20261128T200159Z-mikes-virtual-agent-second-brain-extraction-9|Second-brain extraction run — minion-generic-developer-2026-11-28-3]]
-- [[internal-20261128T194043Z-mikes-virtual-agent-second-brain-extraction-8|Second-brain extraction run — minion-generic-developer-2026-11-28-2]]
-- [[internal-20261128T141534Z-mikes-virtual-agent-workstation-sync-single-pwsh-profile|Multi-workstation sync, migration branch retired, single PowerShell 7 profile]]
-- [[internal-20261128T131917Z-mikes-virtual-agent-second-brain-extraction-7|Second-brain extraction run — minion-generic-developer-2026-11-28]]
+- [[internal-20261129T000855Z-mikes-virtual-agent-master-minions-prune-i025|Master session: minion launches, demonstration-record pruning, I-025 / cs019]]
+- [[internal-20261129T000654Z-mikes-virtual-agent-cs019|cs019: session-bound workstation sync (I-025). Delivered, awaiting user acceptance]]

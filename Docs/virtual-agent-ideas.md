@@ -22,7 +22,7 @@ five items into I-013)
 
 ### Open bucket
 
-*(empty)*
+- 2026-11-28 — **Track open ideas and CSs**: every non-closed numbered idea (I-###) and change spec (cs###) is tracked on the attention list or the board, whichever fits: user-owed decisions and acceptances go on the attention list, active work goes on the board as a task. Nothing open lives only in the ideas doc or a CS file (user direction, 2026-11-28 master session) — this repo
 
 ### Framework skills & configuration
 

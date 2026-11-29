@@ -5,7 +5,7 @@ project: mikes-virtual-agent
 session: virtual-agent-master-2026-11-28-2
 captured: 2026-11-29T00:08:55.000Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # Master session: minion launches, demonstration-record pruning, I-025 / cs019

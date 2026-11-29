@@ -5,7 +5,7 @@ project: mikes-virtual-agent
 session: minion-generic-developer-2026-11-28-7
 captured: 2026-11-29T00:06:54.639Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # cs019: session-bound workstation sync (I-025). Delivered, awaiting user acceptance

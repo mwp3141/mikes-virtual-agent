@@ -5,22 +5,22 @@ generated: true
 
 # Second Brain - Index
 
-Generated 2026-11-28T23:25:16Z by convert-to-brain.ps1. Presentation, never truth - every fact here derives from the notes.
+Generated 2026-11-29T00:13:32Z by convert-to-brain.ps1. Presentation, never truth - every fact here derives from the notes.
 
 ## Counts
 
-- `analysis-report`: 4
-- `artifact-summary`: 1
+- `analysis-report`: 2
+- `artifact-summary`: 0
 - `ea-entity/repo`: 3
 - `session-record`: 25
-- `workspace`: 5
-- Artifacts: 1
+- `workspace`: 3
+- Artifacts: 0
 
 ## Workspaces
 
 - [[home-lab-kreature]] - repo, last-used 2026-11-27T17:52:37.881Z, 1 session record(s)
 - [[home-lab-operations]] - repo, last-used 2026-11-27T23:16:35.611Z, 2 session record(s)
-- [[mikes-virtual-agent]] - repo, last-used 2026-11-28T20:18:16.000Z, 19 session record(s)
+- [[mikes-virtual-agent]] - repo, last-used 2026-11-29T00:08:55.000Z, 22 session record(s)
 
 ## Repos
 
@@ -30,8 +30,8 @@ Generated 2026-11-28T23:25:16Z by convert-to-brain.ps1. Presentation, never trut
 
 ## Recent session records
 
-- [[internal-20261128T201816Z-mikes-virtual-agent-second-brain-extraction-10]] - 2026-11-28T20:18:16.000Z - mikes-virtual-agent
-- [[internal-20261128T200159Z-mikes-virtual-agent-second-brain-extraction-9]] - 2026-11-28T20:01:59.000Z - mikes-virtual-agent
+- [[internal-20261129T000855Z-mikes-virtual-agent-master-minions-prune-i025]] - 2026-11-29T00:08:55.000Z - mikes-virtual-agent
+- [[internal-20261129T000654Z-mikes-virtual-agent-cs019]] - 2026-11-29T00:06:54.639Z - mikes-virtual-agent
 - [[internal-20261128T194043Z-mikes-virtual-agent-second-brain-extraction-8]] - 2026-11-28T19:40:43.000Z - mikes-virtual-agent
 - [[internal-20261128T141534Z-mikes-virtual-agent-workstation-sync-single-pwsh-profile]] - 2026-11-28T14:15:34.000Z - mikes-virtual-agent
 - [[internal-20261128T131917Z-mikes-virtual-agent-second-brain-extraction-7]] - 2026-11-28T13:19:17.000Z - mikes-virtual-agent

@@ -1,8 +1,10 @@
 # Attention list
 
-Last refreshed: 2026-11-28T21:05:00Z (UTC) · user-directed items only
+Last refreshed: 2026-11-29T00:09:00Z (UTC) · user-directed items only
 
 ## Review
+
+- **cs019 delivered — awaiting your acceptance** — session-bound workstation sync (I-025), commit `0321bba` on main, not pushed. The receipt is one real master cycle: startup pulls and pushes the claim, then `goodbye` pushes the depart commit and clears the lock. On the receipt, the admin pass runs the stage-6 close (arose 2026-11-28; internal-20261129T000654Z, not yet ingested)
 
 - **my-movies-database cs001 at Final — awaiting your acceptance to proceed** — `docs/cs001-movie-crud-ganymede.md` on branch `movie-crud-ganymede` (movie CRUD endpoints + GANYMEDE deployment cloned from kreature's pattern). The Final revision is uncommitted. On your word the planning step (writing-plans) and a spawned execution minion follow (arose 2026-11-28; internal-20261128T210033Z)
 

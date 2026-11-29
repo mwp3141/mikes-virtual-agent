@@ -1,5 +1,8 @@
 # Activity log
 
+## 2026-11-29
+- Close-out (the user's `goodbye`): pending writes confirmed - activity log current, no board writes this session, attention list refreshed (cs019 awaiting acceptance added); session report posted inbox\internal\internal-20261129T000855Z-mikes-virtual-agent-master-minions-prune-i025.md (label virtual-agent-master-2026-11-28-2); session lock cleared; ran the old bootstrap so no shutdown push - the user runs pushagent (cs019 D9); extraction-11 and cs019 close-outs left for the next startup pass
+
 ## 2026-11-28
 - Launched minion minion-generic-developer-2026-11-28-7 (generic-developer, mikes-virtual-agent, own window) to take I-025 from CS creation through grill, plan and implementation per the standing routing (bootstrap §5); recent-workspaces entry updated
 - Minted I-025 (Session-bound workstation sync: git pull at startup, push at shutdown, a host-stamped lock visible across machines) in Docs\virtual-agent-ideas.md on the user's direction, after the shared-drive vs git-sync discussion (user chose git sync); six open questions as the grill agenda

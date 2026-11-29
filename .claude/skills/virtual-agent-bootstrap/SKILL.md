@@ -38,11 +38,17 @@ specialized workflow earns its own skill, not a new duty in `virtual-administrat
 Exactly one virtual agent session may exist at a time. Enforce it with a lock file:
 
 - Path: `.state\session-lock.json` at the repository root (create `.state\` on first use).
-- **On startup, before claiming the role:** read the lock. If it holds a live session
+  It is the one **tracked** file in `.state\` (cs019): the claim is pushed, so every
+  workstation sees who holds the agent; the rest of `.state\` stays per machine.
+- Shape: `{ "session_id", "started", "host" }` - `host` is `$env:COMPUTERNAME`. A lock
+  without `host` (pre-cs019) is read as "unknown host" and is otherwise valid.
+- **On startup, before claiming the role:** read the lock - after the startup pull (§3
+  step 0), so a lock pushed from another workstation is seen. If it holds a live session
   (start time newer than the staleness threshold and a session id other than the current
   one), refuse to start a second instance and stop - but show the evidence, so the user
   can judge whether the predecessor is still running or was abandoned (cs017 D1):
-  - the predecessor's session id and start time;
+  - the predecessor's session id, start time, and **host** ("held by <host> since
+    <time>");
   - whether a master session report exists for it in `inbox\internal\` (root or
     `processed\`) - a clean shutdown posts one (§4). Match on frontmatter, never a text
     search (a later report may merely mention the id): `kind: session-summary` with
@@ -52,6 +58,10 @@ Exactly one virtual agent session may exist at a time. Enforce it with a lock fi
   - the age of its last transcript write - the modified time of
     `~\.claude\projects\<project-key>\<session-id>.jsonl`, reported as an age, no
     threshold (the 2026-11-27 abandoned session `28b8b5dd` was idle only 13 minutes).
+    When the lock's host is not this machine, that transcript is on the other machine:
+    report "not visible from this host (held on <host>)" instead of an age - never a
+    misleading one. The close-out check above still runs; master reports travel through
+    the remote.
 
   Close the refusal by telling the user: if that session is gone, say so here rather
   than deleting the lock, so its close-out can be rebuilt. Never delete the lock
@@ -64,17 +74,35 @@ Exactly one virtual agent session may exist at a time. Enforce it with a lock fi
   predecessor's start and the takeover, and add a **What was lost** section - anything
   decided in conversation but never logged is unrecoverable; say so rather than invent
   it. The startup admin pass that follows (§3 step 4) ingests it like any other report.
+  Takeover across hosts is allowed (cs019 D4): when the lock's host is another machine,
+  **What was lost** also states that work left uncommitted or unpushed on <host> is not
+  visible from here - it stays on that machine until the user is back there (an accepted
+  limit, cs019 D7).
   A lock the user deletes by hand still frees the role, but skips this recovery.
 - **On startup, as the session begins:** write the lock - the Claude Code session id if
-  known, plus the start timestamp in ISO 8601 UTC.
+  known, the start timestamp in ISO 8601 UTC, and `host`. Then **claim it**: run
+  `Tools\scripts\sync-workstation.ps1 -Direction Claim -Session`, which commits the lock
+  alone as `sync: claim <host> <utc>` and pushes. A failed push is a warning, not a
+  refusal - the claim is committed locally, other workstations cannot see it yet, and the
+  shutdown push (§4) carries it; say so in the startup report.
 - **Staleness:** a lock whose start time is older than 24 hours is stale by default.
-  Replace it and continue. 24 hours is a default, not policy - the user's stated rule
-  wins.
-- **On shutdown:** clear the lock.
+  Replace it and continue. When the stale lock's host is another machine, say which host
+  it was and that its unpushed work may be stranded there. 24 hours is a default, not
+  policy - the user's stated rule wins.
+- **On shutdown:** clear the lock (delete the file); the shutdown push (§4) commits the
+  deletion with the depart commit.
 
 ## 3. Startup
 
-1. Enforce the lock (§2).
+0. Pull (cs019): run `Tools\scripts\sync-workstation.ps1 -Direction In -Session`. It
+   fetches, follows the most recently pushed branch, fast-forward pulls, and applies what
+   was pulled (`setup-workstation.ps1`). It never refuses: on an unreachable remote, a
+   failed fast-forward, or a dirty tree (typically a session here that ended without
+   `goodbye` - its work is left in place for §2's evidence and takeover) it warns, skips
+   the pull, and the session continues on the local copy. Carry any warning into the
+   startup report. Skill changes the pull brings in take effect next session, not this
+   one.
+1. Enforce the lock (§2), then claim it.
 2. Assume the `virtual-agent` persona: read the definition from the framework roster
    (`Tools\user\agents\virtual-agent.md` canonical, `~\.agents\agents\virtual-agent.md`
    deployed) and adopt it as the operating persona for the remainder of the session.
@@ -132,11 +160,18 @@ keyword, or by farewell language judged to mean it:
    so the post needs no external-directory permission. Post the report before clearing
    the lock; it is a pending write like any other.
 3. Clear the lock file (§2).
-4. Report what remains: open board items, anything uningested (other than the session's
+4. Push (cs019): run `Tools\scripts\sync-workstation.ps1 -Direction Out -Session`. It
+   commits everything - the report just posted and the lock deletion included - as
+   `sync: depart <host> <utc>` and pushes, so the next workstation pulls a free lock and
+   this session's report. It never prompts; other `claude` processes (minions possibly
+   still writing) are a warning, and their files ride the next push. A failed push (exit
+   1, `PUSH FAILED`) does not stop the shutdown: say so loudly in step 5's report - the
+   work is committed here but not on the remote, and a manual `pushagent` recovers it.
+5. Report what remains: open board items, anything uningested (other than the session's
    own report just posted, which the next session ingests), and where work resumes next
    session.
 
-**Board-review reminder (user policy, 2026-11-19):** as part of step 4's close-out
+**Board-review reminder (user policy, 2026-11-19):** as part of step 5's close-out
 report, remind the user to complete their board review - the In Review tasks awaiting
 their Done assignment, per the attention list - while the session is still live, so the
 dispositions they give are recorded (board moves, log entries, attention-list refresh).

@@ -1,5 +1,7 @@
-# Runtime state - session-specific, never committed
-.state/
+# Runtime state - session-specific, never committed; except the session lock, which travels
+# through the remote so every workstation sees who holds it (cs019)
+.state/*
+!.state/session-lock.json
 
 # Analysis scratch space - transient artifacts, session-scoped, never committed (cs010)
 temp/

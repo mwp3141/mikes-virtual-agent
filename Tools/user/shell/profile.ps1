@@ -7,12 +7,12 @@ function popout {
     Start-Process pwsh "-NoExit -c cd '$((Get-Location).Path)'"
 }
 
-# before the first start on a workstation
+# manual fallback - the agent pulls at startup itself (cs019); use to sync without starting it
 function pull-virtual-agent {
     & "$HOME\source\repos\mikes-virtual-agent\Tools\scripts\sync-workstation.ps1" -Direction In
 }
 
-# after the last shutdown (goodbye) on a workstation
+# manual fallback - the agent pushes at goodbye itself (cs019); use after a failed shutdown push
 function push-virtual-agent {
     & "$HOME\source\repos\mikes-virtual-agent\Tools\scripts\sync-workstation.ps1" -Direction Out
 }

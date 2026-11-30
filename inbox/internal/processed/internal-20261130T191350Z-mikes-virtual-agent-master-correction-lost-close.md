@@ -5,7 +5,7 @@ project: mikes-virtual-agent
 session: 30b9cda5-055f-4d0b-bb7d-81a5ded962cc
 captured: 2026-11-30T19:13:50.000Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # Correction to internal-20261130T190921Z: the lost cs002 close ran on MIKES-WIN11

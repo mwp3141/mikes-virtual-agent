@@ -1,12 +1,16 @@
 ---
-category: internal
-kind: session-summary
+tags:
+  - session-record
 project: mikes-virtual-agent
 session: 30b9cda5-055f-4d0b-bb7d-81a5ded962cc
 captured: 2026-11-30T19:09:21.000Z
 agent: claude-code
-status: new
+board-keys:
+  - T-001
+source: inbox/internal/processed/internal-20261130T190921Z-mikes-virtual-agent-master-transcripts-closes.md
+workspace: "[[mikes-virtual-agent]]"
 ---
+
 
 # Master session: minion transcript fix, cs002 and cs001 closed
 

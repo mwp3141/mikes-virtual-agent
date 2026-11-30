@@ -5,7 +5,7 @@ project: mikes-virtual-agent
 session: 30b9cda5-055f-4d0b-bb7d-81a5ded962cc
 captured: 2026-11-30T19:20:57.000Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # cs019 closed (master session reopened after `goodbye`)

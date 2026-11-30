@@ -1,6 +1,9 @@
 # Activity log
 
 ## 2026-11-30
+- Close-out (the user's `goodbye`): pending writes confirmed (activity log current, the board's T-001 association logged, attention list current); session report posted inbox\internal\internal-20261130T211816Z-mikes-virtual-agent-master-ideas-conformity-i026.md (label virtual-agent-master-2026-11-30-5); extraction -21 and cs020 minion -30-16 close-outs left for the next pass; session lock cleared; depart push via `Out -Session`
+- Spawned minion-generic-developer-2026-11-30-16 (generic-developer) on mikes-virtual-agent, own window, launch line with the environment clear, on the user's direction: create the I-026 change spec (cs020) per portable-sdlc and refine it with the user to Final, stopping at the stage-3 gate; close-out to inbox\internal\; recent-workspaces entry updated
+- Committed and pushed I-026 with the attention-list and activity-log updates on the user's word as `ba205d7` (`d6c1b84..ba205d7`)
 - Created I-026 in Docs\virtual-agent-ideas.md on the user's request: track open numbered ideas and change specs on the board or attention list, with their portable-sdlc stage. It absorbs the 2026-11-28 bucket line "Track open ideas and CSs", which was removed from the open bucket. Updated the Docs\attention-list.md bucket-line scope item to point at I-026 (uncommitted)
 - Repaired the Status lines of archived Docs\history\cs001-cs016 (Implementing/Final) to `Closed <idea Done date>`, keeping the prior text; committed and pushed on the user's word as `d6c1b84` (`e89e7ce..d6c1b84`). Open-CS survey across the three owned repos found none open; kreature and hogwarts status lines already correct
 - Committed and pushed the ideas-doc corrections on the user's word, ideas doc only in each repo, to `main`: mikes-virtual-agent `e89e7ce` (`4a78be1..e89e7ce`), home-lab-kreature `b7f31d8` (`93c6f73..b7f31d8`), home-lab-operations `425592e` (`d3ceab0..425592e`)

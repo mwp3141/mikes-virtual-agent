@@ -44,7 +44,7 @@ function run-virtual-agent {
     cd "$HOME\source\repos\mikes-virtual-agent"
     claude.exe "Load the virtual-agent-bootstrap skill"
 }
-Set-Alias -Name runagent -Value run-virtual-agent
+Set-Alias -Name myagent -Value run-virtual-agent
 ```
 
 The same profile (canonical `Tools\user\shell\profile.ps1`) carries

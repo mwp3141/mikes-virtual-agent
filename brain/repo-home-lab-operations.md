@@ -1,6 +1,8 @@
 ---
 tags:
   - ea-entity/repo
+board-keys:
+  - T-001
 remote: https://github.com/mwp3141/home-lab-operations
 ---
 
@@ -9,7 +11,7 @@ remote: https://github.com/mwp3141/home-lab-operations
 ## Characteristics
 
 - Remote: https://github.com/mwp3141/home-lab-operations
-- Board keys: none recorded
+- Board keys: T-001
 - Key docs: none recorded.
 
 ## Relationships

@@ -41,7 +41,7 @@ takeover on the user's word posts a reconstructed close-out of the abandoned
 session (cs017). The session runs only
 in this repository and is launched with `claude.exe "Load the
 virtual-agent-bootstrap skill"` (the `run-virtual-agent` profile function,
-alias `runagent`; `pullagent`/`pushagent` wrap the workstation move). Minions launch with `claude.exe` from the repository they
+alias `myagent`; `pullagent`/`pushagent` wrap the workstation move). Minions launch with `claude.exe` from the repository they
 work in, under `pwsh`: their own new window — one agent per window
 (placement policy 2026-11-19). The extraction run is a minion too — a
 `generic-developer` on this repo in its own window (corrected 2026-11-27;

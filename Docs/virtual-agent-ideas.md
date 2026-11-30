@@ -24,6 +24,7 @@ five items into I-013)
 
 - 2026-11-28 — **Track open ideas and CSs**: every non-closed numbered idea (I-###) and change spec (cs###) is tracked on the attention list or the board, whichever fits: user-owed decisions and acceptances go on the attention list, active work goes on the board as a task. Nothing open lives only in the ideas doc or a CS file (user direction, 2026-11-28 master session) — this repo
 - 2026-11-29 — **Grill deferrals to Followers** ✅ *Applied ad hoc 2026-11-29 (user direction: needed for hogwarts cs001). Close disposition chosen by the agent: Followers minted as open ideas at stage 6 — confirm at the sweep, then remove this line*: during the CS grill, changes the user chooses to defer move to a new **Followers** section of the CS, and the approved changes that stay in scope are labeled **MVP**. This gives the CS a first-class MVP/deferred split, which `portable-docs` and `portable-sdlc` lacked (the precursor's MVP/phase language survives in hogwarts cs001 and kreature cs002) (user direction, 2026-11-29) — framework skills (`portable-sdlc` grill, `portable-docs` CS structure)
+- 2026-11-30 — **Host, Cluster, Namespace entities**: add three EA entities, Host, Cluster and Namespace, to the brain schema (user direction, 2026-11-30 master session) — framework skills (`second-brain` schema; the `enterprise-architect` metamodel likely follows)
 
 ### Framework skills & configuration
 

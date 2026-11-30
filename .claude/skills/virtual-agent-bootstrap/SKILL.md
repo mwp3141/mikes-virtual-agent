@@ -190,7 +190,7 @@ function run-virtual-agent {
     cd "$HOME\source\repos\mikes-virtual-agent"
     claude.exe "Load the virtual-agent-bootstrap skill"
 }
-Set-Alias -Name runagent -Value run-virtual-agent
+Set-Alias -Name myagent -Value run-virtual-agent
 ```
 
 (As of 2026-11-28 this lives in the single PowerShell 7 profile,

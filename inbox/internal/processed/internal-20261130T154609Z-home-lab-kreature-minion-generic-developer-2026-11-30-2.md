@@ -5,7 +5,7 @@ project: home-lab-kreature
 session: minion-generic-developer-2026-11-30-2
 captured: 2026-11-30T15:46:09.960Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # kreature cs002: H4 in progress, paused for a workstation reboot

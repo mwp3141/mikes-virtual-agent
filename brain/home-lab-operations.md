@@ -3,10 +3,10 @@ tags:
   - workspace
 first-captured: 2026-11-27T17:39:37.136Z
 kind: repo
-last-used: 2026-11-30T03:02:36.448Z
+last-used: 2026-11-30T16:58:33.618Z
 path: C:\Users\mwp31\source\repos\home-lab-operations
 repo: "[[repo-home-lab-operations]]"
-sessions: 7
+sessions: 9
 ---
 
 # home-lab-operations
@@ -14,12 +14,12 @@ sessions: 7
 ## Operational
 
 - Path: C:\Users\mwp31\source\repos\home-lab-operations
-- Launch history: first captured 2026-11-27T17:39:37.136Z, last used 2026-11-30T03:02:36.448Z, 7 session record(s).
+- Launch history: first captured 2026-11-27T17:39:37.136Z, last used 2026-11-30T16:58:33.618Z, 9 session record(s).
 
 ## Recent sessions
 
+- [[internal-20261130T165833Z-home-lab-operations-minion-generic-developer-2026-11-30-5-closeout|Close-out (the user's `goodbye`): hogwarts cs001]]
+- [[internal-20261130T165631Z-home-lab-operations-minion-generic-developer-2026-11-30-5|hogwarts cs001: MVP window finished, delivered and awaiting user acceptance]]
 - [[internal-20261130T030236Z-home-lab-operations-minion-generic-developer-2026-11-29-8|cs001 execution: Phase A complete, MVP window paused at S2]]
 - [[internal-20261130T005547Z-home-lab-operations-minion-generic-developer-7|Session checkpoint: cs001 plan spawned, Phase A started (home-lab-operations)]]
 - [[internal-20261130T002043Z-home-lab-operations-minion-generic-developer|Session summary — cs001 grilled to Final (home-lab-operations)]]
-- [[internal-20261129T230629Z-home-lab-operations-minion-generic-developer|Session summary — home-lab-operations cs001 grill (started, not progressed)]]
-- [[internal-20261129T004220Z-home-lab-operations-minion-generic-developer|Session summary — portable-sdlc migration of home-lab-operations]]

@@ -18,7 +18,7 @@
 #   (install Claude Code - https://claude.com/claude-code)
 #   git clone https://github.com/mwp3141/mikes-virtual-agent "$HOME\source\repos\mikes-virtual-agent"
 #   pwsh -File "$HOME\source\repos\mikes-virtual-agent\Tools\scripts\setup-workstation.ps1"
-# then open a new pwsh tab and run pullagent (sync-workstation -Direction In), then runagent.
+# then open a new pwsh tab and run pullagent (sync-workstation -Direction In), then myagent.
 param([switch]$DryRun, [switch]$FromSync)   # -FromSync: called by sync-workstation -Direction In
 $ErrorActionPreference = 'Stop'
 $repo  = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
@@ -99,4 +99,4 @@ else {
 Write-Step 'Result'
 if ($problems) { $problems | ForEach-Object { Write-Warning $_ }; Write-Host 'Fix the items above and re-run.' -ForegroundColor Yellow; exit 1 }
 Write-Host "Workstation $env:COMPUTERNAME ready$(if ($DryRun) { ' (dry run - nothing changed)' })." -ForegroundColor Green
-if (-not $FromSync) { Write-Host 'Next: pullagent, then runagent.' }
+if (-not $FromSync) { Write-Host 'Next: pullagent, then myagent.' }

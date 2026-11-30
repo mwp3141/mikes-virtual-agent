@@ -23,6 +23,16 @@ function run-virtual-agent {
     claude.exe "Load the virtual-agent-bootstrap skill"
 }
 
+# OpenCode CLI (bundled with OpenCode Desktop), started in the current folder.
+# Picks the newest version under %APPDATA%\ai.opencode.desktop\cli\. With no
+# arguments it opens the current folder as the project; arguments pass through.
+function run-opencode-cli {
+    $cli = Get-ChildItem "$env:APPDATA\ai.opencode.desktop\cli\*\opencode-cli.exe" -ErrorAction SilentlyContinue |
+        Sort-Object { [version]($_.Directory.Name -replace '-.*$', '') } -Descending | Select-Object -First 1
+    if (-not $cli) { Write-Error 'opencode-cli.exe not found - is OpenCode Desktop installed?'; return }
+    if ($args.Count -eq 0) { & $cli.FullName (Get-Location).Path } else { & $cli.FullName @args }
+}
+
 # LF - https://github.com/gokcehan/lf
 function lf-cli-explorer {
     & "$HOME\.util\lf.exe" @args
@@ -37,5 +47,6 @@ if (Test-Path($ChocolateyProfile)) {
 
 Set-Alias -Name pullagent -Value pull-virtual-agent
 Set-Alias -Name pushagent -Value push-virtual-agent
-Set-Alias -Name runagent -Value run-virtual-agent
+Set-Alias -Name myagent -Value run-virtual-agent
+Set-Alias -Name opencode -Value run-opencode-cli
 Set-Alias -Name lf -Value lf-cli-explorer

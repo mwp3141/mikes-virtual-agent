@@ -436,7 +436,7 @@ Windows PowerShell 5.1 is retired. The single profile is `$PROFILE`
 | Command | When | What it does |
 |---|---|---|
 | `pullagent` | Before the first start on a workstation | Refuses if the session lock is held or the tree has uncommitted changes; fetches, switches to the most recently pushed branch, fast-forward pulls, then runs `setup-workstation.ps1` to apply what was pulled. |
-| `runagent` | To start the agent | Opens Claude Code in this repo and loads `virtual-agent-bootstrap`. |
+| `myagent` | To start the agent | Opens Claude Code in this repo and loads `virtual-agent-bootstrap`. |
 | `pushagent` | After the last shutdown (`goodbye`) on a workstation | Refuses if the session lock is held; asks first if any `claude` process is still running (close minion windows); commits everything as `sync: depart <host> <utc>` and pushes. |
 
 **Moving to another workstation:**
@@ -444,7 +444,7 @@ Windows PowerShell 5.1 is retired. The single profile is `$PROFILE`
 1. On the one you are leaving: say `goodbye`, close any minion windows, then
    run `pushagent`.
 2. On the one you are arriving at: open a new pwsh tab, run `pullagent`,
-   then `runagent`.
+   then `myagent`.
 
 **A brand-new workstation** (once):
 

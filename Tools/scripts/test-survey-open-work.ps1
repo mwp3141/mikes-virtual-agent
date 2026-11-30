@@ -109,18 +109,36 @@ $missing = Join-Path $scratch "fixture-missing"
 # --- registry and board ---
 $registry = Join-Path $scratch "owned-repos.md"
 $rows = @(
-    "| fixture-good | fixture | $($good.Clone) | $($good.Bare) | main | 2 open $d I-001, I-004 | 2026-11-30 test |"
-    "| fixture-dirty | fixture | $($dirty.Clone) | $($dirty.Bare) | main | none | 2026-11-30 test |"
-    "| fixture-branch | fixture | $($branch.Clone) | $($branch.Bare) | main | none | 2026-11-30 test |"
-    "| fixture-behind | fixture | $($behind.Clone) | $($behind.Bare) | main | none | 2026-11-30 test |"
-    "| fixture-ahead | fixture | $($ahead.Clone) | $($ahead.Bare) | main | none | 2026-11-30 test |"
-    "| fixture-nofetch | fixture | $($nofetch.Clone) | n/a | main | none | 2026-11-30 test |"
-    "| fixture-missing | fixture | $missing | n/a | main | none | 2026-11-30 test |"
+    "| fixture-good | fixture | $($good.Clone) | $($good.Bare) | main | 2026-11-30 test |"
+    "| fixture-dirty | fixture | $($dirty.Clone) | $($dirty.Bare) | main | 2026-11-30 test |"
+    "| fixture-branch | fixture | $($branch.Clone) | $($branch.Bare) | main | 2026-11-30 test |"
+    "| fixture-behind | fixture | $($behind.Clone) | $($behind.Bare) | main | 2026-11-30 test |"
+    "| fixture-ahead | fixture | $($ahead.Clone) | $($ahead.Bare) | main | 2026-11-30 test |"
+    "| fixture-nofetch | fixture | $($nofetch.Clone) | n/a | main | 2026-11-30 test |"
+    "| fixture-missing | fixture | $missing | n/a | main | 2026-11-30 test |"
+)
+# The Open work table (cs020 D9). fixture-good's rows agree with its board tasks; the
+# malformed row is the demotion-note regression (it must never count as stage 1).
+# fixture-missing's clone is skipped, but its rows still get the registry/board check.
+$work = @(
+    "| fixture-good | I-001 | Open idea | Open, stage 1 |"
+    "| fixture-good | I-004 | Another open idea | Open, stage 1 |"
+    "| fixture-good | I-002 | Addressed idea | In progress, cs001 |"
+    "| fixture-good | (I-005${d}I-019 demoted) | demotion note | Open, stage 1 |"
+    "| fixture-good | cs001 | Draft one | Stage 2, Draft |"
+    "| fixture-good | cs007 | Delivered | Stage 4, Implementing |"
+    "| fixture-good | cs008 | Closed one | Stage 5, Delivered, awaiting acceptance |"
+    "| fixture-good | cs009 | Gone | Stage 3, Final, accepted to proceed |"
+    "| fixture-missing | cs010 | Stage mismatch | Stage 3, Final, accepted to proceed |"
+    "| fixture-missing | cs011 | Row without task | Stage 2, Draft |"
 )
 Write-File $registry ((@(
     "# Owned repos", "",
-    "| Repo | Prefix | Path | Remote | Default branch | Stage 1 | Last confirmed |",
-    "|---|---|---|---|---|---|---|") + $rows) -join "`n")
+    "| Repo | Prefix | Path | Remote | Default branch | Last confirmed |",
+    "|---|---|---|---|---|---|") + $rows + @(
+    "", "## Open work", "",
+    "| Repo | Number | Short description | Status |",
+    "|---|---|---|---|") + $work) -join "`n")
 
 $board = Join-Path $scratch "board.md"
 Write-File $board @"
@@ -152,6 +170,16 @@ Last updated: 2026-11-30T00:00:00Z (UTC) · next key: T-010
 - Source: fixture-good cs008
 - Stage: 5 Finish
 
+### T-005 Fixture cs010
+- Created: 2026-11-30 · Last activity: 2026-11-30
+- Source: fixture-missing cs010
+- Stage: 4 Execute
+
+### T-006 Fixture cs012
+- Created: 2026-11-30 · Last activity: 2026-11-30
+- Source: fixture-missing cs012
+- Stage: 2 Design
+
 ## Done
 "@
 
@@ -165,7 +193,8 @@ $after = @{
     registry = (Get-FileHash $registry).Hash; board = (Get-FileHash $board).Hash
     good = (& git -C $good.Clone status --porcelain) -join "|"
 }
-function Get-Row([string]$Repo, [string]$Item) { $out | Where-Object { $_.Repo -eq $Repo -and $_.Item -eq $Item } | Select-Object -First 1 }
+function Get-Row([string]$Repo, [string]$Item) { $out | Where-Object { $_.Repo -eq $Repo -and $_.Item -eq $Item -and $_.Note -notmatch '^registry/board' } | Select-Object -First 1 }
+function Get-RecordRow([string]$Repo, [string]$Item) { $out | Where-Object { $_.Repo -eq $Repo -and $_.Item -eq $Item -and $_.Note -match '^registry/board' } | Select-Object -First 1 }
 
 # D5 rows
 $r = Get-Row fixture-good cs001; Assert-True ($r -and $r.Observed -eq "2 Design" -and -not $r.Differs) "Draft -> 2 Design, matches the board"
@@ -178,7 +207,14 @@ $r = Get-Row fixture-good cs007; Assert-True ($r -and $r.Observed -eq "5 Finish"
 $r = Get-Row fixture-good cs008; Assert-True ($r -and $r.Observed -eq "6 Close" -and $r.Differs -and $r.Note -match "history") "history -> 6 Close, differs from recorded 5"
 $r = Get-Row fixture-good cs009; Assert-True ($r -and $r.Differs -and $r.Note -match "source missing") "board CS with no file -> contradiction"
 $r = Get-Row fixture-good cs003; Assert-True ($r -and $r.Differs -and $r.Note -match "untracked") "CS with no board task -> untracked, differs"
-$r = Get-Row fixture-good stage-1; Assert-True ($r -and $r.Observed -eq "2 open" -and -not $r.Differs) "stage-1 ids I-001, I-004 match the registry"
+$r = Get-Row fixture-good stage-1; Assert-True ($r -and $r.Observed -eq "I-001, I-004" -and $r.Recorded -eq "I-001, I-004" -and -not $r.Differs) "stage-1 ids I-001, I-004 match the Open work table (demotion note not counted)"
+$r = Get-Row fixture-good malformed; Assert-True ($r -and $r.Differs -and $r.Note -match "I-005") "malformed Number cell reported, never counted"
+
+# Registry/board consistency (D9) - runs without a clone (fixture-missing is skipped)
+Assert-True (-not (Get-RecordRow fixture-good cs001)) "row and task agree -> no consistency row"
+$r = Get-RecordRow fixture-missing cs010; Assert-True ($r -and $r.Differs -and $r.Recorded -eq "3 Plan" -and $r.Observed -eq "4 Execute") "row stage 3 vs board stage 4 -> mismatch"
+$r = Get-RecordRow fixture-missing cs011; Assert-True ($r -and $r.Differs -and $r.Note -match "no board task") "CS row without a board task"
+$r = Get-RecordRow fixture-missing cs012; Assert-True ($r -and $r.Differs -and $r.Note -match "no Open work row") "board task without a CS row"
 
 # Guard skips
 $r = Get-Row fixture-dirty "-";   Assert-True ($r -and $r.Note -match "dirty tree") "skip: dirty tree"
@@ -187,7 +223,7 @@ $r = Get-Row fixture-behind "-";  Assert-True ($r -and $r.Note -match "1 behind"
 $r = Get-Row fixture-ahead "-";   Assert-True ($r -and $r.Note -match "1 ahead") "skip: ahead of upstream"
 $r = Get-Row fixture-nofetch "-"; Assert-True ($r -and $r.Note -match "fetch failed") "skip: fetch failed"
 $r = Get-Row fixture-missing "-"; Assert-True ($r -and $r.Note -match "path missing") "skip: path missing"
-Assert-True (@($out | Where-Object { $_.Repo -ne "fixture-good" -and $_.Item -ne "-" }).Count -eq 0) "skipped repos emit no item rows"
+Assert-True (@($out | Where-Object { $_.Repo -ne "fixture-good" -and $_.Item -ne "-" -and $_.Note -notmatch '^registry/board' }).Count -eq 0) "skipped repos emit no clone-derived item rows"
 
 # Read-only
 Assert-True ($before.registry -eq $after.registry) "registry unchanged"

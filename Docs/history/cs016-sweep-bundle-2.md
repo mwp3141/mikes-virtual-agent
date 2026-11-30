@@ -1,6 +1,6 @@
 # cs016 — The 2026-11-26 sweep bundle: the framework's open items consolidated
 
-> **Status:** Final — accepted to proceed 2026-11-26 (branch `sweep-bundle-2`; grilled to Final with all nine open questions resolved in-window, then accepted in the same window per D25)
+> **Status:** Closed 2026-11-26 (status line repaired 2026-11-30; the date is the idea's Done date) — previously Final — accepted to proceed 2026-11-26 (branch `sweep-bundle-2`; grilled to Final with all nine open questions resolved in-window, then accepted in the same window per D25)
 
 ## Addresses
 

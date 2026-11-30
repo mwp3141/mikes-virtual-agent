@@ -1,6 +1,6 @@
 # cs011 — repo-analysis
 
-> **Status:** Final — branch `repo-analysis` — implementation complete
+> **Status:** Closed 2026-11-23 (status line repaired 2026-11-30; the date is the idea's Done date) — previously Final — branch `repo-analysis` — implementation complete
 > (2026-11-23); the first live run is user-initiated from the virtual agent
 > session (amended 2026-11-23, user direction).
 

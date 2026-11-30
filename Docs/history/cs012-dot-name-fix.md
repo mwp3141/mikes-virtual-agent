@@ -1,6 +1,6 @@
 # cs012 — The dot-name fix: vault note normalization for dot-prefixed workspaces
 
-> **Status:** Final — branch `dot-name-fix` (direct-to-main, cs009 D8 posture)
+> **Status:** Closed 2026-11-23 (status line repaired 2026-11-30; the date is the idea's Done date) — previously Final — branch `dot-name-fix` (direct-to-main, cs009 D8 posture)
 > **Started:** 2026-11-23
 > **Grilled to Final:** 2026-11-23 — all seven open questions resolved in-window
 > **Plan:** [cs012-dot-name-fix-plan.md](cs012-dot-name-fix-plan.md)

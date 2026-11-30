@@ -1,6 +1,6 @@
 # cs014 — Artifact-path session linkage: the transport post and reference note carry the session
 
-> **Status:** Final — branch `artifact-session-linkage` (work runs
+> **Status:** Closed 2026-11-24 (status line repaired 2026-11-30; the date is the idea's Done date) — previously Final — branch `artifact-session-linkage` (work runs
 > direct-to-main per the cs009 D8 precedent — the slug names the change, the
 > commit series carries it). All three grill questions resolved 2026-11-24;
 > the plan is `cs014-artifact-session-linkage-plan.md`. Implemented

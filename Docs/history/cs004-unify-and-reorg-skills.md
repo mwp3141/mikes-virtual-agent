@@ -1,6 +1,6 @@
 # cs004 — unify-and-reorg-skills
 
-> **Status:** Final — branch `unify-and-reorg-skills` (grilled to Final
+> **Status:** Closed 2026-11-19 (status line repaired 2026-11-30; the date is the idea's Done date) — previously Final — branch `unify-and-reorg-skills` (grilled to Final
 > 2026-11-19; all eight open questions resolved)
 >
 > **Plan:** [cs004-unify-and-reorg-skills-plan.md](cs004-unify-and-reorg-skills-plan.md)

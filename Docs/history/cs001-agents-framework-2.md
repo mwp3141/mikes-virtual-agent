@@ -1,6 +1,6 @@
 # cs001 — Unify the SDLC on a best-practice methodology (first pass: repository resources only)
 
-> **Status:** Implementing — branch agents-framework-2
+> **Status:** Closed 2026-11-16 (status line repaired 2026-11-30; the date is the idea's Done date) — previously Implementing — branch agents-framework-2
 
 ## Addresses
 

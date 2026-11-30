@@ -1,6 +1,6 @@
 # cs010 — analysis-report
 
-> **Status:** Final — branch `analysis-report`
+> **Status:** Closed 2026-11-22 (status line repaired 2026-11-30; the date is the idea's Done date) — previously Final — branch `analysis-report`
 
 ## Addresses
 

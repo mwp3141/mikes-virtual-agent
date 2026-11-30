@@ -1,6 +1,6 @@
 # cs002 — virtual-subagent-bootstrap
 
-> **Status:** Final — branch `subagent-bootstrap` (finalized 2026-11-17; all
+> **Status:** Closed 2026-11-17 (status line repaired 2026-11-30; the date is the idea's Done date) — previously Final — branch `subagent-bootstrap` (finalized 2026-11-17; all
 > open questions resolved). **Revised 2026-11-17:** the invocation mechanism
 > was corrected at user direction — the subagent bootstrap spawns a dedicated
 > session (like the developer bootstrap), it does not dispatch in-session.

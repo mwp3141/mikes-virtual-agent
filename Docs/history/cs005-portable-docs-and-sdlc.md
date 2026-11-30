@@ -1,6 +1,6 @@
 # cs005 — Portable docs and SDLC
 
-> **Status:** Final — branch `portable-docs-and-sdlc`
+> **Status:** Closed 2026-11-19 (status line repaired 2026-11-30; the date is the idea's Done date) — previously Final — branch `portable-docs-and-sdlc`
 > **Plan:** [cs005-portable-docs-and-sdlc-plan.md](cs005-portable-docs-and-sdlc-plan.md) — spawned at Final; 22 tasks in five gated batches; referenced both ways.
 
 ## Addresses

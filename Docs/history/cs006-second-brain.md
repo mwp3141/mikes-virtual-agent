@@ -1,6 +1,6 @@
 # cs006-second-brain — the second brain: an Obsidian knowledge store for the virtual framework
 
-> **Status:** Final — branch `second-brain` · plan: [cs006-second-brain-plan.md](cs006-second-brain-plan.md) · implementation complete on the branch (2026-11-20, thirteen task commits, `756573e`→`033527f`); merge and stage-6 close pending the user's return — two runtime receipts open (the spawn-offer test at the next spawn; the fresh-session retrieval receipt)
+> **Status:** Closed 2026-11-20 (status line repaired 2026-11-30; the date is the idea's Done date) — previously Final — branch `second-brain` · plan: [cs006-second-brain-plan.md](cs006-second-brain-plan.md) · implementation complete on the branch (2026-11-20, thirteen task commits, `756573e`→`033527f`); merge and stage-6 close pending the user's return — two runtime receipts open (the spawn-offer test at the next spawn; the fresh-session retrieval receipt)
 
 ## Addresses
 

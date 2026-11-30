@@ -1,6 +1,6 @@
 # cs013 — Preserve-first artifact ingestion: the source seam, reference notes, and the taxonomy resolution
 
-> **Status:** Final — branch `artifact-ingestion` (work runs direct-to-main
+> **Status:** Closed 2026-11-24 (status line repaired 2026-11-30; the date is the idea's Done date) — previously Final — branch `artifact-ingestion` (work runs direct-to-main
 > per the cs009 D8 precedent — the slug names the change, the commit series
 > carries it). All eight grill questions resolved 2026-11-24; the plan is
 > `cs013-artifact-ingestion-plan.md`.

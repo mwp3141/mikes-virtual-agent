@@ -1,6 +1,6 @@
 # cs015 — The portable-pair bundle
 
-> **Status:** Final — accepted to proceed 2026-11-25 — implementation
+> **Status:** Closed 2026-11-25 (status line repaired 2026-11-30; the date is the idea's Done date) — previously Final — accepted to proceed 2026-11-25 — implementation
 > complete; **delivered — awaiting user acceptance** — branch:
 > `portable-pair-bundle`
 > *(Pilot: this CS is I-021's self-application candidate. It adopts its own

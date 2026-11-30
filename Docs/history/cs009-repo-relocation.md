@@ -1,6 +1,6 @@
 # cs009 — repo-relocation
 
-> **Status:** Final — branch `repo-relocation` (grilled to Final in-session 2026-11-21; 13 decisions, all 7 open questions resolved). Implementation complete on the branch 2026-11-21 (commits `89fd732`–`8ae3219`); the merge, the stage-6 close, and the push are **deferred to the master session** — the user's stage-5 hold (2026-11-21): the remote's first state is the fully closed repo. The master also executes the stale-branch deletion (D9), the branch retirement after the merge, the manual move's procedure steps, and records the post-move vault receipts. The plan's Tasks 6–8 describe that work exactly.
+> **Status:** Closed 2026-11-21 (status line repaired 2026-11-30; the date is the idea's Done date) — previously Final — branch `repo-relocation` (grilled to Final in-session 2026-11-21; 13 decisions, all 7 open questions resolved). Implementation complete on the branch 2026-11-21 (commits `89fd732`–`8ae3219`); the merge, the stage-6 close, and the push are **deferred to the master session** — the user's stage-5 hold (2026-11-21): the remote's first state is the fully closed repo. The master also executes the stale-branch deletion (D9), the branch retirement after the merge, the manual move's procedure steps, and records the post-move vault receipts. The plan's Tasks 6–8 describe that work exactly.
 
 **Plan:** [cs009-repo-relocation-plan.md](cs009-repo-relocation-plan.md) — spawned at Final; the execution record.
 

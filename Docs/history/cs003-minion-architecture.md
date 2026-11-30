@@ -1,6 +1,6 @@
 # cs003 — the minion architecture
 
-> **Status:** Final — branch `minion-architecture` (all open questions
+> **Status:** Closed 2026-11-18 (status line repaired 2026-11-30; the date is the idea's Done date) — previously Final — branch `minion-architecture` (all open questions
 > resolved 2026-11-18; implementation began ahead of the Friday target, user
 > direction).
 >

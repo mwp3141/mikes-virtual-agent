@@ -1,6 +1,6 @@
 # cs007 — Second brain repairs: entity-model split, cross-references, vault defects
 
-> **Status:** Final — implementation complete on branch `second-brain-fixes`
+> **Status:** Closed 2026-11-20 (status line repaired 2026-11-30; the date is the idea's Done date) — previously Final — implementation complete on branch `second-brain-fixes`
 > (cut from `main` @ `da40a79`; commits `c9f9ac0`…`d51ff65` + the sync
 > commit). Merge/close per stage 5/6.
 > **Plan:** [cs007-second-brain-fixes-plan.md](cs007-second-brain-fixes-plan.md)

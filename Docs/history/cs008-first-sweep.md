@@ -1,6 +1,6 @@
 # cs008 — first-sweep
 
-> **Status:** Final — branch `first-sweep` (grilled to Final in-session 2026-11-21; 12 decisions, all 10 open questions resolved)
+> **Status:** Closed 2026-11-21 (status line repaired 2026-11-30; the date is the idea's Done date) — previously Final — branch `first-sweep` (grilled to Final in-session 2026-11-21; 12 decisions, all 10 open questions resolved)
 
 **Plan:** [cs008-first-sweep-plan.md](cs008-first-sweep-plan.md) — spawned at Final; the execution record.
 

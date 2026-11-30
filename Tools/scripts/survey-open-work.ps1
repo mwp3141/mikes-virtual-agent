@@ -3,6 +3,8 @@
 # current (path exists, fetch ok, clean, on the default branch, equal to upstream) it
 # derives each open item's stage from the repo's own files (cs020 D5) and compares it
 # with the recorded stage (board Stage: lines; the registry's Open work table, cs020 D9).
+# cs020 D11: it also compares each current clone's bucket lines, Candidates, and Last swept
+# with the Open work table's Bucket/Candidate rows and the repo table's Last swept column.
 # It also checks the record itself, with no clone: malformed Open work rows, and each CS's
 # Open work row against its board task (rows whose Note starts "registry/board").
 # READ-ONLY: never writes to any repo, the board, or the registry. Emits one object per
@@ -26,7 +28,8 @@ function New-Row([string]$Repo, [string]$Item, [string]$Title, [string]$Recorded
 }
 
 # The registry's two tables, told apart by their header rows (cs020 D9):
-#   repos:     | Repo | Prefix | Path | Remote | Default branch | Last confirmed |
+#   repos:     | Repo | Prefix | Path | Remote | Default branch | Last swept | Last confirmed |
+#              (the six-column form without Last swept is still read; LastSwept is then $null)
 #   open work: | Repo | Number | Short description | Status |
 function Read-Registry([string]$Path) {
     $repos = [System.Collections.Generic.List[object]]::new()
@@ -41,8 +44,9 @@ function Read-Registry([string]$Path) {
         }
         if ($cells[0] -match '^:?-+:?$') { continue }
         if ($table -eq 'repos' -and $cells.Count -ge 6) {
+            $swept = if ($cells.Count -ge 7) { $cells[5] } else { $null }
             $repos.Add([pscustomobject]@{ Repo = $cells[0]; Prefix = $cells[1]; Path = $cells[2]; Remote = $cells[3]
-                                          Branch = $cells[4]; Confirmed = $cells[5] })
+                                          Branch = $cells[4]; LastSwept = $swept; Confirmed = $cells[-1] })
         } elseif ($table -eq 'work' -and $cells.Count -ge 4) {
             $work.Add([pscustomobject]@{ Repo = $cells[0]; Number = $cells[1]; Title = $cells[2]; Status = $cells[3] })
         }
@@ -62,7 +66,15 @@ function Get-WorkRowProblem($Row) {
         if ($Row.Status -cmatch '^Stage [1-6], \S') { return $null }
         return "CS status '$($Row.Status)' is not 'Stage <n>, <status>'"
     }
-    "Number '$($Row.Number)' is not I-### or cs###"
+    if ($Row.Number -ceq 'Candidate') {
+        if ($Row.Status -ceq 'Candidate, stage 1') { return $null }
+        return "Candidate status '$($Row.Status)' is not 'Candidate, stage 1'"
+    }
+    if ($Row.Number -ceq 'Bucket') {
+        if ($Row.Status -cmatch '^Bucket, captured \d{4}-\d{2}-\d{2}$' -or $Row.Status -ceq 'Bucket, applied, awaiting sweep') { return $null }
+        return "Bucket status '$($Row.Status)' is not 'Bucket, captured <date>' or 'Bucket, applied, awaiting sweep'"
+    }
+    "Number '$($Row.Number)' is not I-###, cs###, Candidate, or Bucket"
 }
 function Get-WorkRowStage($Row) { if ($Row.Status -cmatch '^Stage ([1-6]),') { [int]$Matches[1] } else { $null } }
 
@@ -121,6 +133,36 @@ function Get-Stage1Ideas([string]$IdeasPath) {
         if ($id -and $line -match '^> \*\*In progress:\*\*') { $prog = $true }
     }
     $ids | Sort-Object
+}
+
+# cs020 D11: the ideas doc's bucket lines (every sub-bucket under ## Buckets), Candidate
+# headings (### under ## Candidates), and the Last swept value.
+function Get-IdeasBacklog([string]$IdeasPath) {
+    $buckets = [System.Collections.Generic.List[string]]::new()
+    $cands = [System.Collections.Generic.List[string]]::new()
+    $swept = $null; $section = ""
+    foreach ($line in @(Get-Content -LiteralPath $IdeasPath)) {
+        if ($line -match '^## (.+)$') { $section = $Matches[1].Trim(); continue }
+        if ($section -eq 'Buckets') {
+            if ($null -eq $swept -and $line -match '^Last swept:\s*(.+)$') {
+                $v = $Matches[1].Trim()
+                $swept = if ($v -match '^(\d{4}-\d{2}-\d{2})') { $Matches[1] } elseif ($v -match '^never') { 'never' } else { $v }
+            }
+            if ($line -match '^- \d{4}-\d{2}-\d{2} \S+ \*\*(.+?)\*\*') { $buckets.Add($Matches[1].Trim().Replace('`', '')) }
+        } elseif ($section -eq 'Candidates' -and $line -match '^### (.+)$') {
+            $cands.Add($Matches[1].Trim().Replace('`', ''))
+        }
+    }
+    [pscustomobject]@{ Buckets = @($buckets | Sort-Object); Candidates = @($cands | Sort-Object); Swept = $(if ($swept) { $swept } else { 'never' }) }
+}
+
+function Compare-Titles([string]$Repo, [string]$Item, [string[]]$Recorded, [string[]]$Observed) {
+    $fmt = { param($xs) if ($xs.Count) { $xs -join ", " } else { "none" } }
+    $onlyObs = @($Observed | Where-Object { $Recorded -cnotcontains $_ })
+    $onlyRec = @($Recorded | Where-Object { $Observed -cnotcontains $_ })
+    $note = (@(if ($onlyObs.Count) { "not recorded: " + ($onlyObs -join ", ") }
+               if ($onlyRec.Count) { "not open in clone: " + ($onlyRec -join ", ") }) -join "; ")
+    New-Row $Repo $Item "" (& $fmt $Recorded) (& $fmt $Observed) ([bool]($onlyObs.Count + $onlyRec.Count)) $note
 }
 
 function Get-CsTitle([string]$Path) {
@@ -193,6 +235,17 @@ foreach ($repo in $registry) {
     }
     $fmt = { param($ids) if ($ids.Count) { $ids -join ", " } else { "none" } }
     New-Row $repo.Repo "stage-1" "" (& $fmt $recorded) (& $fmt $observed) $differs $note
+
+    # D11: bucket lines, Candidates, Last swept.
+    if ($ideasFile.Count) {
+        $bl = Get-IdeasBacklog $ideasFile[0].FullName
+        $recB = @($work | Where-Object { $_.Repo -eq $repo.Repo -and $_.Number -ceq 'Bucket' } | ForEach-Object { $_.Title.Replace('`', '') } | Sort-Object)
+        $recC = @($work | Where-Object { $_.Repo -eq $repo.Repo -and $_.Number -ceq 'Candidate' } | ForEach-Object { $_.Title.Replace('`', '') } | Sort-Object)
+        Compare-Titles $repo.Repo "bucket" $recB $bl.Buckets
+        Compare-Titles $repo.Repo "candidates" $recC $bl.Candidates
+        $recS = if ($repo.LastSwept) { $repo.LastSwept } else { "" }
+        New-Row $repo.Repo "swept" "" $recS $bl.Swept ($recS -ne $bl.Swept) $(if ($recS) { "" } else { "repo table has no Last swept column" })
+    }
 
     # CSs in docs\.
     $tracked = @($board | Where-Object { $_.Repo -eq $repo.Repo })

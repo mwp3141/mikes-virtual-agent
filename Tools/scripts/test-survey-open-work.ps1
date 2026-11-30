@@ -47,6 +47,23 @@ $good = New-Fixture "fixture-good" {
     Write-File "$c\docs\fixture-ideas.md" @"
 # Fixture - Ideas
 
+## Buckets
+
+Last swept: never.
+
+### Open bucket
+
+- 2026-11-20 $d **Bucket one**: first line $d somewhere
+- 2026-11-25 $d **Bucket two** ✅ *Applied ad hoc*: second line $d somewhere
+
+### Standing
+
+- 2026-11-26 $d **Bucket three**: third line $d somewhere
+
+### Empty
+
+*(empty)*
+
 ## I-001 $d Open idea
 
 **Open** $d captured.
@@ -62,6 +79,14 @@ $good = New-Fixture "fixture-good" {
 **Open** $d captured.
 
 ## Candidates
+
+### Candidate alpha
+
+Text.
+
+### Candidate beta
+
+Text.
 
 ## Done
 
@@ -109,13 +134,13 @@ $missing = Join-Path $scratch "fixture-missing"
 # --- registry and board ---
 $registry = Join-Path $scratch "owned-repos.md"
 $rows = @(
-    "| fixture-good | fixture | $($good.Clone) | $($good.Bare) | main | 2026-11-30 test |"
-    "| fixture-dirty | fixture | $($dirty.Clone) | $($dirty.Bare) | main | 2026-11-30 test |"
-    "| fixture-branch | fixture | $($branch.Clone) | $($branch.Bare) | main | 2026-11-30 test |"
-    "| fixture-behind | fixture | $($behind.Clone) | $($behind.Bare) | main | 2026-11-30 test |"
-    "| fixture-ahead | fixture | $($ahead.Clone) | $($ahead.Bare) | main | 2026-11-30 test |"
-    "| fixture-nofetch | fixture | $($nofetch.Clone) | n/a | main | 2026-11-30 test |"
-    "| fixture-missing | fixture | $missing | n/a | main | 2026-11-30 test |"
+    "| fixture-good | fixture | $($good.Clone) | $($good.Bare) | main | never | 2026-11-30 test |"
+    "| fixture-dirty | fixture | $($dirty.Clone) | $($dirty.Bare) | main | never | 2026-11-30 test |"
+    "| fixture-branch | fixture | $($branch.Clone) | $($branch.Bare) | main | never | 2026-11-30 test |"
+    "| fixture-behind | fixture | $($behind.Clone) | $($behind.Bare) | main | never | 2026-11-30 test |"
+    "| fixture-ahead | fixture | $($ahead.Clone) | $($ahead.Bare) | main | never | 2026-11-30 test |"
+    "| fixture-nofetch | fixture | $($nofetch.Clone) | n/a | main | never | 2026-11-30 test |"
+    "| fixture-missing | fixture | $missing | n/a | main | never | 2026-11-30 test |"
 )
 # The Open work table (cs020 D9). fixture-good's rows agree with its board tasks; the
 # malformed row is the demotion-note regression (it must never count as stage 1).
@@ -125,6 +150,12 @@ $work = @(
     "| fixture-good | I-004 | Another open idea | Open, stage 1 |"
     "| fixture-good | I-002 | Addressed idea | In progress, cs001 |"
     "| fixture-good | (I-005${d}I-019 demoted) | demotion note | Open, stage 1 |"
+    "| fixture-good | Bucket | Bucket one | Bucket, captured 2026-11-20 |"
+    "| fixture-good | Bucket | Bucket two | Bucket, applied, awaiting sweep |"
+    "| fixture-good | Bucket | Stale bucket | Bucket, captured 2026-11-01 |"
+    "| fixture-good | Candidate | Candidate alpha | Candidate, stage 1 |"
+    "| fixture-good | Candidate | Candidate beta | Candidate, stage 1 |"
+    "| fixture-good | Bucket | Bad status | Open, stage 1 |"
     "| fixture-good | cs001 | Draft one | Stage 2, Draft |"
     "| fixture-good | cs007 | Delivered | Stage 4, Implementing |"
     "| fixture-good | cs008 | Closed one | Stage 5, Delivered, awaiting acceptance |"
@@ -134,8 +165,8 @@ $work = @(
 )
 Write-File $registry ((@(
     "# Owned repos", "",
-    "| Repo | Prefix | Path | Remote | Default branch | Last confirmed |",
-    "|---|---|---|---|---|---|") + $rows + @(
+    "| Repo | Prefix | Path | Remote | Default branch | Last swept | Last confirmed |",
+    "|---|---|---|---|---|---|---|") + $rows + @(
     "", "## Open work", "",
     "| Repo | Number | Short description | Status |",
     "|---|---|---|---|") + $work) -join "`n")
@@ -209,6 +240,13 @@ $r = Get-Row fixture-good cs009; Assert-True ($r -and $r.Differs -and $r.Note -m
 $r = Get-Row fixture-good cs003; Assert-True ($r -and $r.Differs -and $r.Note -match "untracked") "CS with no board task -> untracked, differs"
 $r = Get-Row fixture-good stage-1; Assert-True ($r -and $r.Observed -eq "I-001, I-004" -and $r.Recorded -eq "I-001, I-004" -and -not $r.Differs) "stage-1 ids I-001, I-004 match the Open work table (demotion note not counted)"
 $r = Get-Row fixture-good malformed; Assert-True ($r -and $r.Differs -and $r.Note -match "I-005") "malformed Number cell reported, never counted"
+
+# D11: bucket lines, Candidates, Last swept
+$r = Get-Row fixture-good bucket; Assert-True ($r -and $r.Differs -and $r.Note -match "not recorded: Bucket three" -and $r.Note -match "not open in clone: Stale bucket") "bucket titles compared, both directions"
+$r = Get-Row fixture-good candidates; Assert-True ($r -and -not $r.Differs -and $r.Observed -eq "Candidate alpha, Candidate beta") "candidate titles match the Open work table"
+$r = Get-Row fixture-good swept; Assert-True ($r -and -not $r.Differs -and $r.Observed -eq "never" -and $r.Recorded -eq "never") "Last swept matches the repo table"
+$r = $out | Where-Object { $_.Item -eq "malformed" -and $_.Title -eq "Bad status" }; Assert-True ([bool]$r) "Bucket row with a non-bucket status is malformed"
+$r = Get-Row fixture-good stage-1; Assert-True ($r -and $r.Observed -notmatch "Candidate") "candidates never count as stage-1 ideas"
 
 # Registry/board consistency (D9) - runs without a clone (fixture-missing is skipped)
 Assert-True (-not (Get-RecordRow fixture-good cs001)) "row and task agree -> no consistency row"

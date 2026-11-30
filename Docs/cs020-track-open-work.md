@@ -1,6 +1,6 @@
 # cs020 — Track open ideas and change specs with their SDLC stage
 
-> **Status:** Implementing (rework after rejection at the stage-5 hold, 2026-11-30, D9) — branch `main` (direct-to-main, the cs009 D8 precedent)
+> **Status:** Delivered — awaiting user acceptance (reworked per D9 after rejection at the stage-5 hold, 2026-11-30) — branch `main` (direct-to-main, the cs009 D8 precedent)
 
 **Addresses:** [I-026](virtual-agent-ideas.md#i-026--track-open-numbered-ideas-and-change-specs-on-the-board-or-attention-list-with-their-portable-sdlc-stage)
 
@@ -274,24 +274,30 @@ clones it can confirm are current, and only reports what it finds.
 
 ### Rework (D9)
 
-- [ ] `Tools\scripts\test-survey-open-work.ps1`: fixtures for the Open
+- [x] `Tools\scripts\test-survey-open-work.ps1`: fixtures for the Open
       work table, the strict Number cell, the demotion-note regression, and
-      registry/board consistency (red first).
-- [ ] `Tools\scripts\survey-open-work.ps1`: read both registry tables;
+      registry/board consistency (red first). `42b8876`.
+- [x] `Tools\scripts\survey-open-work.ps1`: read both registry tables;
       recorded stage 1 comes from the strict Open work rows; malformed rows
       are reported; registry/board consistency rows are emitted (green).
-- [ ] `Docs\virtual-agent-owned-repos.md`: drop the Stage 1 column and add
-      the Open work table, seeded with I-019, I-026 and cs020.
-- [ ] `virtual-session-collector`: Tracked work lines carry the short
-      description.
-- [ ] `virtual-administrator` §2: apply Tracked work to the Open work table;
-      report open work as the table, on demand too.
-- [ ] `virtual-agent-bootstrap` §3 step 5: the tracked-work lines become
-      the table, full and never compressed.
-- [ ] `board-manager` §1 and `portable-sdlc` stage tracking: name the Open
-      work table.
-- [ ] Re-run the fixture harness, redeploy, `verify-skills.ps1`, and a
-      live drift check.
+      `c522236`; 26/26 PASS.
+- [x] `Docs\virtual-agent-owned-repos.md`: drop the Stage 1 column and add
+      the Open work table, seeded with I-019, I-026 and cs020. `bd23b9e`.
+- [x] `virtual-session-collector`: Tracked work lines carry the short
+      description. `b9f2728`.
+- [x] `virtual-administrator` §2: apply Tracked work to the Open work table;
+      report open work as the table, on demand too; drift-row faults.
+      `b9f2728`.
+- [x] `virtual-agent-bootstrap` §3 step 5: the tracked-work lines become
+      the table, full and never compressed. `b9f2728`.
+- [x] `board-manager` §1 and `portable-sdlc` stage tracking: name the Open
+      work table. `b9f2728`.
+- [x] Re-run the fixture harness, redeploy, `verify-skills.ps1`, and a
+      live drift check. Harness 26/26 PASS, deployed, `Result: GREEN`.
+      Live: kreature and hogwarts `stage-1` rows read `none` / `none`,
+      `Differs` False (the demotion-note miscount is gone), the cs020
+      row agrees with board T-002, and this repo was skipped as ahead of
+      upstream (unpushed rework commits). Both clones were unchanged.
 
 ### Docs (at merge)
 
@@ -328,8 +334,11 @@ User-side, so the stage-5 hold applies (Q11).
 
 - **Who:** the user.
 - **Test:** after the first live master pass with the deployed skills:
-  - the startup report carries the per-repo stage-1 lines from the
-    registry;
+  - the startup report carries the open-work table from the registry, one
+    row per open numbered idea and CS (Repo, Number, Short description,
+    Status), with no counts in its place (D9; the first delivery's
+    per-repo lines were rejected 2026-11-30);
+  - asking "how many ideas and CSs are open" gets the same table;
   - the board has the cs020 task at its true stage, with `Source:` and
     `Stage:` lines;
   - the drift check's rows (checked or skipped) read sensibly for the

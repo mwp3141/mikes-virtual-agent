@@ -5,7 +5,7 @@ project: mikes-virtual-agent
 session: 85215761-bb4a-4103-8245-eeabea9372e1
 captured: 2026-11-29T00:53:01.000Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # Master session: first cs019 cycle, demo cleanup, two developer minions, tracking bucket line

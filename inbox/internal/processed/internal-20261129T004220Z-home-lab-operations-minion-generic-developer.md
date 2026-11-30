@@ -5,7 +5,7 @@ project: home-lab-operations
 session: minion-generic-developer-2026-11-28-9
 captured: 2026-11-29T00:42:20.078Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # Session summary — portable-sdlc migration of home-lab-operations

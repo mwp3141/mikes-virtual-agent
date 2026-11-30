@@ -5,7 +5,7 @@ project: home-lab-kreature
 session: minion-generic-developer-2026-11-28-10
 captured: 2026-11-29T00:49:54.536Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # home-lab-kreature - portable-sdlc conformance (minion-generic-developer-2026-11-28-10)

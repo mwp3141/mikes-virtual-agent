@@ -320,6 +320,15 @@ the fastest way to see what's out of its hands.
 - Use grill-me sessions to drive open questions to decisions. A CS is
   **final** when it has no open questions that affect design or
   implementation. Change its status to Final before coding starts.
+- **Deferral during the grill — MVP and Followers.** When the user chooses
+  to defer a change (a feature, a phase, a requirement) rather than decide
+  it now, move it to the CS's **Followers** section, carrying its open
+  questions with it (mark them `Deferred to Followers` in place, never
+  renumbered). The approved changes that remain are labeled **MVP** in the
+  Overview. Deferral is the user's word, never the agent's reading: offer
+  it when a question cluster belongs to a later increment, and record it
+  only on the user's choice. Deferred questions don't block Final;
+  Validation and Acceptance cover the MVP only.
 - **The grill's last checkpoint is the Acceptance section.** A CS with no
   Acceptance section after the grill is a question to answer, not an
   omission to accept: confirm the section exists, or record why it is
@@ -400,7 +409,10 @@ for the accepted state, not the implemented state.
    local idea to mark. Then re-examine every other open idea whose substance
    the CS's outcome touched — implemented, superseded, or made moot — and
    update its status and claims (Done, Superseded, or refreshed): the ideas
-   doc is a current-state doc, and the sweep rule below governs.
+   doc is a current-state doc, and the sweep rule below governs. Then mint
+   each **Followers** entry as an open idea (or fold it into an existing
+   open idea it matches), linking back to the CS, so no deferred change
+   lives only in the archived CS.
 4. Delete the migration scripts.
 5. Move the CS and plan to `Docs\history\` and regenerate the archive's
    index README (`Tools\scripts\materialize-history.ps1 -IndexOnly`; cs016

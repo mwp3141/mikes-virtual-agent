@@ -385,7 +385,9 @@ Rules:
     `T-###` board tasks (two intake streams, one CS sequence). The
     linkage is N:1 and 0:1, declared here on the CS side.
   - **Overview:** what's changing, in scope, out of scope, and dependencies
-    (with their state, e.g. ✅ when already satisfied).
+    (with their state, e.g. ✅ when already satisfied). When the grill
+    deferred changes to **Followers** (below), the in-scope list is
+    labeled **MVP** — the approved changes this CS delivers.
   - **Design changes:** architecture and design decisions with their
     rationale, written so they can be folded into the architecture and
     design docs at merge. While drafting, the decisions table has a
@@ -417,8 +419,15 @@ Rules:
     stage 6; omit only when the minion's own verification closes the work
     — and a CS with no Acceptance section after the grill is a question to
     answer, not an omission to accept (portable-sdlc stage 2).
+  - **Followers:** changes the user chose during the grill to defer out of
+    this CS (portable-sdlc stage 2). One entry each: what the change is,
+    why it was deferred, and any open questions or decisions it carries
+    (cite them by number — the numbers stay in Open questions, marked
+    `Deferred to Followers`). Nothing in Followers is implemented, planned,
+    or gates Final or acceptance. At close each entry is minted as an open
+    idea (portable-sdlc stage 6). Omit the section when nothing was deferred.
   - **Open questions:** numbered and never renumbered. Resolved ones are
-    marked in place.
+    marked in place; deferred ones are marked `Deferred to Followers`.
 
 ## cs###-<branch>-plan.md
 

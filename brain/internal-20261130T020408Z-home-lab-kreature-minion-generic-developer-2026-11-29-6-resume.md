@@ -1,12 +1,14 @@
 ---
-category: internal
-kind: session-summary
+tags:
+  - session-record
 project: home-lab-kreature
 session: minion-generic-developer-2026-11-29-6
 captured: 2026-11-30T02:04:08.236Z
 agent: claude-code
-status: new
+source: inbox/internal/processed/internal-20261130T020408Z-home-lab-kreature-minion-generic-developer-2026-11-29-6-resume.md
+workspace: "[[home-lab-kreature]]"
 ---
+
 
 # Session summary (final close-out and resume brief): kreature cs002
 

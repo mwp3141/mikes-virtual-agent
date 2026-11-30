@@ -5,7 +5,7 @@ project: mikes-virtual-agent
 session: 48e2fcf5-e273-4e30-8069-514a4186a653
 captured: 2026-11-30T03:03:34.000Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # Master session: MVP/Followers applied ad hoc, cs001 and cs002 to Final and executing

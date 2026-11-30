@@ -5,7 +5,7 @@ project: home-lab-operations
 session: minion-generic-developer-2026-11-29-8
 captured: 2026-11-30T03:02:36.448Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # cs001 execution: Phase A complete, MVP window paused at S2

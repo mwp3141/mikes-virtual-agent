@@ -5,22 +5,22 @@ generated: true
 
 # Second Brain - Index
 
-Generated 2026-11-30T18:52:31Z by convert-to-brain.ps1. Presentation, never truth - every fact here derives from the notes.
+Generated 2026-11-30T19:06:24Z by convert-to-brain.ps1. Presentation, never truth - every fact here derives from the notes.
 
 ## Counts
 
 - `analysis-report`: 2
 - `artifact-summary`: 0
 - `ea-entity/repo`: 3
-- `session-record`: 50
+- `session-record`: 52
 - `workspace`: 3
 - Artifacts: 0
 
 ## Workspaces
 
 - [[home-lab-kreature]] - repo, last-used 2026-11-30T18:51:06.067Z, 10 session record(s)
-- [[home-lab-operations]] - repo, last-used 2026-11-30T16:58:33.618Z, 9 session record(s)
-- [[mikes-virtual-agent]] - repo, last-used 2026-11-30T17:56:03.000Z, 31 session record(s)
+- [[home-lab-operations]] - repo, last-used 2026-11-30T19:03:25.435Z, 10 session record(s)
+- [[mikes-virtual-agent]] - repo, last-used 2026-11-30T18:52:38.000Z, 32 session record(s)
 
 ## Repos
 
@@ -30,6 +30,8 @@ Generated 2026-11-30T18:52:31Z by convert-to-brain.ps1. Presentation, never trut
 
 ## Recent session records
 
+- [[internal-20261130T190325Z-home-lab-operations-minion-generic-developer-2026-11-30-13]] - 2026-11-30T19:03:25.435Z - home-lab-operations
+- [[internal-20261130T185238Z-mikes-virtual-agent-second-brain-extraction-19]] - 2026-11-30T18:52:38.000Z - mikes-virtual-agent
 - [[internal-20261130T185106Z-home-lab-kreature-minion-generic-developer-2026-11-30-11-closeout]] - 2026-11-30T18:51:06.067Z - home-lab-kreature
 - [[internal-20261130T184510Z-home-lab-kreature-minion-generic-developer-2026-11-30-11]] - 2026-11-30T18:45:10.404Z - home-lab-kreature
 - [[internal-20261130T175603Z-mikes-virtual-agent-second-brain-extraction-18]] - 2026-11-30T17:56:03.000Z - mikes-virtual-agent
@@ -40,5 +42,3 @@ Generated 2026-11-30T18:52:31Z by convert-to-brain.ps1. Presentation, never trut
 - [[internal-20261130T165631Z-home-lab-operations-minion-generic-developer-2026-11-30-5]] - 2026-11-30T16:56:31.935Z - home-lab-operations
 - [[internal-20261130T164224Z-home-lab-kreature-minion-generic-developer-2026-11-30-4-addendum]] - 2026-11-30T16:42:24.014Z - home-lab-kreature
 - [[internal-20261130T163512Z-home-lab-kreature-minion-generic-developer-2026-11-30-4]] - 2026-11-30T16:35:12.380Z - home-lab-kreature
-- [[internal-20261130T155335Z-mikes-virtual-agent-second-brain-extraction-16]] - 2026-11-30T15:53:35.843Z - mikes-virtual-agent
-- [[internal-20261130T154609Z-home-lab-kreature-minion-generic-developer-2026-11-30-2]] - 2026-11-30T15:46:09.960Z - home-lab-kreature

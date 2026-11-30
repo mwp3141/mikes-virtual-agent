@@ -1,6 +1,6 @@
 # cs020 — Track open ideas and change specs with their SDLC stage
 
-> **Status:** Implementing — second rework per D10 (rejected a second time at the stage-5 hold, 2026-11-30; first rework per D9) — branch `main` (direct-to-main, the cs009 D8 precedent)
+> **Status:** Delivered — awaiting user acceptance (second rework per D10, D11 after the second rejection at the stage-5 hold, 2026-11-30) — branch `main` (direct-to-main, the cs009 D8 precedent)
 
 **Addresses:** [I-026](virtual-agent-ideas.md#i-026--track-open-numbered-ideas-and-change-specs-on-the-board-or-attention-list-with-their-portable-sdlc-stage)
 
@@ -374,6 +374,26 @@ clones it can confirm are current, and only reports what it finds.
       row agrees with board T-002, and this repo was skipped as ahead of
       upstream (unpushed rework commits). Both clones were unchanged.
 
+### Rework 2 (D10, D11)
+
+- [x] `Tools\scripts\test-survey-open-work.ps1`: fixtures for bucket lines
+      (including an applied ✅ line and a standing sub-bucket), Candidates,
+      `Last swept`, and a malformed Bucket row. Red first: 3 failures.
+- [x] `Tools\scripts\survey-open-work.ps1`: reads the `Last swept` column
+      and the `Candidate`/`Bucket` rows; emits `bucket`, `candidates` and
+      `swept` rows for current clones (green, 31/31 PASS). `ba22770`.
+- [x] `Docs\virtual-agent-owned-repos.md`: `Last swept` column; the Open work
+      table seeded with every bucket line and Candidate in all three repos
+      (3 + 12 + 12 rows). `af86c76`.
+- [x] `virtual-agent-bootstrap` §3 step 5 (one bucket line per owned repo;
+      the table covers every repo and item kind), `virtual-administrator` §2
+      (apply Candidate/Bucket/swept lines; drift items), `virtual-session-collector`
+      (Tracked work lines for Candidates, bucket lines, sweeps), `portable-sdlc`
+      stage tracking. `05a6e1b`.
+- [x] Redeploy and `verify-skills.ps1`: `Result: GREEN`. Live drift check:
+      kreature and hogwarts `stage-1`, `bucket`, `candidates`, `swept` all
+      `Differs` False; this repo skipped as a dirty tree (the master's
+      uncommitted `brain\` changes). Neither clone was written.
 ### Docs (at merge)
 
 - [ ] `Docs\virtual-agent-design.md`: the tracking record (registry plus
@@ -410,9 +430,12 @@ User-side, so the stage-5 hold applies (Q11).
 - **Who:** the user.
 - **Test:** after the first live master pass with the deployed skills:
   - the startup report carries the open-work table from the registry, one
-    row per open numbered idea and CS (Repo, Number, Short description,
-    Status), with no counts in its place (D9; the first delivery's
-    per-repo lines were rejected 2026-11-30);
+    row per open item in **every** owned repo, numbered ideas, CSs,
+    Candidates and bucket lines alike (Repo, Number, Short description,
+    Status), with no counts in its place (D9, D11);
+  - the startup report carries one bucket line per owned repo, with age and
+    `Last swept`, flagging kreature and hogwarts as overdue (never swept)
+    (D11);
   - asking "how many ideas and CSs are open" gets the same table;
   - the board has the cs020 task at its true stage, with `Source:` and
     `Stage:` lines;

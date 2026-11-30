@@ -811,3 +811,14 @@ Execute this plan in a spawned `generic-developer` minion on
 `mikes-virtual-agent` (`virtual-agent-bootstrap` §5 launch line), routing
 per its SDLC table. Tasks 1 and 2 are TDD. Tasks 4 to 8 are text edits
 with the exact anchors above. Task 9 holds at the stage-5 acceptance hold.
+
+## Rework 2 (D10, D11) — 2026-11-30
+
+Scope narrowed by the user (cs020 Q15) to tracking every owned repo's open
+work. Steps, each done and recorded in the CS's Implementation section:
+
+- [x] Red: harness fixtures for bucket lines, Candidates, Last swept, and a malformed Bucket row.
+- [x] Green: survey reads Last swept and Candidate/Bucket rows, emits bucket/candidates/swept rows.
+- [x] Seed the registry's Open work table from all three ideas docs; add the Last swept column.
+- [x] Skills: bootstrap step 5, administrator §2, collector Tracked work, portable-sdlc tracking.
+- [x] Deploy, verify-skills, live drift check.

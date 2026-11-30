@@ -31,7 +31,6 @@ five items into I-013)
 
 ### Open bucket
 
-- 2026-11-28 — **Track open ideas and CSs**: every non-closed numbered idea (I-###) and change spec (cs###) is tracked on the attention list or the board, whichever fits: user-owed decisions and acceptances go on the attention list, active work goes on the board as a task. Nothing open lives only in the ideas doc or a CS file (user direction, 2026-11-28 master session) — this repo
 - 2026-11-29 — **Grill deferrals to Followers** ✅ *Applied ad hoc 2026-11-29 (user direction: needed for hogwarts cs001). Close disposition chosen by the agent: Followers minted as open ideas at stage 6 — confirm at the sweep, then remove this line*: during the CS grill, changes the user chooses to defer move to a new **Followers** section of the CS, and the approved changes that stay in scope are labeled **MVP**. This gives the CS a first-class MVP/deferred split, which `portable-docs` and `portable-sdlc` lacked (the precursor's MVP/phase language survives in hogwarts cs001 and kreature cs002) (user direction, 2026-11-29) — framework skills (`portable-sdlc` grill, `portable-docs` CS structure)
 - 2026-11-30 — **Clear inherited Claude environment** ✅ *Applied ad hoc 2026-11-30 (user direction: no more unrecorded minion work). Remove this line at the next sweep*: `wt` hands a minion window the master's environment, and a `claude.exe` started with the master's `CLAUDE*` variables never writes its session transcript, so no master-launched minion on MIKES-WIN11 left one. Diagnosed by test: a user-launched minion (-30-8) saved its transcript; a master `wt` launch (-30-9) wrote none, even after exit; the same launch with `Get-ChildItem env:CLAUDE* | Remove-Item \;` first (-30-10) saved it. Applied to the three launch lines and the hazard notes in `virtual-agent-bootstrap` §5 and to `virtual-session-tools` §3 (redeployed). Open: why the other workstation was not affected (Claude Code or Windows Terminal version) (user direction, 2026-11-30 master session) — framework skills (`virtual-agent-bootstrap`, `virtual-session-tools`)
 - 2026-11-30 — **Host, Cluster, Namespace entities**: add three EA entities, Host, Cluster and Namespace, to the brain schema (user direction, 2026-11-30 master session) — framework skills (`second-brain` schema; the `enterprise-architect` metamodel likely follows)
@@ -43,6 +42,42 @@ five items into I-013)
 ### This repo
 
 *(empty)*
+
+## I-026 — Track open numbered ideas and change specs on the board or attention list, with their portable-sdlc stage
+
+**Open** — numbered on the user's request 2026-11-30 (master session
+a72b69d6). It absorbs the 2026-11-28 open-bucket line "Track open ideas
+and CSs", which is now removed from the bucket.
+
+Every non-closed numbered idea (I-###) and change spec (cs###) in an owned
+repo is visible on the board or the attention list, whichever fits.
+User-owed decisions and acceptances go on the attention list, and active
+work goes on the board as a task. Nothing open lives only in an ideas doc
+or a CS file. Each tracked item shows its current `portable-sdlc` stage:
+1 Capture, 2 Design, 3 Plan, 4 Execute, 5 Finish or 6 Close.
+
+- **Affects:** `board-manager` (task fields for the idea/CS reference and
+  stage), `virtual-administrator` §5 (attention-list items carry the
+  stage), the startup report (`virtual-agent-bootstrap` §3 step 5), and
+  possibly `portable-sdlc` (stage transitions as the trigger to update the
+  tracked item).
+- **Approach:** add a `Stage:` line to board tasks and the stage to
+  attention-list lines. Stage changes come from the transitions
+  `portable-sdlc` already defines (CS started, Final, plan, delivered,
+  accepted, closed). The admin pass reconciles the owned repos' ideas docs
+  and CS files against the board and attention list.
+- **Context:** the 2026-11-30 survey found 21 open numbered ideas across
+  the three owned repos (kreature 10, hogwarts 10, this repo 1) and no open
+  CS. Only hogwarts I-010 is tracked, indirectly through T-001.
+- **Open questions:**
+  - Scope: all owned repos or this repo only? The bucket line said "this
+    repo", and the attention list asks whether it should be framework-wide.
+  - Does a grandfathered open idea with no CS (stage 1) get a board task,
+    an attention item, or a summary line?
+  - Where does the stage live for an idea versus a CS (idea = stage 1 until
+    assigned to a CS)?
+  - Is the reconciliation a startup-pass duty, or does it run only on
+    request?
 
 ## I-019 — Session handshaking: the three-case minion lifecycle and the completion contract
 

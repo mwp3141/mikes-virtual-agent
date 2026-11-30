@@ -1,3 +1,12 @@
+# Virtual Agent — Ideas
+
+Candidate features and changes for the virtual agent framework, managed under the
+`portable-sdlc` process. New ideas enter [Candidates](#candidates) unnumbered;
+an `I-###` is minted when the user assigns an idea to a change spec. Open
+idea I-019 predates that rule and keeps its number (grandfathered). Small
+changes ride in the [Buckets](#buckets). Finished ideas move to [Done](#done),
+abandoned ones to [Dropped](#dropped).
+
 ## Buckets
 
 One-line capture for small framework changes (I-009, implemented 2026-11-20;
@@ -24,7 +33,7 @@ five items into I-013)
 
 - 2026-11-28 — **Track open ideas and CSs**: every non-closed numbered idea (I-###) and change spec (cs###) is tracked on the attention list or the board, whichever fits: user-owed decisions and acceptances go on the attention list, active work goes on the board as a task. Nothing open lives only in the ideas doc or a CS file (user direction, 2026-11-28 master session) — this repo
 - 2026-11-29 — **Grill deferrals to Followers** ✅ *Applied ad hoc 2026-11-29 (user direction: needed for hogwarts cs001). Close disposition chosen by the agent: Followers minted as open ideas at stage 6 — confirm at the sweep, then remove this line*: during the CS grill, changes the user chooses to defer move to a new **Followers** section of the CS, and the approved changes that stay in scope are labeled **MVP**. This gives the CS a first-class MVP/deferred split, which `portable-docs` and `portable-sdlc` lacked (the precursor's MVP/phase language survives in hogwarts cs001 and kreature cs002) (user direction, 2026-11-29) — framework skills (`portable-sdlc` grill, `portable-docs` CS structure)
-- 2026-11-30 — **Minion launches clear the inherited Claude environment** ✅ *Applied ad hoc 2026-11-30 (user direction: no more unrecorded minion work). Remove this line at the next sweep*: `wt` hands a minion window the master's environment, and a `claude.exe` started with the master's `CLAUDE*` variables never writes its session transcript, so no master-launched minion on MIKES-WIN11 left one. Diagnosed by test: a user-launched minion (-30-8) saved its transcript; a master `wt` launch (-30-9) wrote none, even after exit; the same launch with `Get-ChildItem env:CLAUDE* | Remove-Item \;` first (-30-10) saved it. Applied to the three launch lines and the hazard notes in `virtual-agent-bootstrap` §5 and to `virtual-session-tools` §3 (redeployed). Open: why the other workstation was not affected (Claude Code or Windows Terminal version) (user direction, 2026-11-30 master session) — framework skills (`virtual-agent-bootstrap`, `virtual-session-tools`)
+- 2026-11-30 — **Clear inherited Claude environment** ✅ *Applied ad hoc 2026-11-30 (user direction: no more unrecorded minion work). Remove this line at the next sweep*: `wt` hands a minion window the master's environment, and a `claude.exe` started with the master's `CLAUDE*` variables never writes its session transcript, so no master-launched minion on MIKES-WIN11 left one. Diagnosed by test: a user-launched minion (-30-8) saved its transcript; a master `wt` launch (-30-9) wrote none, even after exit; the same launch with `Get-ChildItem env:CLAUDE* | Remove-Item \;` first (-30-10) saved it. Applied to the three launch lines and the hazard notes in `virtual-agent-bootstrap` §5 and to `virtual-session-tools` §3 (redeployed). Open: why the other workstation was not affected (Claude Code or Windows Terminal version) (user direction, 2026-11-30 master session) — framework skills (`virtual-agent-bootstrap`, `virtual-session-tools`)
 - 2026-11-30 — **Host, Cluster, Namespace entities**: add three EA entities, Host, Cluster and Namespace, to the brain schema (user direction, 2026-11-30 master session) — framework skills (`second-brain` schema; the `enterprise-architect` metamodel likely follows)
 
 ### Framework skills & configuration
@@ -34,101 +43,6 @@ five items into I-013)
 ### This repo
 
 *(empty)*
-
-## I-025 — Session-bound workstation sync: git pull at startup, push at shutdown, a host-stamped lock visible across machines
-
-**✅ Done 2026-11-30** ([cs019](history/cs019-workstation-sync.md), closed 2026-11-30 on the user's close direction; receipt: the 2026-11-30 master cycles on MIKES-WIN11)
-
-Minted 2026-11-28 on the user's direction ("create a numbered idea for this
-automation then launch a minion to complete"). It comes from a discussion
-weighing a shared drive (the repo on a `V:` share served from JUPITER, with a
-local mapping as the fallback) against git sync. The user chose git sync
-(user, 2026-11-28: "fine"). The share's one real advantage, a lock that every
-machine can see, is kept here by pushing the lock instead.
-
-- **Pull at startup:** `virtual-agent-bootstrap` §3 runs
-  `Tools\scripts\sync-workstation.ps1 -Direction In` before the lock step
-  (§2). If the remote can't be reached, warn and continue on the local copy
-  rather than refuse.
-- **Push at shutdown:** §4 runs `-Direction Out` after the session report is
-  posted and the lock is cleared, so the report travels with the push. If the
-  push fails, say so loudly and still complete the shutdown.
-- **Host-stamped lock** (user, 2026-11-28: "the lock file should include the
-  host name"): the lock records `host` next to the session id and start time.
-  The refusal evidence names the host. On a different host, the
-  transcript-age check can't see that machine's files, so the refusal says so
-  rather than report a misleading age. `sync-workstation.ps1`'s lock guard
-  names the host too.
-- **A lock every machine can see:** the claim is committed and pushed right
-  after the startup pull, and the lock is cleared as part of the final push.
-  A second workstation's pull then sees "held by <host> since <time>" and
-  refuses. Today `.state\` is gitignored and the lock is per machine.
-
-**Open questions** (the grill agenda):
-
-1. Lock location: move the lock out of the gitignored `.state\` into a
-   tracked path, or track `.state\session-lock.json` alone? What happens to
-   `.state\recent-workspaces.json`?
-2. Running minions: `-Direction Out` asks when `claude` processes are
-   running, and minions trigger it. Should the master ask, skip the check, or
-   report the minions and push anyway?
-3. Offline claim: if the remote can't be reached at startup, the claim can't
-   be pushed. Claim locally with a warning, or refuse?
-4. Dirty tree at startup: `-Direction In` refuses on a dirty tree, for
-   example after a session ended without `goodbye`. How does that fit with
-   the abandoned-session takeover (§2, cs017 D2)?
-5. Commit noise: two extra commits per session (the claim and the
-   depart/clear). Accept them, or fold the claim into an existing commit?
-6. Stranded work: a crashed session's uncommitted work stays on its machine
-   until you're back there. Record it as an accepted limit, or detect it
-   (for example, the lock pushed with no matching close-out)?
-
-**Relationships:** builds on the 2026-11-28 workstation work
-(`sync-workstation.ps1`, `setup-workstation.ps1`, the `pullagent` and
-`pushagent` aliases) and on cs017 D1-D2 (refusal evidence, takeover). It
-touches `virtual-agent-bootstrap` §2-§4, `Tools\scripts\sync-workstation.ps1`,
-`.gitignore`, the README and the user guide §10. Per the standing routing
-(`virtual-agent-bootstrap` §5), CS creation onward goes to a minion.
-
-## I-024 — Framework layout cleanup: skills to `.agents\`, ashley-standards retired, Obsidian UI state untracked
-
-**✅ Done 2026-11-27** (cs018, closed 2026-11-27 on the user's close direction as the acceptance receipt: D1-D3 deployed skills in `~\.agents\skills\`, each junctioned into `~\.claude\skills\` and gated by `verify-skills.ps1`, D4 the ashley-standards consultation removed, D5 root `.obsidian\` ignored; the `brain\.obsidian\` untrack item **dropped** (user ruling); the dual-runtime idea kept separate — [cs018](history/cs018-migrate-isolated-env.md))
-
-Minted 2026-11-27 on the user's direction ("create a new idea for
-the remaining bucket items"). This is the layout batch left behind when the
-open bucket was split for I-023: each item moves or removes files rather than
-changing how a skill behaves. It empties the open bucket. Three bucket items
-consolidated below, verbatim as captured.
-
-- 2026-11-27 — **Retire ashley-standards references**: the `ashley-standards` MCP server does not exist in this environment (minions warn on every launch); remove it from the persona/minion contracts or point at repo conventions — `Tools\user\agents\`, `virtual-minion-bootstrap`
-- 2026-11-27 — **Untrack Obsidian UI state**: `git rm --cached` the five `brain\.obsidian\` files, add `brain\.gitignore`, and align the D14 vault-commit step — `brain\`, `virtual-administrator` §2 step 0
-- 2026-11-27 — **Migrate skills to .agents**: skills cleanup — move skills out of the runtime-specific `.claude\skills\` (repo) and `~\.claude\skills\` (user) into platform-neutral `.agents\` folders (repo `.agents\skills\`, user `~\.agents\skills\`), with each runtime pointed at them; overlaps the pending dual-runtime idea — `.claude\skills\`, `Tools\scripts\deploy-user.ps1`, `verify-skills.ps1`
-
-**Open questions** (the grill agenda):
-
-1. Skills move — can Claude Code load skills from `.agents\skills\` directly,
-   or does each runtime need a pointer (a junction, a deploy copy, a config
-   path)? Is the move all at once or per skill, and how do `deploy-user.ps1`
-   and `verify-skills.ps1` follow?
-2. Dual-runtime idea — fold the pending dual-runtime proposal (shared
-   `~\.agents\` deploy, per-runtime instructions and permissions,
-   runtime-neutral launcher, the pwsh 7 profile gap) into this idea, or keep
-   it separate and let this one land first?
-3. ashley-standards — remove the consultation step entirely, or replace it
-   with a pointer to repo conventions (`portable-docs`, the repo's own docs)?
-   cs017 observed that minions skip it silently today.
-4. Obsidian state — untrack only `brain\.obsidian\`, or also ignore the stray
-   root `.obsidian\` (untracked UI state from opening the repo root as a
-   vault)? Does D14's commit step then become plain `git add brain`?
-5. Order — the skills move relocates files the other two items edit. Run it
-   last, or first so the other edits land in the new paths?
-
-**Relationships:** follows I-023 (the behavior batch, Done) — the two halves
-of the 2026-11-27 open bucket. Overlaps the pending dual-runtime idea (not
-captured; on the attention list). Touches `Tools\user\agents\`,
-`virtual-minion-bootstrap`, `virtual-administrator` §2, `brain\`,
-`.claude\skills\`, and the deploy and verify scripts. Per the standing
-routing (`virtual-agent-bootstrap` §5), CS creation onward goes to a minion.
 
 ## I-019 — Session handshaking: the three-case minion lifecycle and the completion contract
 
@@ -235,6 +149,101 @@ list above under the old regime — the two populations are side by side by
 design, cs015.)*
 
 ## Done
+
+## I-025 — Session-bound workstation sync: git pull at startup, push at shutdown, a host-stamped lock visible across machines
+
+**✅ Done 2026-11-30** ([cs019](history/cs019-workstation-sync.md), closed 2026-11-30 on the user's close direction; receipt: the 2026-11-30 master cycles on MIKES-WIN11)
+
+Minted 2026-11-28 on the user's direction ("create a numbered idea for this
+automation then launch a minion to complete"). It comes from a discussion
+weighing a shared drive (the repo on a `V:` share served from JUPITER, with a
+local mapping as the fallback) against git sync. The user chose git sync
+(user, 2026-11-28: "fine"). The share's one real advantage, a lock that every
+machine can see, is kept here by pushing the lock instead.
+
+- **Pull at startup:** `virtual-agent-bootstrap` §3 runs
+  `Tools\scripts\sync-workstation.ps1 -Direction In` before the lock step
+  (§2). If the remote can't be reached, warn and continue on the local copy
+  rather than refuse.
+- **Push at shutdown:** §4 runs `-Direction Out` after the session report is
+  posted and the lock is cleared, so the report travels with the push. If the
+  push fails, say so loudly and still complete the shutdown.
+- **Host-stamped lock** (user, 2026-11-28: "the lock file should include the
+  host name"): the lock records `host` next to the session id and start time.
+  The refusal evidence names the host. On a different host, the
+  transcript-age check can't see that machine's files, so the refusal says so
+  rather than report a misleading age. `sync-workstation.ps1`'s lock guard
+  names the host too.
+- **A lock every machine can see:** the claim is committed and pushed right
+  after the startup pull, and the lock is cleared as part of the final push.
+  A second workstation's pull then sees "held by <host> since <time>" and
+  refuses. Today `.state\` is gitignored and the lock is per machine.
+
+**Open questions** (the grill agenda):
+
+1. Lock location: move the lock out of the gitignored `.state\` into a
+   tracked path, or track `.state\session-lock.json` alone? What happens to
+   `.state\recent-workspaces.json`?
+2. Running minions: `-Direction Out` asks when `claude` processes are
+   running, and minions trigger it. Should the master ask, skip the check, or
+   report the minions and push anyway?
+3. Offline claim: if the remote can't be reached at startup, the claim can't
+   be pushed. Claim locally with a warning, or refuse?
+4. Dirty tree at startup: `-Direction In` refuses on a dirty tree, for
+   example after a session ended without `goodbye`. How does that fit with
+   the abandoned-session takeover (§2, cs017 D2)?
+5. Commit noise: two extra commits per session (the claim and the
+   depart/clear). Accept them, or fold the claim into an existing commit?
+6. Stranded work: a crashed session's uncommitted work stays on its machine
+   until you're back there. Record it as an accepted limit, or detect it
+   (for example, the lock pushed with no matching close-out)?
+
+**Relationships:** builds on the 2026-11-28 workstation work
+(`sync-workstation.ps1`, `setup-workstation.ps1`, the `pullagent` and
+`pushagent` aliases) and on cs017 D1-D2 (refusal evidence, takeover). It
+touches `virtual-agent-bootstrap` §2-§4, `Tools\scripts\sync-workstation.ps1`,
+`.gitignore`, the README and the user guide §10. Per the standing routing
+(`virtual-agent-bootstrap` §5), CS creation onward goes to a minion.
+
+## I-024 — Framework layout cleanup: skills to `.agents\`, ashley-standards retired, Obsidian UI state untracked
+
+**✅ Done 2026-11-27** (cs018, closed 2026-11-27 on the user's close direction as the acceptance receipt: D1-D3 deployed skills in `~\.agents\skills\`, each junctioned into `~\.claude\skills\` and gated by `verify-skills.ps1`, D4 the ashley-standards consultation removed, D5 root `.obsidian\` ignored; the `brain\.obsidian\` untrack item **dropped** (user ruling); the dual-runtime idea kept separate — [cs018](history/cs018-migrate-isolated-env.md))
+
+Minted 2026-11-27 on the user's direction ("create a new idea for
+the remaining bucket items"). This is the layout batch left behind when the
+open bucket was split for I-023: each item moves or removes files rather than
+changing how a skill behaves. It empties the open bucket. Three bucket items
+consolidated below, verbatim as captured.
+
+- 2026-11-27 — **Retire ashley-standards references**: the `ashley-standards` MCP server does not exist in this environment (minions warn on every launch); remove it from the persona/minion contracts or point at repo conventions — `Tools\user\agents\`, `virtual-minion-bootstrap`
+- 2026-11-27 — **Untrack Obsidian UI state**: `git rm --cached` the five `brain\.obsidian\` files, add `brain\.gitignore`, and align the D14 vault-commit step — `brain\`, `virtual-administrator` §2 step 0
+- 2026-11-27 — **Migrate skills to .agents**: skills cleanup — move skills out of the runtime-specific `.claude\skills\` (repo) and `~\.claude\skills\` (user) into platform-neutral `.agents\` folders (repo `.agents\skills\`, user `~\.agents\skills\`), with each runtime pointed at them; overlaps the pending dual-runtime idea — `.claude\skills\`, `Tools\scripts\deploy-user.ps1`, `verify-skills.ps1`
+
+**Open questions** (the grill agenda):
+
+1. Skills move — can Claude Code load skills from `.agents\skills\` directly,
+   or does each runtime need a pointer (a junction, a deploy copy, a config
+   path)? Is the move all at once or per skill, and how do `deploy-user.ps1`
+   and `verify-skills.ps1` follow?
+2. Dual-runtime idea — fold the pending dual-runtime proposal (shared
+   `~\.agents\` deploy, per-runtime instructions and permissions,
+   runtime-neutral launcher, the pwsh 7 profile gap) into this idea, or keep
+   it separate and let this one land first?
+3. ashley-standards — remove the consultation step entirely, or replace it
+   with a pointer to repo conventions (`portable-docs`, the repo's own docs)?
+   cs017 observed that minions skip it silently today.
+4. Obsidian state — untrack only `brain\.obsidian\`, or also ignore the stray
+   root `.obsidian\` (untracked UI state from opening the repo root as a
+   vault)? Does D14's commit step then become plain `git add brain`?
+5. Order — the skills move relocates files the other two items edit. Run it
+   last, or first so the other edits land in the new paths?
+
+**Relationships:** follows I-023 (the behavior batch, Done) — the two halves
+of the 2026-11-27 open bucket. Overlaps the pending dual-runtime idea (not
+captured; on the attention list). Touches `Tools\user\agents\`,
+`virtual-minion-bootstrap`, `virtual-administrator` §2, `brain\`,
+`.claude\skills\`, and the deploy and verify scripts. Per the standing
+routing (`virtual-agent-bootstrap` §5), CS creation onward goes to a minion.
 
 ## I-023 — Admin-loop reliability: abandoned-session recovery, backslash-safe records, and analysis follow-up routing
 
@@ -971,78 +980,9 @@ the artifact is authored fresh against the framework's doctrine.
   accepted-with-ledger, and whether any fingerprint-mechanism work remains
   in scope.
 
-## I-002 — Patching and dependency management for the opencode configuration
-
-**⤵ Superseded 2026-11-18 (user direction).** Overtaken by
-cs003, which solved this idea's
-problem structurally instead of managerially — the framework's live
-dependencies moved out of the CI-generated profile to the hash-verified
-user-level home (`~\.agents\`), leaving almost no profile delta to protect.
-
-- **The mandate** (one opencode folder) was executed 2026-11-18 as the
-  `Tools\user\{agents,skills,rules}` consolidation.
-- **The gating inventory** is satisfied by the preserved profile archive
-  (`C:\Users\mpennell\source\projects\ashleycode-resource-archive`, 344
-  files) plus the profile-changes ledger.
-- **Residue absorbed into I-006** (the profile-agnostic endgame): the
-  profile `jira-updates` copy deletion (the `writing-skills` half was
-  already removed with cs003's nine-folder deletion), the two remaining
-  profile config edits (the AGENTS.md rewrite, the opencode.jsonc
-  `instructions` array — revertible by a rebuild), and the
-  fingerprint-mechanism question.
-
-Original idea:
-
-Patch and dependency management in the opencode configuration. If these
-resources are affected by subsequent software updates it could create issues.
-This chat session currently has complete knowledge of our changes to the
-opencode resources.
-
-- **Affects:** `~/.config/opencode/` — opencode.jsonc, rules/, agents/,
-  skills/, prompts/ — plus the `.ashleycode-profile-fingerprint` mechanism and
-  the CI skill-tier policy (`ci/policy/skill-tiers.yaml`) that owns some skill
-  frontmatter.
-- **Approach:** the key initial capability is a complete **inventory** of the
-  opencode configuration resources — current state plus the delta of hand
-  changes — taken from this session's record: the activity log entries dated
-  2026-11-13 (`logs\activity-log.md`) and this session's self-report in
-  `inbox\internal\`. With the inventory in place, choose a management model
-  that survives updates: a reapplyable patch set, a source-of-truth repository
-  for the profile, or alignment with the provisioning pipeline, whichever the
-  fingerprint mechanism turns out to support.
-- **Mandate — one opencode folder (user direction 2026-11-16, elevated from a
-  "maybe" candidate):** aggregate the scattered pieces — the profile-changes
-  ledger (`Docs\profile-change-log.md`), the user-skill canonicals
-  (`Tools\user\skills\`), and framework-owned agent definitions — into one
-  dedicated opencode folder. (The patched-skill restore masters item left
-  this list 2026-11-18: `Tools\patched-skills\` was retired when its two
-  skills became framework-owned.) Driver: the framework reorganization now on the
-  table — two bootstraps (the master virtual agent and one parameterized
-  subordinate bootstrap) with task-type specialization moved down into
-  profile-level agents that carry skill affinity (methodology, doc family,
-  write posture) — puts more framework-owned resources into the profile's
-  orbit, and the increasing interdependency makes scattered, unprotected
-  deltas untenable. The folder is the durable home for everything the
-  framework deploys into or preserves from the profile; the management-model
-  choice (patch set vs. source of truth vs. pipeline alignment) stays open
-  and is designed from the inventory, which remains the gating first
-  capability.
-- **Constraints:** the profile is not a git repository; several skills are
-  CI-generated, so hand edits to their frontmatter can be reverted by
-  regeneration (demonstrated 2026-11-13: `jira-updates` `requires: mcp: [jira]`
-  would return on regeneration).
-- **Open questions:** where the profile's source of truth lives and whether
-  the provisioning pipeline accepts local deltas or only full replacement;
-  what consumes the fingerprint and what triggers re-provisioning; how opencode
-  version upgrades interact with the config schema and `node_modules`.
-- **CS bundling (user direction 2026-11-17):** when this idea's CS is created,
-  it **combines I-002 and I-006 into one effort** — the opencode folder is the
-  durable home the endgame deploys into, so one design covers the protection
-  mechanism and the abandonment of the agentic resources together.
-
 ## I-004 — virtual-subagent-bootstrap
 
-✅ Implemented in cs002 (2026-11-17) —
+**✅ Done 2026-11-17** (cs002, the subagent bootstrap delivered) —
 the subagent bootstrap spawns a dedicated session that presents the profile
 agent roster, verifies the bound repository, and assumes the user-selected
 agent's persona; validated live on `enterprise-architecture-documentation`.
@@ -1052,7 +992,7 @@ Parts 3-4. Redefined by the user 2026-11-17 from the original definition.
 
 ## I-001 — Adopt the managed profile's rules and skills where they overlap with basic-docs and basic-sdlc
 
-✅ Implemented in cs001 — the unified
+**✅ Done 2026-11-16** (cs001, the SDLC adopted as `virtual-agent-sdlc`) — the unified
 six-stage SDLC methodology was adopted as the `virtual-agent-sdlc` skill and
 the developer variant was rewritten to route by its stages (2026-11-16). The
 full methodology adoption (pass two: rewriting basic-sdlc and basic-docs) is
@@ -1083,6 +1023,15 @@ home lab, but I want to align with my work environment if the design is sound.
 
 ## I-010 — Second brain bug fixes
 
+**✅ Done 2026-11-20** (user direction: "i-010 is complete") — the
+standing-collector posture ends with this close; future second-brain
+defects start as new ideas or bucket lines. The items applied through the
+routing's first live use rather than a sweep: the minion created cs007
+from this record, grilled it to Final, planned, and implemented.
+Closed out of the open-ideas area 2026-11-25 (user direction: "i-010 is
+done enough. close it out") — the Done callout already stood; the
+close-out's only further act was the structural placement.
+
 > **Current items implemented in cs007** (merged to `main` 2026-11-20):
 > the entity-model split (identity view — repo notes are remote-anchored EA
 > entity records; workspace notes stay generic-folder), the cross-reference
@@ -1093,15 +1042,6 @@ home lab, but I want to align with my work environment if the design is sound.
 > body/frontmatter single-sourcing, master-owned vault commits on main,
 > board-key mining, the `status` property dropped), and
 > the vault-wide wipe-and-regenerate repair.
-
-**✅ Done 2026-11-20** (user direction: "i-010 is complete") — the
-standing-collector posture ends with this close; future second-brain
-defects start as new ideas or bucket lines. The items applied through the
-routing's first live use rather than a sweep: the minion created cs007
-from this record, grilled it to Final, planned, and implemented.
-Closed out of the open-ideas area 2026-11-25 (user direction: "i-010 is
-done enough. close it out") — the Done callout already stood; the
-close-out's only further act was the structural placement.
 
 - 2026-11-20: **the entity model.** The vault was expected to carry separate
   workspace and repo records — every visited folder a workspace record, and
@@ -1259,3 +1199,82 @@ need reconciliation or deletion (user direction, 2026-11-20).
   connection (AGENTS.md §5), possibly the profile/home resources if the
   upgrade reshapes them; no board task (idea-stage work, seeded to Jira
   when actioned).
+
+## I-002 — Patching and dependency management for the opencode configuration
+
+**Dropped 2026-11-18** — superseded by cs003 (user direction). Overtaken by
+cs003, which solved this idea's
+problem structurally instead of managerially — the framework's live
+dependencies moved out of the CI-generated profile to the hash-verified
+user-level home (`~\.agents\`), leaving almost no profile delta to protect.
+
+- **The mandate** (one opencode folder) was executed 2026-11-18 as the
+  `Tools\user\{agents,skills,rules}` consolidation.
+- **The gating inventory** is satisfied by the preserved profile archive
+  (`C:\Users\mpennell\source\projects\ashleycode-resource-archive`, 344
+  files) plus the profile-changes ledger.
+- **Residue absorbed into I-006** (the profile-agnostic endgame): the
+  profile `jira-updates` copy deletion (the `writing-skills` half was
+  already removed with cs003's nine-folder deletion), the two remaining
+  profile config edits (the AGENTS.md rewrite, the opencode.jsonc
+  `instructions` array — revertible by a rebuild), and the
+  fingerprint-mechanism question.
+
+Original idea:
+
+Patch and dependency management in the opencode configuration. If these
+resources are affected by subsequent software updates it could create issues.
+This chat session currently has complete knowledge of our changes to the
+opencode resources.
+
+- **Affects:** `~/.config/opencode/` — opencode.jsonc, rules/, agents/,
+  skills/, prompts/ — plus the `.ashleycode-profile-fingerprint` mechanism and
+  the CI skill-tier policy (`ci/policy/skill-tiers.yaml`) that owns some skill
+  frontmatter.
+- **Approach:** the key initial capability is a complete **inventory** of the
+  opencode configuration resources — current state plus the delta of hand
+  changes — taken from this session's record: the activity log entries dated
+  2026-11-13 (`logs\activity-log.md`) and this session's self-report in
+  `inbox\internal\`. With the inventory in place, choose a management model
+  that survives updates: a reapplyable patch set, a source-of-truth repository
+  for the profile, or alignment with the provisioning pipeline, whichever the
+  fingerprint mechanism turns out to support.
+- **Mandate — one opencode folder (user direction 2026-11-16, elevated from a
+  "maybe" candidate):** aggregate the scattered pieces — the profile-changes
+  ledger (`Docs\profile-change-log.md`), the user-skill canonicals
+  (`Tools\user\skills\`), and framework-owned agent definitions — into one
+  dedicated opencode folder. (The patched-skill restore masters item left
+  this list 2026-11-18: `Tools\patched-skills\` was retired when its two
+  skills became framework-owned.) Driver: the framework reorganization now on the
+  table — two bootstraps (the master virtual agent and one parameterized
+  subordinate bootstrap) with task-type specialization moved down into
+  profile-level agents that carry skill affinity (methodology, doc family,
+  write posture) — puts more framework-owned resources into the profile's
+  orbit, and the increasing interdependency makes scattered, unprotected
+  deltas untenable. The folder is the durable home for everything the
+  framework deploys into or preserves from the profile; the management-model
+  choice (patch set vs. source of truth vs. pipeline alignment) stays open
+  and is designed from the inventory, which remains the gating first
+  capability.
+- **Constraints:** the profile is not a git repository; several skills are
+  CI-generated, so hand edits to their frontmatter can be reverted by
+  regeneration (demonstrated 2026-11-13: `jira-updates` `requires: mcp: [jira]`
+  would return on regeneration).
+- **Open questions:** where the profile's source of truth lives and whether
+  the provisioning pipeline accepts local deltas or only full replacement;
+  what consumes the fingerprint and what triggers re-provisioning; how opencode
+  version upgrades interact with the config schema and `node_modules`.
+- **CS bundling (user direction 2026-11-17):** when this idea's CS is created,
+  it **combines I-002 and I-006 into one effort** — the opencode folder is the
+  durable home the endgame deploys into, so one design covers the protection
+  mechanism and the abandonment of the agentic resources together.
+
+
+## I-018 — The CS history materialized view
+
+**Dropped 2026-11-23** — redirected to the sweep bucket on the user's direction ("simplify the description of this to portable-sdlc document history handling with/without git. and add it to the sweep bucket"). The record predates this repository's history; the redirect is recorded in `464910f`'s activity-log lines.
+
+## I-003 — Autonomy gate tiers: process board tasks from Up Next
+
+**Dropped 2026-11-19** — deleted (README note "I-003 deleted 2026-11-19" in `b8a61ac`). Gate tiers for autonomous initiation remain a future formal-track decision (the `delegation` rule). The record predates this repository's history.
+

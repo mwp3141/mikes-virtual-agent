@@ -20,6 +20,6 @@ holds the repo list and each repo's stage-1 line.
 
 | Repo | Prefix | Path | Remote | Default branch | Stage 1 | Last confirmed |
 |---|---|---|---|---|---|---|
-| mikes-virtual-agent | virtual-agent | C:\Users\mwp31\source\repos\mikes-virtual-agent | https://github.com/mwp3141/mikes-virtual-agent | main | 1 open — I-019 | 2026-11-30 seed (this working tree; the guard skipped it as dirty) |
-| home-lab-kreature | kreature | C:\Users\mwp31\source\repos\home-lab-kreature | https://github.com/mwp3141/home-lab-kreature | main | 10 open — I-001, I-004, I-005, I-006, I-008, I-013, I-015, I-017, I-018, I-019 | 2026-11-30 drift check |
-| home-lab-operations | hogwarts | C:\Users\mwp31\source\repos\home-lab-operations | https://github.com/mwp3141/home-lab-operations | main | 10 open — I-002, I-003, I-004, I-007, I-009, I-010, I-011, I-012, I-013, I-014 | 2026-11-30 drift check |
+| mikes-virtual-agent | virtual-agent | C:\Users\mwp31\source\repos\mikes-virtual-agent | https://github.com/mwp3141/mikes-virtual-agent | main | 1 open — I-019 | 2026-11-30 internal-20261130T211740Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-16.md |
+| home-lab-kreature | kreature | C:\Users\mwp31\source\repos\home-lab-kreature | https://github.com/mwp3141/home-lab-kreature | main | 0 open | 2026-11-30 user: grandfathered ideas demoted to the open bucket, `80e8582` |
+| home-lab-operations | hogwarts | C:\Users\mwp31\source\repos\home-lab-operations | https://github.com/mwp3141/home-lab-operations | main | 0 open | 2026-11-30 user: grandfathered ideas demoted to the open bucket, `31eec0d` |

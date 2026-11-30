@@ -5,7 +5,7 @@ project: mikes-virtual-agent
 session: minion-generic-developer-2026-11-30-16
 captured: 2026-11-30T21:17:40.164Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # cs020 (I-026): tracking open work with its SDLC stage, from CS through delivery

@@ -1,6 +1,6 @@
 # Attention list
 
-Last refreshed: 2026-11-30T20:17:57Z (UTC) · user-directed items only
+Last refreshed: 2026-11-30T21:25:00Z (UTC) · user-directed items only
 
 ## Act
 
@@ -11,8 +11,8 @@ Last refreshed: 2026-11-30T20:17:57Z (UTC) · user-directed items only
 
 ## Review
 
+- **mikes-virtual-agent cs020 - stage 5: Delivered, awaiting your acceptance** — tracking open ideas and change specs with their SDLC stage (addresses I-026). Ten commits `3e5323a`..`a7df00e` on `main`, `verify-skills` GREEN. Tracked as T-002 (In Review). This startup is the acceptance test: T-002 was auto-created, this line is here, the drift check ran, and the report shows the stage-1 lines. Your word closes it, and stage 6 runs in this session (arose 2026-11-30; internal-20261130T211740Z)
 - **Reconstructed close-out for master session e457e133** — the window closed before `goodbye` reached it. The report was rebuilt at takeover from the activity log and the working tree (`reconstructed: true`, internal-20261130T170400Z). Its **What was lost** section says nothing after 16:33Z was recorded. Correct it if you gave direction after that point (arose 2026-11-30)
-- **cs017 closed without a user-side acceptance hold** — the I-023 minion (minion-generic-developer-2026-11-27-3) recorded Q6 "the minion's own verification closes the work" and ran stage 6 itself (commit `4493df4`, I-023 Done). That skips the portable-sdlc stage-5 acceptance hold. Confirm the close stands, or reopen it for your review (arose 2026-11-27; internal-20261127T192939Z)
 
 ## Decide
 
@@ -21,7 +21,6 @@ Last refreshed: 2026-11-30T20:17:57Z (UTC) · user-directed items only
 - **OpenCode Desktop 2.x key pickup** — the Desktop background service doesn't read `KREATURE_API_KEY`, and the bundled CLI works. kreature has an unassigned ideas candidate for the fix. Decide whether H7 clients use the CLI or wait for a Desktop fix (arose 2026-11-30; internal-20261130T163512Z)
 - **Setup warning before overwriting `$PROFILE`** — `setup-workstation.ps1` silently replaces a hand-edited `$PROFILE` at every startup pull, which is how the `myagent` edit was lost. Proposed fix: warn and save the local copy first. Bucket it? Not captured without your word (arose 2026-11-30)
 - **The stale I-008 body trim in hogwarts-ideas.md** — offered, not done. cs001's Task 12 close will mark I-008 Done anyway (arose 2026-11-29; internal-20261129T004220Z)
-- **I-026 scope** — tracking open ideas and CSs on the board or attention list (now numbered I-026, which absorbed the bucket line): this repo only, or all owned repos? (arose 2026-11-29; internal-20261129T005301Z; numbered 2026-11-30)
 - **Followers close disposition** — at stage 6, Followers are minted as open ideas (the agent's choice when MVP/Followers was applied ad hoc). Confirm, then the bucket line is removed (arose 2026-11-29; internal-20261130T030334Z)
 - **Bake the registry environment reload into minion launch lines (bootstrap §5)?** — a framework candidate from the stale-Terminal diagnosis. Not captured without your word (arose 2026-11-29; internal-20261130T030334Z)
 - **portable-sdlc first-test findings** — five frictions from cs017 are still live: branch-pinned CS naming; the shared dirty worktree (commit/stash before launch, or worktrees); broken `materialize-history.ps1 -IndexOnly` (it rewrites every Departed date, `$files.Count` throws under StrictMode on an empty or single-file archive, and the case-sensitive `Docs/` pathspec misses `docs/`); `virtual-administrator` §6 still says "delete" the CS and plan (portable-sdlc says move to `Docs\history\`); and owning skills skipped for receipt-sized work. Which should go into the bucket? Nothing is captured without your word (arose 2026-11-27; internal-20261127T194143Z, internal-20261129T004954Z)

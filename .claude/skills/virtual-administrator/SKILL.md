@@ -53,6 +53,26 @@ are internal posts — session summaries and analysis artifacts — posted with
    drop zone for documents with no producer contract. Report any informal items
    awaiting curation — count and names — in the pass's output; curation itself is the
    `second-brain` skill's on-demand ad-hoc ingestion, not a pass duty.
+5. **Tracked work (cs020 D4):** for each ingested item's **Tracked work** lines - and
+   any the user states in session ("kreature cs003 is closed"; source `user`):
+   - a `cs###` line: have `board-manager` create or update the task (`Source:`,
+     `Stage:`, a dated note citing the item, placement by stage - that skill's §1, §5);
+   - an `I-###` line: update the repo's row in `Docs\virtual-agent-owned-repos.md` -
+     the Stage 1 cell gains an opened idea and loses one that is Done, Dropped, or
+     now addressed by a CS;
+   - stamp the row's `Last confirmed` with the date and the item's file name (or
+     `user`).
+
+   **Stages only advance:** a line that would move a recorded stage backward is not
+   applied - it goes on the attention list (Decide) with both stages and the source.
+   Several lines for one item resolve by the highest stage, not by arrival order. A
+   repo not in the registry is reported, never added - the registry changes only on
+   the user's word.
+6. **Drift check (cs020 D7):** after ingestion, run
+   `pwsh -NoProfile -File Tools\scripts\survey-open-work.ps1 | Format-Table -AutoSize`
+   and read only its table. Carry skipped rows (repo and reason) and rows with
+   `Differs` True into the pass's output; apply a difference only on the user's word,
+   never backward. The script never writes, and neither does this step.
 
 ## 3. Maintain an activity log
 
@@ -163,6 +183,10 @@ it as the day progresses; keep it true at all times.
   drift; overwrite the whole file on each refresh. `Last refreshed` is ISO 8601 UTC.
 - **Format:** grouped by the kind of action (review / decide / act), one line per item
   with its key or identifier verbatim, what is needed, and the date it arose or is due.
+- **Tracked CSs carry their stage (cs020 D3):** a CS at the acceptance-to-proceed gate
+  or the stage-5 hold names repo, CS, and stage, e.g. `home-lab-kreature cs003 -
+  stage 2 → 3: Final, awaiting your acceptance to proceed` or `... - stage 5:
+  Delivered, awaiting your acceptance`.
 - Every refresh is logged in the activity log (§3).
 
 ## 6. Execute the CS close on the acceptance receipt

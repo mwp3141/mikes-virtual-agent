@@ -1,10 +1,9 @@
 # Attention list
 
-Last refreshed: 2026-11-30T19:05:57Z (UTC) · user-directed items only
+Last refreshed: 2026-11-30T19:13:50Z (UTC) · user-directed items only
 
 ## Act
 
-- **Check the other workstation for the lost close-outs** — the cs002 close you watched never reached MIKES-WIN11 or GitHub. If it ran on the other workstation, its home-lab-kreature (and maybe home-lab-operations) clone holds unpushed commits that now diverge from `93c6f73`. Check both repos there with `git log --branches --not --remotes` before its next `myagent` pull (arose 2026-11-30; internal-20261130T184510Z)
 - **Finish the client side after the cs001 close** — migrate the second client (MIKES-WIN11 is done), then run `certutil -delstore` for `hogwarts-root` on both clients. Taken out of cs001 by your word and recorded there as not done (arose 2026-11-30; internal-20261130T190325Z)
 - **Confirm the stray kreature minion window was closed** — the cs001 session opened an unrequested kreature minion window and told it to close before it did any work. Whether it closed is unconfirmed (arose 2026-11-30; internal-20261130T030236Z)
 - **Set up the other two workstations** — each needs PowerShell 7, git and Claude Code installed, the repo cloned, and `Tools\scripts\setup-workstation.ps1` run once. The first `myagent` there is the cross-host test of the cs019 sync (arose 2026-11-28; internal-20261128T141534Z)

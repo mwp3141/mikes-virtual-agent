@@ -1,6 +1,7 @@
 # Activity log
 
 ## 2026-11-30
+- Correction (session 30b9cda5 reopened after `goodbye` on the user's direction): the lost cs002 close ran on MIKES-WIN11, not the other workstation (laptop clones synced by hand before the day's work); removed the other-workstation check from Docs\attention-list.md; posted inbox\internal\internal-20261130T191350Z-mikes-virtual-agent-master-correction-lost-close.md; lock reclaimed for the fix and cleared; depart push via `Out -Session`
 - Close-out (the user's `goodbye`): pending writes confirmed (activity log current, no board writes beyond the T-001 association, attention list current); session report posted inbox\internal\internal-20261130T190921Z-mikes-virtual-agent-master-transcripts-closes.md (label virtual-agent-master-2026-11-30-4); extraction -30-14 close-out left for the next pass; session lock cleared; depart push via `Out -Session`
 - Pass tail: spawned extraction minion minion-generic-developer-2026-11-30-14 on mikes-virtual-agent in its own window (2 processed reports unconverted); recent-workspaces entry updated
 - Refreshed Docs\attention-list.md: cleared the cs001 close authorization (closed), the OPNsense `config.xml` export item (taken out of cs001, stays with I-010 and T-001) and the cs001 execution-changes item; H9 became the post-close client item (second client migration and trust-store cleanup); the `next-gen` branch decision now covers both repos

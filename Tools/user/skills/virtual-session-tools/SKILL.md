@@ -60,7 +60,11 @@ wt -w new nt -d "<directory>" pwsh -NoExit -Command "<launch command>"
 - `-w new` forces a new Windows Terminal window regardless of any "use existing window"
   setting; `nt -d` starts the window's first tab on the given directory.
 - `<launch command>` is the launcher body, e.g.
-  `claude.exe 'Load the virtual-minion-bootstrap skill and assume the <agent> persona.'`.
+  `Get-ChildItem env:CLAUDE* | Remove-Item \; claude.exe 'Load the virtual-minion-bootstrap skill and assume the <agent> persona.'`.
+- **Clear the inherited `CLAUDE*` variables first** (observed 2026-11-30): the new
+  window inherits the calling session's environment, and a `claude.exe` started with
+  its `CLAUDE*` variables never writes its session transcript. The clear is the one
+  deliberate, escaped `\;` in the line.
 - **`wt` treats `;` as a command separator** (observed 2026-11-19): an
   injected prompt containing a semicolon splits the launch into two tabs,
   the second failing with `0x80070002` ("The system cannot find the file
@@ -69,7 +73,8 @@ wt -w new nt -d "<directory>" pwsh -NoExit -Command "<launch command>"
 - `-NoExit` keeps the tab open if the launch fails, so the error stays visible.
 - If `wt` is not found, fall back to `Start-Process pwsh -WorkingDirectory "<directory>"
   -ArgumentList "-NoExit","-Command","<launch command>"` - Start-Process always opens its
-  own window - and tell the user which form you used.
+  own window - and tell the user which form you used. Start-Process passes no command
+  line through `wt`, so write the clear's separator as a plain `;` there, not `\;`.
 
 ## 4. Sync session approvals to the central config
 

@@ -240,13 +240,13 @@ deliberately unchanged — this routing applies to the virtual agent only.
 
 ```powershell
 # Minion on a project repo - its own window
-wt -w new nt -d "C:\Users\mwp31\source\repos\<project>" pwsh -NoExit -Command "claude.exe 'Load the virtual-minion-bootstrap skill and assume the <agent> persona.'"
+wt -w new nt -d "C:\Users\mwp31\source\repos\<project>" pwsh -NoExit -Command "Get-ChildItem env:CLAUDE* | Remove-Item \; claude.exe 'Load the virtual-minion-bootstrap skill and assume the <agent> persona.'"
 
 # Minion on mikes-virtual-agent - its own window (same form)
-wt -w new nt -d "C:\Users\mwp31\source\repos\mikes-virtual-agent" pwsh -NoExit -Command "claude.exe 'Load the virtual-minion-bootstrap skill and assume the <agent> persona.'"
+wt -w new nt -d "C:\Users\mwp31\source\repos\mikes-virtual-agent" pwsh -NoExit -Command "Get-ChildItem env:CLAUDE* | Remove-Item \; claude.exe 'Load the virtual-minion-bootstrap skill and assume the <agent> persona.'"
 
 # The extraction run (§3 step 4 pass tail) - a generic-developer minion on this repo
-wt -w new nt -d "C:\Users\mwp31\source\repos\mikes-virtual-agent" pwsh -NoExit -Command "claude.exe 'Load the virtual-minion-bootstrap skill and assume the generic-developer persona. Your task is the second-brain extraction run over inbox\internal\processed\ per the second-brain skill. Dry-run first, then live. Never commit. Post your close-out to inbox\internal\ when done. Your session label is <label>.'"
+wt -w new nt -d "C:\Users\mwp31\source\repos\mikes-virtual-agent" pwsh -NoExit -Command "Get-ChildItem env:CLAUDE* | Remove-Item \; claude.exe 'Load the virtual-minion-bootstrap skill and assume the generic-developer persona. Your task is the second-brain extraction run over inbox\internal\processed\ per the second-brain skill. Dry-run first, then live. Never commit. Post your close-out to inbox\internal\ when done. Your session label is <label>.'"
 ```
 
 The extraction run is the master's own pass-tail duty, so it needs no menu:
@@ -268,6 +268,15 @@ Windows Terminal command-line hazard (observed 2026-11-19): `wt` treats
 `;` as a command separator — an injected prompt containing a semicolon
 splits the launch into two tabs, the second failing with `0x80070002`.
 Inject prompts without semicolons (use periods), or escape as `\;`.
+
+Inherited session environment (observed 2026-11-30): `wt` hands the new
+window the master's environment, `CLAUDE*` variables included, and a
+`claude.exe` started with them never writes its session transcript - no
+master-launched minion left one on MIKES-WIN11. Every launch line above
+therefore clears `CLAUDE*` first (`Get-ChildItem env:CLAUDE* | Remove-Item \;`)
+- the one deliberate, escaped `;` in the line. Verified by test: the same
+launch without the clear wrote no transcript, with it the transcript saved.
+The Start-Process fallback (`virtual-session-tools` §3) needs the same clear.
 
 ## Scope boundaries
 

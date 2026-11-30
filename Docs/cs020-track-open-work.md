@@ -1,6 +1,6 @@
 # cs020 — Track open ideas and change specs with their SDLC stage
 
-> **Status:** Delivered — awaiting user acceptance (reworked per D9 after rejection at the stage-5 hold, 2026-11-30) — branch `main` (direct-to-main, the cs009 D8 precedent)
+> **Status:** Implementing — second rework per D10 (rejected a second time at the stage-5 hold, 2026-11-30; first rework per D9) — branch `main` (direct-to-main, the cs009 D8 precedent)
 
 **Addresses:** [I-026](virtual-agent-ideas.md#i-026--track-open-numbered-ideas-and-change-specs-on-the-board-or-attention-list-with-their-portable-sdlc-stage)
 
@@ -66,6 +66,8 @@ clones it can confirm are current, and only reports what it finds.
 | D7 | `Tools\scripts\survey-open-work.ps1` is a guarded drift check: current clones only, reports and never applies | Decided |
 | D8 | One-time seed from verified-current clones at implementation | Decided |
 | D9 | Rework: open work is reported as one row per item (Repo, Number, Short description, Status), from an **Open work** table recorded in the registry; supersedes D2's summary line and D1's Stage 1 column | Decided |
+| D10 | Second rework: the virtual agent tracks all open work in every owned repo; narrowed on the user's direction (Q15) to that alone | Decided |
+| D11 | Every open item in every owned repo is a row: bucket lines and Candidates join numbered ideas and CSs; each repo gets a bucket sweep line; supersedes Q13 and D9's numbered-only rule | Decided |
 
 - **D1 — The owned-repos registry (Q1, Q5, Q12).**
   `Docs\virtual-agent-owned-repos.md` is a `portable-docs` registry. It is
@@ -241,7 +243,80 @@ clones it can confirm are current, and only reports what it finds.
     It also reports a CS row with no board task, and a tracked board task
     with no row.
 
-## Implementation
+- **D10 — Second rework: track all open work, keep repos consistent, lose
+  no decisions.**
+  - **Why:** the user rejected cs020 a second time at the stage-5 hold
+    (2026-11-30, master session 55805d1f). The user's words: "it is the
+    virtual agents responsibility to keep track of work status in all owned
+    repos. it is portable-sdlc's responsibility to maintain the repo in a
+    consistent, reliable state." And: "fixing it so i don't need to ask
+    again". The master found untracked work accumulating:
+    - `home-lab-operations\Docs\hogwarts-ideas.md`: 11 open-bucket lines,
+      "Last swept: never". `home-lab-kreature\docs\kreature-ideas.md`:
+      about 10, also never swept. Most came from the 2026-11-30 demotion
+      of the grandfathered ideas.
+    - The I-009 bucket line watches only this repo's ideas doc; nothing
+      prompts a sweep in the other owned repos.
+    - hogwarts cs001's Follower F1 became an unnumbered Candidates entry
+      ("Public edge: expose cybertotem.net") at close, though
+      `portable-sdlc` stage 6 mints Followers as open ideas. Nothing
+      noticed the disagreement.
+    - A user direction given to the first rework minion (-30-18), to "take
+      it out of Followers", appears in neither this CS nor that minion's
+      close-out. A user decision was lost.
+  - **Required:** (1) the virtual agent tracks every kind of open work in
+    every owned repo (bucket lines, Candidates, deferred Followers, as well
+    as numbered ideas and CSs), at minimum each repo's bucket and
+    candidates visible at startup with age and sweep status; (2)
+    `portable-sdlc` keeps each repo's records true (sweep cadence, the
+    stage-6 Followers disposition, a conformant ideas doc at every close);
+    (3) every user answer in a minion session is written into the CS when
+    given, and the close-out lists every user direction; (4) the lost
+    direction is recovered.
+  - The board task moves back from stage 5 to stage 4 on the user's word.
+  - The grill's answers are recorded below as they are given (Q15 on).
+  - **Scope, on the user's direction (Q15):** only item 1. "don't think
+    about anything except tracking all owned repos, not just this repo.
+    fix it." Items 2 to 4 are out of this rework.
+
+- **D11 — Every open item in every owned repo (Q15, revisits Q13).**
+  - **Why:** under D9 the Open work table carried only numbered ideas and
+    CSs. After the 2026-11-30 demotion, every open item in kreature and
+    hogwarts was a bucket line or a Candidate, so both repos showed no
+    rows and only this repo's work was visible. That broke the user's
+    standing requirement to "track all owned repos, not just this repo"
+    (Q15). The I-009 bucket line only ever watched this repo's ideas doc.
+  - **Rows:** the Open work table gets one row for every open item in
+    every owned repo:
+    - numbered ideas and CSs, as in D9;
+    - each Candidate (`### <title>` under `## Candidates`): Number
+      `Candidate`, Status `Candidate, stage 1`;
+    - each bucket line (`- <date> — **<title>**` under `## Buckets`, every
+      sub-bucket): Number `Bucket`, Status `Bucket, captured <date>`, or
+      `Bucket, applied, awaiting sweep` when the line carries ✅.
+
+    The Short description is the Candidate heading or the bucket line's
+    bold title. Q13's exclusion is superseded.
+  - **Sweep status:** the repo table gains a `Last swept` column (the date
+    from each ideas doc's `Last swept:` line, or `never`). The startup
+    report's single-repo I-009 bucket line becomes **one bucket line per
+    owned repo**: open bucket lines, the oldest one's age in days, and Last
+    swept. The sweep is flagged overdue when Last swept is `never` or more
+    than 7 days old and the bucket has lines.
+  - **Updates:** Tracked work lines also cover these items, for example:
+    - `home-lab-operations Candidate Public edge: expose cybertotem.net — added`
+    - `home-lab-kreature Bucket Helm lint in CI — dropped`
+    - `home-lab-kreature bucket — swept 2026-12-07`
+
+    A minion writes a line whenever it adds, removes or applies a bucket
+    line or Candidate, or sweeps, in an owned repo. Promoting a Candidate
+    or bucket line to `I-###` removes its row and adds the idea's row.
+  - **Drift check:** for each current clone, the script also compares the
+    ideas doc's bucket titles, Candidate titles and `Last swept` value
+    against the recorded rows and column (items `bucket`, `candidates`,
+    `swept`). As before, it only reports differences.
+  - **Seed:** at implementation, the table is filled from all three ideas
+    docs, read from current clones (guarded) or from this working tree.## Implementation
 
 *(The plan, spawned after acceptance to proceed, carries the exact steps.)*
 
@@ -383,7 +458,17 @@ it.
     2026-11-30) → D1, D4, D7.
 13. ~~**Open-bucket lines in the table.**~~ Resolved: numbered ideas and
     CSs only; the bucket keeps its I-009 line (user, 2026-11-30, rework) →
-    D9.
+    D9. **Superseded by D11** (user, 2026-11-30, rework 2: "track all
+    owned repos, not just this repo"): bucket lines and Candidates are rows.
 14. ~~**Where the titles come from.**~~ Resolved (the user left this one to
     the executing minion): recorded in the registry's Open work table, not
     read from the clones → D9.
+15. ~~**The lost direction (D10 item 4).**~~ Answered (user, 2026-11-30,
+    rework 2): "i told the master agent that sdlc is wonky today and now
+    even in a new session. I'm positive that i explicitly specified to
+    track all owned repos. and differently each time. don't think about
+    anything except tracking all owned repos, not just this repo. fix it."
+    The user's direction narrows this rework to D10 item 1: every owned
+    repo's open work is tracked, not just this repo's. Items 2 to 4 (the
+    `portable-sdlc` consistency duties, the decision-capture rule, and the
+    hogwarts F1 disposition) are not pursued in this rework → D10.

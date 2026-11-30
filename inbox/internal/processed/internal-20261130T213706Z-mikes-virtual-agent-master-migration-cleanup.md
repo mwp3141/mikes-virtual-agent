@@ -5,7 +5,7 @@ project: mikes-virtual-agent
 session: e9b2e557-05bf-487f-b320-23525b2bf1b0
 captured: 2026-11-30T21:37:06.000Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # Master session: cs020 acceptance-test startup and the portable-sdlc migration cleanup

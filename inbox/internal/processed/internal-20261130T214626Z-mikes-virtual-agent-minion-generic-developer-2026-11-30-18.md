@@ -5,7 +5,7 @@ project: mikes-virtual-agent
 session: minion-generic-developer-2026-11-30-18
 captured: 2026-11-30T21:46:26.532Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # cs020 rework (D9): open work reported one row per item, delivered again

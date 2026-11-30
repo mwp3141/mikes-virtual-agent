@@ -1,17 +1,19 @@
 # Board
 
-Last updated: 2026-11-30T21:41:58Z (UTC) · next key: T-003
+Last updated: 2026-11-30T22:05:05Z (UTC) · next key: T-003
 
 ## In Progress
 
 ### T-002 cs020 — Track open ideas and change specs with their SDLC stage
 - Created: 2026-11-30 · Last activity: 2026-11-30
-- Inbox: internal-20261130T211740Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-16.md, internal-20261130T211816Z-mikes-virtual-agent-master-ideas-conformity-i026.md
+- Inbox: internal-20261130T211740Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-16.md, internal-20261130T211816Z-mikes-virtual-agent-master-ideas-conformity-i026.md, internal-20261130T213706Z-mikes-virtual-agent-master-migration-cleanup.md, internal-20261130T214626Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-18.md, internal-20261130T214846Z-mikes-virtual-agent-master-post-close-addendum.md
 - Source: mikes-virtual-agent cs020
 - Stage: 4 Execute
 - Notes:
   - 2026-11-30 - Created from the Tracked work line in internal-20261130T211740Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-16.md (cs020 D3 auto-create): cs020 (addresses I-026) Delivered — awaiting user acceptance, 10 commits `3e5323a`..`a7df00e` on `main`; placed In Review by stage 5. The user's acceptance closes it; stage 6 is the master's (`virtual-administrator` §6). The spawning master report internal-20261130T211816Z is associated for context.
   - 2026-11-30 - Rejected by the user at the stage-5 hold (source: user): the startup report shows counts and bare ID lists, and the user wants one row per open item (repo, number, short description, status). Stage moved back 5 → 4 on the user's word; moved In Review → In Progress. Rework minion minion-generic-developer-2026-11-30-18 launched with the brief .state\cs020-rework-brief.md.
+  - 2026-11-30 - Rework per D9 delivered (Tracked work line, internal-20261130T214626Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-18.md): Open work table, one row per item, strict stage-1 parse, registry/board check; commits `bd169bd`..`829db72` (pushed with the claim sync). Stage 4 → 5; moved In Progress → In Review. Awaiting your acceptance; stage 6 is the master's.
+  - 2026-11-30 - Rejected a second time by the user at the stage-5 hold (source: user): "it is the virtual agents responsibility to keep track of work status in all owned repos. it is portable-sdlc's responsibility to maintain the repo in a consistent, reliable state." Buckets and candidates in hogwarts and kreature are untracked and never swept, the hogwarts F1 Followers disposition disagrees with portable-sdlc, and a user direction given to minion -30-18 was lost. Stage 5 → 4 on the user's word; moved In Review → In Progress. Rework minion minion-generic-developer-2026-11-30-20 launched with the brief .state\cs020-rework-brief-2.md.
 
 ## Up Next
 

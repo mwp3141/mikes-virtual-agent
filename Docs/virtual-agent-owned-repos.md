@@ -17,9 +17,9 @@ board (`Docs\board.md`) as tasks with `Source:` and `Stage:` lines.
 
 | Repo | Prefix | Path | Remote | Default branch | Last confirmed |
 |---|---|---|---|---|---|
-| mikes-virtual-agent | virtual-agent | C:\Users\mwp31\source\repos\mikes-virtual-agent | https://github.com/mwp3141/mikes-virtual-agent | main | 2026-11-30 user: cs020 rejected at the stage-5 hold, rework (cs020 D9) |
-| home-lab-kreature | kreature | C:\Users\mwp31\source\repos\home-lab-kreature | https://github.com/mwp3141/home-lab-kreature | main | 2026-11-30 user: grandfathered ideas demoted to the open bucket, `80e8582` |
-| home-lab-operations | hogwarts | C:\Users\mwp31\source\repos\home-lab-operations | https://github.com/mwp3141/home-lab-operations | main | 2026-11-30 user: grandfathered ideas demoted to the open bucket, `31eec0d` |
+| mikes-virtual-agent | virtual-agent | C:\Users\mwp31\source\repos\mikes-virtual-agent | https://github.com/mwp3141/mikes-virtual-agent | main | 2026-11-30 user: cs020 rejected a second time at the stage-5 hold, rework (track all work in all owned repos) |
+| home-lab-kreature | kreature | C:\Users\mwp31\source\repos\home-lab-kreature | https://github.com/mwp3141/home-lab-kreature | main | 2026-11-30 internal-20261130T213706Z-mikes-virtual-agent-master-migration-cleanup.md: grandfathered ideas demoted to the open bucket, `80e8582` |
+| home-lab-operations | hogwarts | C:\Users\mwp31\source\repos\home-lab-operations | https://github.com/mwp3141/home-lab-operations | main | 2026-11-30 internal-20261130T213706Z-mikes-virtual-agent-master-migration-cleanup.md: grandfathered ideas demoted to the open bucket, `31eec0d` |
 
 ## Open work
 

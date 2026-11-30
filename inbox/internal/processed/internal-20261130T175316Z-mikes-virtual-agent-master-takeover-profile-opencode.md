@@ -5,7 +5,7 @@ project: mikes-virtual-agent
 session: 4dc7ef05-a8f2-401e-ae40-4e7251934c54
 captured: 2026-11-30T17:53:16.000Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # Master session: takeover of e457e133, cs001/cs002 ingest, kreature small-model idea, profile myagent/opencode

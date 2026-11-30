@@ -1,6 +1,6 @@
 # Attention list
 
-Last refreshed: 2026-11-30T21:25:00Z (UTC) · user-directed items only
+Last refreshed: 2026-11-30T21:41:58Z (UTC) · user-directed items only
 
 ## Act
 
@@ -11,7 +11,6 @@ Last refreshed: 2026-11-30T21:25:00Z (UTC) · user-directed items only
 
 ## Review
 
-- **mikes-virtual-agent cs020 - stage 5: Delivered, awaiting your acceptance** — tracking open ideas and change specs with their SDLC stage (addresses I-026). Ten commits `3e5323a`..`a7df00e` on `main`, `verify-skills` GREEN. Tracked as T-002 (In Review). This startup is the acceptance test: T-002 was auto-created, this line is here, the drift check ran, and the report shows the stage-1 lines. Your word closes it, and stage 6 runs in this session (arose 2026-11-30; internal-20261130T211740Z)
 - **Reconstructed close-out for master session e457e133** — the window closed before `goodbye` reached it. The report was rebuilt at takeover from the activity log and the working tree (`reconstructed: true`, internal-20261130T170400Z). Its **What was lost** section says nothing after 16:33Z was recorded. Correct it if you gave direction after that point (arose 2026-11-30)
 
 ## Decide

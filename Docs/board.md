@@ -1,8 +1,17 @@
 # Board
 
-Last updated: 2026-11-30T21:22:00Z (UTC) · next key: T-003
+Last updated: 2026-11-30T21:41:58Z (UTC) · next key: T-003
 
 ## In Progress
+
+### T-002 cs020 — Track open ideas and change specs with their SDLC stage
+- Created: 2026-11-30 · Last activity: 2026-11-30
+- Inbox: internal-20261130T211740Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-16.md, internal-20261130T211816Z-mikes-virtual-agent-master-ideas-conformity-i026.md
+- Source: mikes-virtual-agent cs020
+- Stage: 4 Execute
+- Notes:
+  - 2026-11-30 - Created from the Tracked work line in internal-20261130T211740Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-16.md (cs020 D3 auto-create): cs020 (addresses I-026) Delivered — awaiting user acceptance, 10 commits `3e5323a`..`a7df00e` on `main`; placed In Review by stage 5. The user's acceptance closes it; stage 6 is the master's (`virtual-administrator` §6). The spawning master report internal-20261130T211816Z is associated for context.
+  - 2026-11-30 - Rejected by the user at the stage-5 hold (source: user): the startup report shows counts and bare ID lists, and the user wants one row per open item (repo, number, short description, status). Stage moved back 5 → 4 on the user's word; moved In Review → In Progress. Rework minion minion-generic-developer-2026-11-30-18 launched with the brief .state\cs020-rework-brief.md.
 
 ## Up Next
 
@@ -17,13 +26,5 @@ Last updated: 2026-11-30T21:22:00Z (UTC) · next key: T-003
 ## Blocked
 
 ## In Review
-
-### T-002 cs020 — Track open ideas and change specs with their SDLC stage
-- Created: 2026-11-30 · Last activity: 2026-11-30
-- Inbox: internal-20261130T211740Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-16.md, internal-20261130T211816Z-mikes-virtual-agent-master-ideas-conformity-i026.md
-- Source: mikes-virtual-agent cs020
-- Stage: 5 Finish
-- Notes:
-  - 2026-11-30 - Created from the Tracked work line in internal-20261130T211740Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-16.md (cs020 D3 auto-create): cs020 (addresses I-026) Delivered — awaiting user acceptance, 10 commits `3e5323a`..`a7df00e` on `main`; placed In Review by stage 5. The user's acceptance closes it; stage 6 is the master's (`virtual-administrator` §6). The spawning master report internal-20261130T211816Z is associated for context.
 
 ## Done

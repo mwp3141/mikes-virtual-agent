@@ -1,6 +1,6 @@
 # cs020 — Track open ideas and change specs with their SDLC stage
 
-> **Status:** Delivered — awaiting user acceptance — branch `main` (direct-to-main, the cs009 D8 precedent)
+> **Status:** Implementing (rework after rejection at the stage-5 hold, 2026-11-30, D9) — branch `main` (direct-to-main, the cs009 D8 precedent)
 
 **Addresses:** [I-026](virtual-agent-ideas.md#i-026--track-open-numbered-ideas-and-change-specs-on-the-board-or-attention-list-with-their-portable-sdlc-stage)
 
@@ -65,6 +65,7 @@ clones it can confirm are current, and only reports what it finds.
 | D6 | `portable-docs` gains the `Delivered — awaiting user acceptance` status value | Decided |
 | D7 | `Tools\scripts\survey-open-work.ps1` is a guarded drift check: current clones only, reports and never applies | Decided |
 | D8 | One-time seed from verified-current clones at implementation | Decided |
+| D9 | Rework: open work is reported as one row per item (Repo, Number, Short description, Status), from an **Open work** table recorded in the registry; supersedes D2's summary line and D1's Stage 1 column | Decided |
 
 - **D1 — The owned-repos registry (Q1, Q5, Q12).**
   `Docs\virtual-agent-owned-repos.md` is a `portable-docs` registry. It is
@@ -184,6 +185,61 @@ clones it can confirm are current, and only reports what it finds.
     user's word instead);
   - writes cs020's own board task (stage 4, then 5 at delivery) as the
     first Tracked work entry, which tests the path on itself.
+- **D9 — Rework: one row per open item (Q13, Q14).**
+  - **Why:** the user rejected cs020 at the stage-5 hold (2026-11-30). The
+    startup report showed counts and bare ID lists ("10 open — I-001,
+    I-004, …"), which say nothing about the work. The user wants to see
+    each open item. The rejection moved the board task back from stage 5
+    to stage 4 on the user's word.
+  - **The table.** Wherever open ideas and CSs are reported, the report is
+    one row per item:
+
+    | Repo | Number | Short description | Status |
+    |---|---|---|---|
+
+    - **Repo:** the owned repo, as named in the registry.
+    - **Number:** exactly `I-###` or `cs###`, nothing else in the cell.
+    - **Short description:** the idea or CS title, abbreviated.
+    - **Status:** for an idea, `Open, stage 1` or `In progress, cs###`. For
+      a CS, `Stage <n>, <status>`, e.g. `Stage 2, Draft`, `Stage 2, Final,
+      awaiting acceptance to proceed`, `Stage 4, Implementing`, `Stage 5,
+      Delivered, awaiting acceptance`.
+
+    Only numbered ideas and CSs get rows. Open-bucket lines don't, and the
+    bucket keeps its own startup line (I-009) (Q13).
+  - **Where the titles come from: recorded in the registry (Q14).** The
+    registry gains an **Open work** table in exactly this shape, and it is
+    the source every report copies. Titles are not read from the clones at
+    report time. That would bring back the clone dependency that D1 and
+    Q12 removed, and a skipped clone would leave its rows untitled. The
+    rows are kept current the same way as the rest of the record (D4).
+    Close-out **Tracked work** lines now carry the item's short
+    description, the master adds or updates the row at ingestion, and the
+    row is removed when an idea is Done or Dropped or a CS closes at stage
+    6. The board task stays until the user moves it to Done.
+  - **Supersedes:** D2's per-repo summary line and D1's Stage 1 column.
+    The repo table keeps one row per repo (identity, path, remote, default
+    branch, `Last confirmed`). It no longer carries a Stage 1 cell, so a
+    count can't stand in for the items.
+  - **Surfaces:**
+    - the startup report (`virtual-agent-bootstrap` §3 step 5), in full and
+      never compressed, under the same policy as the board listing;
+    - any on-demand question about what's open ("how many ideas and CSs are
+      open"), answered with the table and not a count;
+    - the board summary.
+
+    Drift and skip rows from D7 follow the table as before.
+  - **Fix: the stage-1 parse is strict.** The old drift check counted any
+    `I-###` text in the Stage 1 cell, so a note such as "(I-001…I-019
+    demoted)" read as two open ideas. The recorded stage-1 set is now only
+    the Open work rows whose Number cell is exactly `I-###` and whose Status
+    is exactly `Open, stage 1`. A row whose Number cell is anything else is
+    reported as a malformed row and never counted.
+  - **Registry and board consistency:** a CS has two records, its Open work
+    row and its board task's `Stage:` line. The drift check compares them
+    without reading any clone, so it runs even when every clone is skipped.
+    It also reports a CS row with no board task, and a tracked board task
+    with no row.
 
 ## Implementation
 
@@ -215,6 +271,27 @@ clones it can confirm are current, and only reports what it finds.
       cross-reference map gains the two serving entries (D5). `4d8a617`.
 - [x] Redeploy the changed skills and run `verify-skills.ps1`. Deployed,
       and `Result: GREEN`.
+
+### Rework (D9)
+
+- [ ] `Tools\scripts\test-survey-open-work.ps1`: fixtures for the Open
+      work table, the strict Number cell, the demotion-note regression, and
+      registry/board consistency (red first).
+- [ ] `Tools\scripts\survey-open-work.ps1`: read both registry tables;
+      recorded stage 1 comes from the strict Open work rows; malformed rows
+      are reported; registry/board consistency rows are emitted (green).
+- [ ] `Docs\virtual-agent-owned-repos.md`: drop the Stage 1 column and add
+      the Open work table, seeded with I-019, I-026 and cs020.
+- [ ] `virtual-session-collector`: Tracked work lines carry the short
+      description.
+- [ ] `virtual-administrator` §2: apply Tracked work to the Open work table;
+      report open work as the table, on demand too.
+- [ ] `virtual-agent-bootstrap` §3 step 5: the tracked-work lines become
+      the table, full and never compressed.
+- [ ] `board-manager` §1 and `portable-sdlc` stage tracking: name the Open
+      work table.
+- [ ] Re-run the fixture harness, redeploy, `verify-skills.ps1`, and a
+      live drift check.
 
 ### Docs (at merge)
 
@@ -295,3 +372,9 @@ it.
     static in this repo (registry plus board), updated from close-outs and
     the user's word; clones serve only the guarded drift check (user,
     2026-11-30) → D1, D4, D7.
+13. ~~**Open-bucket lines in the table.**~~ Resolved: numbered ideas and
+    CSs only; the bucket keeps its I-009 line (user, 2026-11-30, rework) →
+    D9.
+14. ~~**Where the titles come from.**~~ Resolved (the user left this one to
+    the executing minion): recorded in the registry's Open work table, not
+    read from the clones → D9.

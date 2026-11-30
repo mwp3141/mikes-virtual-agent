@@ -1,12 +1,16 @@
 ---
-category: internal
-kind: session-summary
+tags:
+  - session-record
 project: mikes-virtual-agent
 session: minion-generic-developer-2026-11-30-20
 captured: 2026-11-30T22:13:40.630Z
 agent: claude-code
-status: new
+board-keys:
+  - T-002
+source: inbox/internal/processed/internal-20261130T221340Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-20.md
+workspace: "[[mikes-virtual-agent]]"
 ---
+
 
 # cs020 second rework (D10, D11): track every owned repo's open work
 

@@ -5,14 +5,14 @@ generated: true
 
 # Second Brain - Index
 
-Generated 2026-11-30T21:51:03Z by convert-to-brain.ps1. Presentation, never truth - every fact here derives from the notes.
+Generated 2026-11-30T22:18:15Z by convert-to-brain.ps1. Presentation, never truth - every fact here derives from the notes.
 
 ## Counts
 
 - `analysis-report`: 2
 - `artifact-summary`: 0
 - `ea-entity/repo`: 3
-- `session-record`: 63
+- `session-record`: 66
 - `workspace`: 3
 - Artifacts: 0
 
@@ -20,7 +20,7 @@ Generated 2026-11-30T21:51:03Z by convert-to-brain.ps1. Presentation, never trut
 
 - [[home-lab-kreature]] - repo, last-used 2026-11-30T18:51:06.067Z, 10 session record(s)
 - [[home-lab-operations]] - repo, last-used 2026-11-30T19:03:25.435Z, 10 session record(s)
-- [[mikes-virtual-agent]] - repo, last-used 2026-11-30T21:48:46.000Z, 43 session record(s)
+- [[mikes-virtual-agent]] - repo, last-used 2026-11-30T22:14:34.000Z, 46 session record(s)
 
 ## Repos
 
@@ -30,6 +30,9 @@ Generated 2026-11-30T21:51:03Z by convert-to-brain.ps1. Presentation, never trut
 
 ## Recent session records
 
+- [[internal-20261130T221434Z-mikes-virtual-agent-master-cs020-second-rejection]] - 2026-11-30T22:14:34.000Z - mikes-virtual-agent
+- [[internal-20261130T221340Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-20]] - 2026-11-30T22:13:40.630Z - mikes-virtual-agent
+- [[internal-20261130T215110Z-mikes-virtual-agent-second-brain-extraction-23]] - 2026-11-30T21:51:10.000Z - mikes-virtual-agent
 - [[internal-20261130T214846Z-mikes-virtual-agent-master-post-close-addendum]] - 2026-11-30T21:48:46.000Z - mikes-virtual-agent
 - [[internal-20261130T214626Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-18]] - 2026-11-30T21:46:26.532Z - mikes-virtual-agent
 - [[internal-20261130T213706Z-mikes-virtual-agent-master-migration-cleanup]] - 2026-11-30T21:37:06.000Z - mikes-virtual-agent
@@ -39,6 +42,3 @@ Generated 2026-11-30T21:51:03Z by convert-to-brain.ps1. Presentation, never trut
 - [[internal-20261130T201830Z-mikes-virtual-agent-second-brain-extraction-21]] - 2026-11-30T20:18:30.000Z - mikes-virtual-agent
 - [[internal-20261130T192057Z-mikes-virtual-agent-master-cs019-close]] - 2026-11-30T19:20:57.000Z - mikes-virtual-agent
 - [[internal-20261130T191350Z-mikes-virtual-agent-master-correction-lost-close]] - 2026-11-30T19:13:50.000Z - mikes-virtual-agent
-- [[internal-20261130T190921Z-mikes-virtual-agent-master-transcripts-closes]] - 2026-11-30T19:09:21.000Z - mikes-virtual-agent
-- [[internal-20261130T190627Z-mikes-virtual-agent-second-brain-extraction-20]] - 2026-11-30T19:06:27.000Z - mikes-virtual-agent
-- [[internal-20261130T190325Z-home-lab-operations-minion-generic-developer-2026-11-30-13]] - 2026-11-30T19:03:25.435Z - home-lab-operations

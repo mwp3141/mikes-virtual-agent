@@ -1,6 +1,6 @@
 # Attention list
 
-Last refreshed: 2026-11-30T22:05:05Z (UTC) · user-directed items only
+Last refreshed: 2026-11-30T22:35:00Z (UTC) · user-directed items only
 
 ## Act
 
@@ -11,14 +11,12 @@ Last refreshed: 2026-11-30T22:05:05Z (UTC) · user-directed items only
 
 ## Review
 
+
 - **Reconstructed close-out for master session e457e133** — the window closed before `goodbye` reached it. The report was rebuilt at takeover from the activity log and the working tree (`reconstructed: true`, internal-20261130T170400Z). Its **What was lost** section says nothing after 16:33Z was recorded. Correct it if you gave direction after that point (arose 2026-11-30)
 
 ## Decide
 
 - **`next-gen` after the closes (kreature and hogwarts)** — in both repos `next-gen` is identical to `main` (kreature `93c6f73`, hogwarts `d3ceab0`). Keep it as the long-lived branch, or reset it for the next CS? (arose 2026-11-30; internal-20261130T184510Z, internal-20261130T190325Z)
-- **T-001 OPNsense credential exposure (home-lab-operations)** — `OPNsense/config-OPNsense.hogwarts-20261104144828.xml` (commit `4b67494`) holds the router `root` bcrypt hash and three Web GUI TLS private keys, against the repo's I-010. It is still tracked on `next-gen`. Decide between a CS and an immediate operational fix (history rewrite or accept, rotate the root password, regenerate certs, gitleaks scan). Tracked as T-001 (Up Next) (arose 2026-11-27; analysis-20261127T173937Z)
-- **OpenCode Desktop 2.x key pickup** — the Desktop background service doesn't read `KREATURE_API_KEY`, and the bundled CLI works. kreature has an unassigned ideas candidate for the fix. Decide whether H7 clients use the CLI or wait for a Desktop fix (arose 2026-11-30; internal-20261130T163512Z)
-- **Setup warning before overwriting `$PROFILE`** — `setup-workstation.ps1` silently replaces a hand-edited `$PROFILE` at every startup pull, which is how the `myagent` edit was lost. Proposed fix: warn and save the local copy first. Bucket it? Not captured without your word (arose 2026-11-30)
 - **The stale I-008 body trim in hogwarts-ideas.md** — offered, not done. cs001's Task 12 close will mark I-008 Done anyway (arose 2026-11-29; internal-20261129T004220Z)
 - **Followers close disposition** — at stage 6, Followers are minted as open ideas (the agent's choice when MVP/Followers was applied ad hoc). Confirm, then the bucket line is removed (arose 2026-11-29; internal-20261130T030334Z)
 - **Bake the registry environment reload into minion launch lines (bootstrap §5)?** — a framework candidate from the stale-Terminal diagnosis. Not captured without your word (arose 2026-11-29; internal-20261130T030334Z)

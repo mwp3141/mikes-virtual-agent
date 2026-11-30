@@ -1,12 +1,17 @@
 ---
-category: internal
-kind: session-summary
+tags:
+  - session-record
 project: mikes-virtual-agent
 session: 55805d1f-add1-4dc1-a3ef-9ceabfef9621
 captured: 2026-11-30T22:14:34.000Z
 agent: claude-code
-status: new
+board-keys:
+  - T-001
+  - T-002
+source: inbox/internal/processed/internal-20261130T221434Z-mikes-virtual-agent-master-cs020-second-rejection.md
+workspace: "[[mikes-virtual-agent]]"
 ---
+
 
 # Master session: startup pass, Decide walk-through started, cs020 rejected a second time
 

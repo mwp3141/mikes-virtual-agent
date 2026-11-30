@@ -72,7 +72,8 @@ Every task is one entry under its status section:
 - **Status is the section.** Moving a task means moving its entry to another section and
   adding a dated note saying so.
 - **Tracked CS tasks (cs020).** A task with a `Source:` line tracks one open CS in an
-  owned repo (`Docs\virtual-agent-owned-repos.md`). Its `Stage:` changes only from a
+  owned repo (`Docs\virtual-agent-owned-repos.md`, whose **Open work** table carries the
+  same CS as a row - the two agree, cs020 D9). Its `Stage:` changes only from a
   close-out's **Tracked work** line or the user's word - applied by
   `virtual-administrator` §2 - each change with a dated note naming its source.
   Placement follows the stage: 2-4 In Progress, 5-6 In Review; Done stays the user's

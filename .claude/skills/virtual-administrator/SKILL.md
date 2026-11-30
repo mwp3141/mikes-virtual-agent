@@ -57,11 +57,20 @@ are internal posts — session summaries and analysis artifacts — posted with
    any the user states in session ("kreature cs003 is closed"; source `user`):
    - a `cs###` line: have `board-manager` create or update the task (`Source:`,
      `Stage:`, a dated note citing the item, placement by stage - that skill's §1, §5);
-   - an `I-###` line: update the repo's row in `Docs\virtual-agent-owned-repos.md` -
-     the Stage 1 cell gains an opened idea and loses one that is Done, Dropped, or
-     now addressed by a CS;
-   - stamp the row's `Last confirmed` with the date and the item's file name (or
+   - every line, `cs###` or `I-###`: add or update the item's row in the **Open work**
+     table of `Docs\virtual-agent-owned-repos.md` (cs020 D9) - Repo, Number (exactly
+     `I-###` or `cs###`), Short description (from the line), Status (`Open, stage 1`
+     or `In progress, cs###` for an idea; `Stage <n>, <status>` for a CS). Remove the
+     row when the idea is Done or Dropped or the CS closes at stage 6. A CS that newly
+     addresses an idea turns that idea's row to `In progress, cs###`;
+   - stamp the repo row's `Last confirmed` with the date and the item's file name (or
      `user`).
+
+   **Open work is reported as the table, never as counts (cs020 D9):** wherever open
+   ideas and CSs are reported - the startup report, the board summary, an on-demand
+   question such as "how many ideas and CSs are open" - copy the registry's Open work
+   table in full, one row per item (Repo, Number, Short description, Status). A count
+   may follow the table; it never replaces it. Open-bucket lines are not rows.
 
    **Stages only advance:** a line that would move a recorded stage backward is not
    applied - it goes on the attention list (Decide) with both stages and the source.
@@ -72,7 +81,10 @@ are internal posts — session summaries and analysis artifacts — posted with
    `& .\Tools\scripts\survey-open-work.ps1 | Format-Table -AutoSize` in-process (a
    `pwsh -File` child returns text, not row objects) and read only its table. Carry skipped rows (repo and reason) and rows with
    `Differs` True into the pass's output; apply a difference only on the user's word,
-   never backward. The script never writes, and neither does this step.
+   never backward. The script never writes, and neither does this step. Rows with Item
+   `malformed` or a Note starting `registry/board` are faults in the record itself (a
+   bad Open work row, or a row and board task that disagree) - fix the record from its
+   source, the close-out or the user's word.
 
 ## 3. Maintain an activity log
 

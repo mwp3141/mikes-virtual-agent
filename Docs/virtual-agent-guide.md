@@ -341,12 +341,12 @@ unconverted backlog on the next startup report and self-heals.
 | `Docs\profile-change-log.md` | The ledger of changes the framework makes to configuration outside this repo (`~\.claude\`, `~\.agents\`). |
 | `.claude\skills\` | The repo-local skills (bootstrap, administrator, board, brain). |
 | `Tools\user\` | Canonical user-level skills, personas, and rules (deployed with `Tools\scripts\deploy-user.ps1`), plus your shell profile (`shell\profile.ps1`) and `claude\CLAUDE.md` — all deployed by `Tools\scripts\setup-workstation.ps1` (section 10). |
-| `Tools\scripts\sync-workstation.ps1` | The workstation move behind `pullagent` / `pushagent` (section 10). |
+| `Tools\scripts\sync-workstation.ps1` | The workstation sync: run by the session at startup (`In`, `Claim`) and at `goodbye` (`Out`), and behind the `pullagent` / `pushagent` fallbacks (section 10). |
 | `logs\activity-log.md` | Append-only record of everything done for you; rotates monthly to `logs\archive\`. |
 | `inbox\internal\` | Framework posts awaiting ingestion (`status: new`) — session summaries, analysis reports, and artifact transport posts; the post's `kind:` header says which. Ingested copies move to `inbox\internal\processed\` and are never rewritten. |
 | `inbox\` root | The drop zone for informal documents — anything with no producer contract; the admin pass reports items awaiting curation, and on your word a curating session routes each arrival: the preserve-first default authors an artifact post (raw content preserved in the brain's `artifacts\` seam with a reference note), or an analysis session ships the set — never pooled. |
 | `brain\` | The second brain (section 6). |
-| `.state\session-lock.json` | The singleton lock. |
+| `.state\session-lock.json` | The singleton lock, stamped with the host; the one tracked file in `.state\`, so every workstation sees it. |
 | `.state\recent-workspaces.json` | The recent-workspaces memory feeding the spawn offer. |
 
 ---
@@ -373,8 +373,9 @@ unconverted backlog on the next startup report and self-heals.
 - **PowerShell 7 is the only shell.** The framework scripts (deploy, verify,
   the brain converter, the workstation pair) run under `pwsh`; Windows
   PowerShell 5.1 is retired, and your one profile is `$PROFILE` (section 10).
-- **One workstation at a time.** `pushagent` when you leave a machine,
-  `pullagent` when you arrive (section 10).
+- **One workstation at a time.** The session syncs itself: `myagent` pulls
+  and claims the lock, `goodbye` pushes and frees it, and a lock held on
+  another machine refuses the start (section 10).
 
 ---
 
@@ -419,8 +420,13 @@ JSON to add yourself.
 
 The agent runs on three Windows 11 workstations under the same Microsoft
 account — **one at a time, never simultaneously**. The repo on GitHub is
-what carries it between them; the session lock does not travel (`.state\` is
-gitignored), so the one-at-a-time rule is yours to keep.
+what carries it between them, and the session does the carrying (cs019):
+startup pulls and then pushes a lock stamped with the machine's name
+(`sync: claim <host> <utc>`), and `goodbye` commits everything, clears the
+lock, and pushes (`sync: depart <host> <utc>`). The lock is the one tracked
+file in `.state\`, so a session started on another machine sees it and
+refuses, naming the host that holds it. Work left uncommitted or unpushed on
+a machine stays there until you are back at it.
 
 **The repo's configuration takes precedence.** Your PowerShell profile,
 `~\.claude\CLAUDE.md`, and the framework skills, personas, and rules all have
@@ -435,16 +441,16 @@ Windows PowerShell 5.1 is retired. The single profile is `$PROFILE`
 
 | Command | When | What it does |
 |---|---|---|
-| `pullagent` | Before the first start on a workstation | Refuses if the session lock is held or the tree has uncommitted changes; fetches, switches to the most recently pushed branch, fast-forward pulls, then runs `setup-workstation.ps1` to apply what was pulled. |
-| `myagent` | To start the agent | Opens Claude Code in this repo and loads `virtual-agent-bootstrap`. |
-| `pushagent` | After the last shutdown (`goodbye`) on a workstation | Refuses if the session lock is held; asks first if any `claude` process is still running (close minion windows); commits everything as `sync: depart <host> <utc>` and pushes. |
+| `pullagent` | Fallback only — the session pulls at startup | Refuses if the session lock is held or the tree has uncommitted changes; fetches, switches to the most recently pushed branch, fast-forward pulls, then runs `setup-workstation.ps1` to apply what was pulled. |
+| `myagent` | To start the agent | Opens Claude Code in this repo and loads `virtual-agent-bootstrap`, which pulls, claims the lock, and pushes the claim. |
+| `pushagent` | Fallback only — `goodbye` pushes; use it when that push failed (`PUSH FAILED`) | Refuses if the session lock is held; asks first if any `claude` process is still running (close minion windows); commits everything as `sync: depart <host> <utc>` and pushes. |
 
 **Moving to another workstation:**
 
-1. On the one you are leaving: say `goodbye`, close any minion windows, then
-   run `pushagent`.
-2. On the one you are arriving at: open a new pwsh tab, run `pullagent`,
-   then `myagent`.
+1. On the one you are leaving: close any minion windows, then say `goodbye`.
+   The session pushes its work and frees the lock.
+2. On the one you are arriving at: run `myagent`. The session pulls first,
+   then claims the lock.
 
 **A brand-new workstation** (once):
 

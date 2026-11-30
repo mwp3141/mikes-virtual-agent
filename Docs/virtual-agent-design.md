@@ -200,9 +200,13 @@ board as tasks that reference the idea or its CS.
   per-machine setup - the canonical shell profile `Tools\user\shell\profile.ps1`
   and `Tools\user\claude\CLAUDE.md` deployed, 5.1 profiles retired, Windows
   Terminal defaulted to pwsh, then `deploy-user.ps1` and `verify-skills.ps1`) and
-  `sync-workstation.ps1` (the workstation move: `-Direction In` pulls before the
-  first start on a workstation, `-Direction Out` commits and pushes after the
-  last shutdown).
+  `sync-workstation.ps1` (the workstation sync, session-bound by cs019:
+  `virtual-agent-bootstrap` runs `-Direction In -Session` at startup, then
+  `-Direction Claim -Session` to commit and push the host-stamped lock alone,
+  and `-Direction Out -Session` at shutdown to commit everything and push;
+  session mode warns instead of refusing. The lock
+  `.state\session-lock.json` is the one tracked file in `.state\`. The manual
+  `pullagent` / `pushagent` keep the refusing guards).
 - `.claude\skills\` — repo-local skills, loaded by sessions started in this
   repository: `virtual-agent-bootstrap`, `virtual-administrator`,
   `board-manager` (the board), `second-brain` (cs006 — the whole vault

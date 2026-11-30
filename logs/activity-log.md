@@ -1,6 +1,7 @@
 # Activity log
 
 ## 2026-11-30
+- cs019 closed 2026-11-30: receipt (the 2026-11-30 master cycles on MIKES-WIN11, user-accepted), I-025 Done, CS and plan in Docs\history\; current-state docs updated (README, guide §7/§8/§10, design); cs019 item cleared from Docs\attention-list.md; report inbox\internal\internal-20261130T192057Z-mikes-virtual-agent-master-cs019-close.md; session 30b9cda5 reopened after `goodbye` for this on the user's direction, lock reclaimed (`f8740b0`) and cleared, depart push via `Out -Session`
 - Correction (session 30b9cda5 reopened after `goodbye` on the user's direction): the lost cs002 close ran on MIKES-WIN11, not the other workstation (laptop clones synced by hand before the day's work); removed the other-workstation check from Docs\attention-list.md; posted inbox\internal\internal-20261130T191350Z-mikes-virtual-agent-master-correction-lost-close.md; lock reclaimed for the fix and cleared; depart push via `Out -Session`
 - Close-out (the user's `goodbye`): pending writes confirmed (activity log current, no board writes beyond the T-001 association, attention list current); session report posted inbox\internal\internal-20261130T190921Z-mikes-virtual-agent-master-transcripts-closes.md (label virtual-agent-master-2026-11-30-4); extraction -30-14 close-out left for the next pass; session lock cleared; depart push via `Out -Session`
 - Pass tail: spawned extraction minion minion-generic-developer-2026-11-30-14 on mikes-virtual-agent in its own window (2 processed reports unconverted); recent-workspaces entry updated

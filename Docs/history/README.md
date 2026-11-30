@@ -42,5 +42,7 @@ older history from git on demand).
 | [cs017-migrate-isolated-env.md](cs017-migrate-isolated-env.md) | cs017 — Admin-loop reliability: abandoned-session recovery, backslash-safe records, analysis follow-up capture | 2026-11-27 |
 | [cs018-migrate-isolated-env-plan.md](cs018-migrate-isolated-env-plan.md) | cs018 plan — Framework layout cleanup | 2026-11-27 |
 | [cs018-migrate-isolated-env.md](cs018-migrate-isolated-env.md) | cs018 — Framework layout cleanup | 2026-11-27 |
+| [cs019-workstation-sync-plan.md](cs019-workstation-sync-plan.md) | cs019 plan — Session-bound workstation sync | 2026-11-30 |
+| [cs019-workstation-sync.md](cs019-workstation-sync.md) | cs019 — Session-bound workstation sync | 2026-11-30 |
 | [ashleycode-integration.md](ashleycode-integration.md) | AshleyCode integration (retired at the environment migration) | 2026-11-27 |
 | [profile-change-log-ashleycode.md](profile-change-log-ashleycode.md) | OpenCode profile changes ledger (the AshleyCode era) | 2026-11-27 |

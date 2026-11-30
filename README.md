@@ -86,10 +86,11 @@ result `GREEN`). Record each deployment in `Docs\profile-change-log.md`.
   session report to `inbox\internal\` (ingested by the next session), the
   lock is cleared, and what remains is reported.
 - **Changing workstations:** the agent runs on one workstation at a time and
-  moves between them through the remote. Run `pullagent` before the first
-  start on a workstation (pulls, then runs `setup-workstation.ps1` to apply
-  what was pulled) and `pushagent` after the last shutdown there (commits
-  everything and pushes).
+  moves between them through the remote, and the session syncs itself
+  (cs019): startup pulls (then runs `setup-workstation.ps1` to apply what was
+  pulled) and pushes a host-stamped lock claim; `goodbye` commits everything,
+  clears the lock, and pushes. A lock held on another machine refuses the
+  start. `pullagent` and `pushagent` remain as manual fallbacks.
 - **New workstation:** install PowerShell 7, git, and Claude Code
   (`winget install Microsoft.PowerShell Git.Git`), clone the repo to
   `$HOME\source\repos\mikes-virtual-agent`, then run

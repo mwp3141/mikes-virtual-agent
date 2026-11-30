@@ -1,8 +1,8 @@
 # cs019 — Session-bound workstation sync
 
-> **Status:** Final — accepted to proceed 2026-11-28 — branch `main` (direct-to-main, the cs009 D8 precedent)
+> **Status:** Closed 2026-11-30 — accepted on the user's close direction (2026-11-30) — branch `main` (direct-to-main, the cs009 D8 precedent)
 
-**Addresses:** [I-025](virtual-agent-ideas.md#i-025--session-bound-workstation-sync-git-pull-at-startup-push-at-shutdown-a-host-stamped-lock-visible-across-machines)
+**Addresses:** [I-025](../virtual-agent-ideas.md#i-025--session-bound-workstation-sync-git-pull-at-startup-push-at-shutdown-a-host-stamped-lock-visible-across-machines)
 
 **Sources:** I-025 (minted 2026-11-28 on the user's direction). No board task.
 
@@ -140,6 +140,8 @@ Executed per the [plan](cs019-workstation-sync-plan.md).
 
 ## Acceptance
 
+**Receipt (2026-11-30):** met on MIKES-WIN11. Every master cycle on 2026-11-30 pulled at startup (`In -Session`), pushed its claim (for example `8411ddb`), and at `goodbye` pushed the depart commit with the lock cleared (for example `5fbffbd`). The user accepted on that evidence and directed the close. No cross-host refusal was observed; the other workstations are not set up yet.
+
 User-side (Q10). Stage 5 ends at **delivered — awaiting user acceptance**.
 **Receipt:** one real master cycle on a workstation: startup pulls and
 pushes the claim, and `goodbye` pushes the depart commit and clears the
@@ -149,10 +151,10 @@ because the other workstations aren't set up yet.
 
 ## Docs (at merge)
 
-- [ ] README — the workstations paragraph and the `pullagent` / `pushagent` lines.
-- [ ] `Docs\virtual-agent-guide.md` §10 (and the §8 one-workstation note) — automatic sync, the lock that travels between machines, the aliases as fallback.
-- [ ] `Docs\virtual-agent-design.md` — the workstation-move lines (startup/shutdown sync, tracked lock).
-- [ ] `Docs\virtual-agent-ideas.md` — I-025 Done.
+- [x] README — the workstations paragraph and the `pullagent` / `pushagent` lines.
+- [x] `Docs\virtual-agent-guide.md` §10 (and the §8 one-workstation note) — automatic sync, the lock that travels between machines, the aliases as fallback.
+- [x] `Docs\virtual-agent-design.md` — the workstation-move lines (startup/shutdown sync, tracked lock).
+- [x] `Docs\virtual-agent-ideas.md` — I-025 Done.
 
 ## Open questions
 

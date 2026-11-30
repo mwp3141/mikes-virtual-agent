@@ -1,6 +1,6 @@
 # Attention list
 
-Last refreshed: 2026-11-30T19:13:50Z (UTC) · user-directed items only
+Last refreshed: 2026-11-30T19:20:41Z (UTC) · user-directed items only
 
 ## Act
 
@@ -12,7 +12,6 @@ Last refreshed: 2026-11-30T19:13:50Z (UTC) · user-directed items only
 ## Review
 
 - **Reconstructed close-out for master session e457e133** — the window closed before `goodbye` reached it. The report was rebuilt at takeover from the activity log and the working tree (`reconstructed: true`, internal-20261130T170400Z). Its **What was lost** section says nothing after 16:33Z was recorded. Correct it if you gave direction after that point (arose 2026-11-30)
-- **cs019 delivered — awaiting your acceptance** — session-bound workstation sync (I-025), commit `0321bba` on main. The receipt cycle is complete: the claims (`a96b6ff`, `55ae1fd`, `4061ecd`) and the depart push (`6133796`) all landed. Once you accept, the admin pass runs the stage-6 close (arose 2026-11-28; internal-20261129T000654Z)
 - **cs017 closed without a user-side acceptance hold** — the I-023 minion (minion-generic-developer-2026-11-27-3) recorded Q6 "the minion's own verification closes the work" and ran stage 6 itself (commit `4493df4`, I-023 Done). That skips the portable-sdlc stage-5 acceptance hold. Confirm the close stands, or reopen it for your review (arose 2026-11-27; internal-20261127T192939Z)
 
 ## Decide

@@ -37,7 +37,7 @@ five items into I-013)
 
 ## I-025 — Session-bound workstation sync: git pull at startup, push at shutdown, a host-stamped lock visible across machines
 
-**🔄 In progress** — [cs019](cs019-workstation-sync.md)
+**✅ Done 2026-11-30** ([cs019](history/cs019-workstation-sync.md), closed 2026-11-30 on the user's close direction; receipt: the 2026-11-30 master cycles on MIKES-WIN11)
 
 Minted 2026-11-28 on the user's direction ("create a numbered idea for this
 automation then launch a minion to complete"). It comes from a discussion

@@ -52,6 +52,13 @@ Sections (omit any with nothing to report):
 - **Decisions** — choices made and why.
 - **Board items** — every task key the session touched or created (`T-###`) and what
   happened to it. This matches the activity log format; never omit keys.
+- **Tracked work** (cs020) — when the session created, advanced, or closed a CS, or
+  opened, numbered, or closed a numbered idea, in an owned repo (the registry
+  `Docs\virtual-agent-owned-repos.md` in `mikes-virtual-agent`): one line per item,
+  `<repo> <cs###|I-###> — <stage n Name|Done|Dropped> (<what changed>)`, e.g.
+  `home-lab-kreature cs003 — stage 2 Design (Draft created; addresses I-010)`. The
+  stage is where the item stands when the session ends (the `portable-sdlc` stages).
+  The master applies these lines at ingestion; never omit an item.
 - **Follow-ups** — work the user agreed to, or that clearly remains.
 - **Open questions** — anything needing a later decision.
 

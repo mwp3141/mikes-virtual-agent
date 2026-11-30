@@ -1,6 +1,6 @@
 # Attention list
 
-Last refreshed: 2026-11-30T21:41:58Z (UTC) · user-directed items only
+Last refreshed: 2026-11-30T21:48:46Z (UTC) · user-directed items only
 
 ## Act
 
@@ -23,5 +23,5 @@ Last refreshed: 2026-11-30T21:41:58Z (UTC) · user-directed items only
 - **Followers close disposition** — at stage 6, Followers are minted as open ideas (the agent's choice when MVP/Followers was applied ad hoc). Confirm, then the bucket line is removed (arose 2026-11-29; internal-20261130T030334Z)
 - **Bake the registry environment reload into minion launch lines (bootstrap §5)?** — a framework candidate from the stale-Terminal diagnosis. Not captured without your word (arose 2026-11-29; internal-20261130T030334Z)
 - **portable-sdlc first-test findings** — five frictions from cs017 are still live: branch-pinned CS naming; the shared dirty worktree (commit/stash before launch, or worktrees); broken `materialize-history.ps1 -IndexOnly` (it rewrites every Departed date, `$files.Count` throws under StrictMode on an empty or single-file archive, and the case-sensitive `Docs/` pathspec misses `docs/`); `virtual-administrator` §6 still says "delete" the CS and plan (portable-sdlc says move to `Docs\history\`); and owning skills skipped for receipt-sized work. Which should go into the bucket? Nothing is captured without your word (arose 2026-11-27; internal-20261127T194143Z, internal-20261129T004954Z)
-- **I-011 dropped, I-019 annotated** — the agent dropped I-011 (AshleyCode upgrade) and added a migration note to I-019 on its own reading. Confirm or redirect (arose 2026-11-27)
+- **I-011 dropped** — the agent dropped I-011 (AshleyCode upgrade) on its own reading. Confirm or redirect. (I-019 was confirmed kept on 2026-11-30 and will be activated after your next heavy session.) (arose 2026-11-27)
 - **Dual-runtime idea** — capture the proposed numbered idea (per-runtime instructions/permissions, runtime-neutral launcher, pwsh 7 profile gap)? On 2026-11-30 the skills layout was confirmed to suit both runtimes. The remaining gaps are in the skill contents: Claude-specific tools, `claude.exe` launch lines, CLAUDE.md and permissions, and personas. Not captured without your word (arose 2026-11-27; internal-20261130T154000Z)

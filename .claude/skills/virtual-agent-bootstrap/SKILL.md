@@ -130,16 +130,20 @@ Exactly one virtual agent session may exist at a time. Enforce it with a lock fi
    needs the user's attention (the attention list, `Docs\attention-list.md`, per
    `virtual-administrator` §5). Board listings in the report are full, never
    compressed - one line per task (key, summary, status), regardless of any stated
-   agenda (user policy, 2026-11-20). The report also carries the bucket line
-   (I-009): the ideas doc's open bucket - item count and oldest open item's age -
-   flagging the incremental update overdue past the 7-day weekly default. It also
+   agenda (user policy, 2026-11-20). The report also carries **one bucket line per
+   owned repo** (I-009, widened by cs020 D11 to every repo in
+   `Docs\virtual-agent-owned-repos.md`, not just this one): the repo, its open bucket
+   lines (the Open work table's `Bucket` rows), the oldest one's age in days, and the
+   repo table's `Last swept` - flagging the sweep overdue when the repo has bucket
+   lines and `Last swept` is `never` or more than 7 days old (the weekly default). It also
    carries the **brain-backlog line** (cs006 D5): processed reports with no note in
    `brain\` (unconverted backlog); when any exist, offer the extraction run.
-   It also carries the **open-work table** (cs020 D9, D7): the **Open work** table of
-   `Docs\virtual-agent-owned-repos.md` copied in full - one row per open numbered idea
-   and CS, columns Repo | Number | Short description | Status - full, never compressed,
-   under the same policy as the board listing. Never a count or a bare id list in its
-   place; open-bucket lines are not rows (the bucket line above covers them). After
+   It also carries the **open-work table** (cs020 D9, D11, D7): the **Open work** table
+   of `Docs\virtual-agent-owned-repos.md` copied in full - one row per open item in
+   every owned repo (numbered ideas, CSs, Candidates, and bucket lines), columns Repo |
+   Number | Short description | Status - full, never compressed, under the same policy
+   as the board listing. Never a count or a bare id list in its place, and never only
+   this repo's rows. After
    the table, the drift check's skipped and differing rows from the pass (step 4).
 
 After startup this is a normal working session: the user's request is the task, and

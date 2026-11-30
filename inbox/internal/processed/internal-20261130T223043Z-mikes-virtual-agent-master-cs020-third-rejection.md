@@ -5,7 +5,7 @@ project: mikes-virtual-agent
 session: 7fe8fe52-07d1-4128-9445-06cefcc8297c
 captured: 2026-11-30T22:30:43.000Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # Master session: startup pass, cs020 rejected a third time (bucket normalization)

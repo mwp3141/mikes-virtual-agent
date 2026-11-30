@@ -1,6 +1,6 @@
 # Attention list
 
-Last refreshed: 2026-11-30T22:35:00Z (UTC) · user-directed items only
+Last refreshed: 2026-11-30T22:50:00Z (UTC) · user-directed items only
 
 ## Act
 
@@ -10,7 +10,6 @@ Last refreshed: 2026-11-30T22:35:00Z (UTC) · user-directed items only
 - **Grant cross-project inbox access** — add `permissions.additionalDirectories` (this repo's `inbox` and `logs`, and `~\.agents`) to `~\.claude\settings.json`. The agent's own write was denied as a self-grant, and the setting is still absent. The exact JSON is in `Docs\profile-change-log.md`'s pending row and `virtual-session-collector` §4 (arose 2026-11-27)
 
 ## Review
-
 
 - **Reconstructed close-out for master session e457e133** — the window closed before `goodbye` reached it. The report was rebuilt at takeover from the activity log and the working tree (`reconstructed: true`, internal-20261130T170400Z). Its **What was lost** section says nothing after 16:33Z was recorded. Correct it if you gave direction after that point (arose 2026-11-30)
 

@@ -5,7 +5,7 @@ project: mikes-virtual-agent
 session: minion-generic-developer-2026-11-30-22
 captured: 2026-11-30T22:28:58.362Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # cs020 rework 3 (D12) close-out

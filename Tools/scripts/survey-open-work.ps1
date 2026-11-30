@@ -2,7 +2,9 @@
 # Reads the owned-repos registry and the board. For each registry repo whose clone is
 # current (path exists, fetch ok, clean, on the default branch, equal to upstream) it
 # derives each open item's stage from the repo's own files (cs020 D5) and compares it
-# with the recorded stage (board Stage: lines; the registry's Stage 1 cell).
+# with the recorded stage (board Stage: lines; the registry's Open work table, cs020 D9).
+# It also checks the record itself, with no clone: malformed Open work rows, and each CS's
+# Open work row against its board task (rows whose Note starts "registry/board").
 # READ-ONLY: never writes to any repo, the board, or the registry. Emits one object per
 # row; run it in-process so the rows stay objects (a pwsh -File child returns text):
 #   & .\Tools\scripts\survey-open-work.ps1 | Format-Table -AutoSize
@@ -23,15 +25,46 @@ function New-Row([string]$Repo, [string]$Item, [string]$Title, [string]$Recorded
                        Observed = $Observed; Differs = $Differs; Note = $Note }
 }
 
+# The registry's two tables, told apart by their header rows (cs020 D9):
+#   repos:     | Repo | Prefix | Path | Remote | Default branch | Last confirmed |
+#   open work: | Repo | Number | Short description | Status |
 function Read-Registry([string]$Path) {
+    $repos = [System.Collections.Generic.List[object]]::new()
+    $work = [System.Collections.Generic.List[object]]::new()
+    $table = $null
     foreach ($line in @(Get-Content -LiteralPath $Path)) {
-        if ($line -notmatch '^\|') { continue }
+        if ($line -notmatch '^\|') { $table = $null; continue }
         $cells = @($line.Trim().Trim('|').Split('|') | ForEach-Object { $_.Trim().Trim('`') })
-        if ($cells.Count -lt 7 -or $cells[0] -eq 'Repo' -or $cells[0] -match '^-+$') { continue }
-        [pscustomobject]@{ Repo = $cells[0]; Prefix = $cells[1]; Path = $cells[2]; Remote = $cells[3]
-                           Branch = $cells[4]; Stage1 = $cells[5]; Confirmed = $cells[6] }
+        if ($cells[0] -eq 'Repo') {
+            $table = if ($cells.Count -ge 2 -and $cells[1] -eq 'Number') { 'work' } elseif ($cells.Count -ge 6) { 'repos' } else { $null }
+            continue
+        }
+        if ($cells[0] -match '^:?-+:?$') { continue }
+        if ($table -eq 'repos' -and $cells.Count -ge 6) {
+            $repos.Add([pscustomobject]@{ Repo = $cells[0]; Prefix = $cells[1]; Path = $cells[2]; Remote = $cells[3]
+                                          Branch = $cells[4]; Confirmed = $cells[5] })
+        } elseif ($table -eq 'work' -and $cells.Count -ge 4) {
+            $work.Add([pscustomobject]@{ Repo = $cells[0]; Number = $cells[1]; Title = $cells[2]; Status = $cells[3] })
+        }
     }
+    [pscustomobject]@{ Repos = $repos; Work = $work }
 }
+
+# Strict Open work row checks (cs020 D9): the Number cell is exactly I-### or cs###, an
+# idea's Status is "Open, stage 1" or "In progress, cs###", a CS's is "Stage <n>, ...".
+# Returns $null when well formed, else the reason.
+function Get-WorkRowProblem($Row) {
+    if ($Row.Number -cmatch '^I-\d{3}$') {
+        if ($Row.Status -ceq 'Open, stage 1' -or $Row.Status -cmatch '^In progress, cs\d{3}$') { return $null }
+        return "idea status '$($Row.Status)' is not 'Open, stage 1' or 'In progress, cs###'"
+    }
+    if ($Row.Number -cmatch '^cs\d{3}$') {
+        if ($Row.Status -cmatch '^Stage [1-6], \S') { return $null }
+        return "CS status '$($Row.Status)' is not 'Stage <n>, <status>'"
+    }
+    "Number '$($Row.Number)' is not I-### or cs###"
+}
+function Get-WorkRowStage($Row) { if ($Row.Status -cmatch '^Stage ([1-6]),') { [int]$Matches[1] } else { $null } }
 
 # Board tasks with a Source: line, outside the Done section.
 function Read-BoardSources([string]$Path) {
@@ -111,22 +144,55 @@ function Get-CsStage([string]$CsPath) {
     @{ Stage = $null; Note = "unrecognized status" }
 }
 
-$registry = @(Read-Registry $RegistryPath)
+$reg = Read-Registry $RegistryPath
+$registry = @($reg.Repos)
 $board = @(if (Test-Path -LiteralPath $BoardPath) { Read-BoardSources $BoardPath })
 
+# Well-formed Open work rows only; malformed ones are reported and never counted.
+$work = [System.Collections.Generic.List[object]]::new()
+foreach ($w in $reg.Work) {
+    $problem = Get-WorkRowProblem $w
+    if ($problem) { New-Row $w.Repo "malformed" $w.Title "" "" $true "malformed Open work row $dash $problem" }
+    else { $work.Add($w) }
+}
+
 foreach ($repo in $registry) {
+    # Registry/board consistency (D9): no clone needed, so it runs before the guard.
+    $rowsCs = @($work | Where-Object { $_.Repo -eq $repo.Repo -and $_.Number -cmatch '^cs\d{3}$' })
+    $tasks = @($board | Where-Object { $_.Repo -eq $repo.Repo })
+    foreach ($w in $rowsCs) {
+        $t = @($tasks | Where-Object { $_.Cs -eq $w.Number } | Select-Object -First 1)
+        $rs = Get-WorkRowStage $w
+        if (-not $t.Count) { New-Row $repo.Repo $w.Number $w.Title (Format-Stage $rs) "" $true "registry/board: no board task"; continue }
+        if ($t[0].Stage -ne $rs) {
+            New-Row $repo.Repo $w.Number $w.Title (Format-Stage $rs) (Format-Stage $t[0].Stage) $true "registry/board: Open work row says stage $rs, board $($t[0].Key) says $($t[0].Stage)"
+        }
+    }
+    $csNumbers = @($rowsCs | ForEach-Object { $_.Number })
+    foreach ($t in @($tasks | Where-Object { $csNumbers -notcontains $_.Cs })) {
+        New-Row $repo.Repo $t.Cs "" "" (Format-Stage $t.Stage) $true "registry/board: $($t.Key) has no Open work row"
+    }
+
     $reason = Get-SkipReason $repo
     if ($reason) { New-Row $repo.Repo "-" "" "" "" $false "skipped $dash $reason"; continue }
     $docs = Join-Path $repo.Path "docs"
     if (-not (Test-Path -LiteralPath $docs)) { New-Row $repo.Repo "-" "" "" "" $false "no docs folder"; continue }
 
-    # Stage 1: observed ids vs the registry's Stage 1 cell.
+    # Stage 1: observed ids vs the strict "Open, stage 1" rows of the Open work table.
     $ideasFile = @(Get-ChildItem -LiteralPath $docs -Filter "*-ideas.md" -File | Select-Object -First 1)
     $observed = @(if ($ideasFile.Count) { Get-Stage1Ideas $ideasFile[0].FullName })
-    $recorded = @([regex]::Matches($repo.Stage1, 'I-\d{3}') | ForEach-Object { $_.Value } | Sort-Object)
+    $recorded = @($work | Where-Object { $_.Repo -eq $repo.Repo -and $_.Number -cmatch '^I-\d{3}$' -and $_.Status -ceq 'Open, stage 1' } |
+        ForEach-Object { $_.Number } | Sort-Object)
     $differs = (($observed -join ",") -ne ($recorded -join ","))
-    $note = if ($differs) { "observed: " + ($observed -join ", ") } else { "" }
-    New-Row $repo.Repo "stage-1" "" "$($recorded.Count) open" "$($observed.Count) open" $differs $note
+    $note = ""
+    if ($differs) {
+        $onlyObs = @($observed | Where-Object { $recorded -notcontains $_ })
+        $onlyRec = @($recorded | Where-Object { $observed -notcontains $_ })
+        $note = (@(if ($onlyObs.Count) { "not recorded: " + ($onlyObs -join ", ") }
+                   if ($onlyRec.Count) { "not open in clone: " + ($onlyRec -join ", ") }) -join "; ")
+    }
+    $fmt = { param($ids) if ($ids.Count) { $ids -join ", " } else { "none" } }
+    New-Row $repo.Repo "stage-1" "" (& $fmt $recorded) (& $fmt $observed) $differs $note
 
     # CSs in docs\.
     $tracked = @($board | Where-Object { $_.Repo -eq $repo.Repo })

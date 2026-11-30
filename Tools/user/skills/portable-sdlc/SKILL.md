@@ -82,8 +82,8 @@ hold below (2026-11-24).
 
 **Stage tracking (cs020)** serves every stage in the framework's owned
 repos: the master tracks each open CS as a `board-manager` task with
-`Source:` and `Stage:` lines, and every open item - numbered idea, CS,
-Candidate, and bucket line (cs020 D11) - as a row
+`Source:` and `Stage:` lines, and every open numbered idea and CS in
+every owned repo (cs020 D12; bucket lines and Candidates are not tracked) as a row
 (repo, number, short description, status) in the owned-repos registry's
 Open work table (`Docs\virtual-agent-owned-repos.md` in
 `mikes-virtual-agent`); a close-out's **Tracked work** lines

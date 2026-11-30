@@ -1,6 +1,6 @@
 # cs020 — Track open ideas and change specs with their SDLC stage
 
-> **Status:** Delivered — awaiting user acceptance (second rework per D10, D11 after the second rejection at the stage-5 hold, 2026-11-30) — branch `main` (direct-to-main, the cs009 D8 precedent)
+> **Status:** Delivered — awaiting user acceptance (third rework per D12 after the third rejection at the stage-5 hold, 2026-11-30) — branch `main` (direct-to-main, the cs009 D8 precedent)
 
 **Addresses:** [I-026](virtual-agent-ideas.md#i-026--track-open-numbered-ideas-and-change-specs-on-the-board-or-attention-list-with-their-portable-sdlc-stage)
 
@@ -67,7 +67,8 @@ clones it can confirm are current, and only reports what it finds.
 | D8 | One-time seed from verified-current clones at implementation | Decided |
 | D9 | Rework: open work is reported as one row per item (Repo, Number, Short description, Status), from an **Open work** table recorded in the registry; supersedes D2's summary line and D1's Stage 1 column | Decided |
 | D10 | Second rework: the virtual agent tracks all open work in every owned repo; narrowed on the user's direction (Q15) to that alone | Decided |
-| D11 | Every open item in every owned repo is a row: bucket lines and Candidates join numbered ideas and CSs; each repo gets a bucket sweep line; supersedes Q13 and D9's numbered-only rule | Decided |
+| D11 | Every open item in every owned repo is a row: bucket lines and Candidates join numbered ideas and CSs; each repo gets a bucket sweep line; supersedes Q13 and D9's numbered-only rule | Decided; bucket and Candidate parts superseded by D12 |
+| D12 | Third rework: bucket lines and Candidates are bucket content, not tracked or reported until the user pulls one out as a numbered idea; numbered ideas and CSs in every owned repo only | Decided |
 
 - **D1 — The owned-repos registry (Q1, Q5, Q12).**
   `Docs\virtual-agent-owned-repos.md` is a `portable-docs` registry. It is
@@ -316,7 +317,33 @@ clones it can confirm are current, and only reports what it finds.
     against the recorded rows and column (items `bucket`, `candidates`,
     `swept`). As before, it only reports differences.
   - **Seed:** at implementation, the table is filled from all three ideas
-    docs, read from current clones (guarded) or from this working tree.## Implementation
+    docs, read from current clones (guarded) or from this working tree.
+
+- **D12 — Third rework: the bucket is not tracked (supersedes the bucket
+  and Candidate parts of D11).**
+  - **Why:** the user rejected cs020 a third time at the stage-5 hold
+    (2026-11-30, master session 7fe8fe52). The user's directions, verbatim
+    and in order:
+    1. "i don't want the bucket items. that's the point of the bucket."
+    2. "i will explicitly pull from the bucket when i want to start getting
+       nagged about it."
+    3. "normalize to bucket the bucket if in doubt. just finish for god
+       sake."
+  - **Rule:** bucket lines and Candidates are both bucket content
+    (direction 3 normalizes Candidates to the bucket). Neither is tracked
+    or reported until the user pulls an item out of the bucket; it then
+    becomes a numbered idea and gets a row.
+  - **Registry:** the Open work table holds only numbered ideas and CSs;
+    Number is exactly `I-###` or `cs###`. The repo table's `Last swept`
+    column is removed.
+  - **Drift check:** the `bucket`, `candidates` and `swept` items are
+    removed. A `Bucket` or `Candidate` row is reported as malformed.
+  - **Startup report:** no per-repo bucket line and no sweep-overdue flag;
+    the open-work table covers numbered ideas and CSs in every owned repo.
+  - **Stands:** every owned repo is still tracked (D10).
+  - **Grill:** none, on the user's direction.
+
+## Implementation
 
 *(The plan, spawned after acceptance to proceed, carries the exact steps.)*
 
@@ -394,6 +421,24 @@ clones it can confirm are current, and only reports what it finds.
       kreature and hogwarts `stage-1`, `bucket`, `candidates`, `swept` all
       `Differs` False; this repo skipped as a dirty tree (the master's
       uncommitted `brain\` changes). Neither clone was written.
+
+### Rework 3 (D12)
+
+- [x] `Tools\scripts\test-survey-open-work.ps1`: assert no `bucket`,
+      `candidates` or `swept` rows, and that `Bucket` and `Candidate` rows
+      are malformed; the fixture registry drops `Last swept`. Red first: 3
+      failures.
+- [x] `Tools\scripts\survey-open-work.ps1`: drop the Bucket/Candidate row
+      handling, `Last swept`, and the backlog comparison (green, 30/30
+      PASS).
+- [x] `Docs\virtual-agent-owned-repos.md`: every Bucket and Candidate row
+      and the `Last swept` column and prose removed; Number is `I-###` or
+      `cs###`.
+- [x] `virtual-agent-bootstrap` §3 step 5, `virtual-administrator` §2,
+      `virtual-session-collector`, `portable-sdlc` stage tracking: bucket
+      and Candidate handling removed.
+- [x] Redeploy and `verify-skills.ps1`.
+
 ### Docs (at merge)
 
 - [ ] `Docs\virtual-agent-design.md`: the tracking record (registry plus
@@ -430,12 +475,11 @@ User-side, so the stage-5 hold applies (Q11).
 - **Who:** the user.
 - **Test:** after the first live master pass with the deployed skills:
   - the startup report carries the open-work table from the registry, one
-    row per open item in **every** owned repo, numbered ideas, CSs,
-    Candidates and bucket lines alike (Repo, Number, Short description,
-    Status), with no counts in its place (D9, D11);
-  - the startup report carries one bucket line per owned repo, with age and
-    `Last swept`, flagging kreature and hogwarts as overdue (never swept)
-    (D11);
+    row per open numbered idea and CS in **every** owned repo (Repo,
+    Number, Short description, Status), with no counts in its place (D9,
+    D12);
+  - the startup report carries no bucket items, no bucket line, and no
+    sweep flag (D12);
   - asking "how many ideas and CSs are open" gets the same table;
   - the board has the cs020 task at its true stage, with `Source:` and
     `Stage:` lines;

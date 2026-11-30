@@ -61,12 +61,8 @@ Sections (omit any with nothing to report):
   master records it in the registry's Open work table, one row per item (cs020 D9). The
   stage is where the item stands when the session ends (the `portable-sdlc` stages).
   The master applies these lines at ingestion; never omit an item.
-  **Candidates and bucket lines too (cs020 D11):** when the session added, removed,
-  promoted, or applied a Candidate or bucket line, or swept the bucket, in an owned
-  repo's ideas doc, write a line for it -
-  `<repo> Candidate <heading> — added|promoted to I-###|dropped`,
-  `<repo> Bucket <bold title> — added|applied|promoted to I-###|dropped`, or
-  `<repo> bucket — swept <date> (<what the sweep cleared>)`.
+  Bucket lines and Candidates get no Tracked work line (cs020 D12); an item pulled
+  out of the bucket gets one as the `I-###` it becomes.
 - **Follow-ups** — work the user agreed to, or that clearly remains.
 - **Open questions** — anything needing a later decision.
 

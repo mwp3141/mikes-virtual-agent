@@ -57,26 +57,23 @@ are internal posts — session summaries and analysis artifacts — posted with
    any the user states in session ("kreature cs003 is closed"; source `user`):
    - a `cs###` line: have `board-manager` create or update the task (`Source:`,
      `Stage:`, a dated note citing the item, placement by stage - that skill's §1, §5);
-   - every item line - `cs###`, `I-###`, `Candidate`, or `Bucket`: add or update the
-     item's row in the **Open work** table of `Docs\virtual-agent-owned-repos.md`
-     (cs020 D9, D11) - Repo, Number (exactly `I-###`, `cs###`, `Candidate`, or
-     `Bucket`), Short description (from the line), Status (`Open, stage 1` or
-     `In progress, cs###` for an idea; `Stage <n>, <status>` for a CS; `Candidate,
-     stage 1`; `Bucket, captured <date>` or `Bucket, applied, awaiting sweep`). Remove
-     the row when the idea is Done or Dropped, the CS closes at stage 6, or the
-     Candidate or bucket line is promoted to `I-###`, dropped, or removed at a sweep.
-     A CS that newly addresses an idea turns that idea's row to `In progress, cs###`;
-   - a `<repo> bucket - swept <date>` line: set that repo's `Last swept` and remove
-     the bucket rows the sweep cleared (the line says which);
+   - every line, `cs###` or `I-###`: add or update the item's row in the **Open work**
+     table of `Docs\virtual-agent-owned-repos.md` (cs020 D9, D12) - Repo, Number
+     (exactly `I-###` or `cs###`), Short description (from the line), Status (`Open,
+     stage 1` or `In progress, cs###` for an idea; `Stage <n>, <status>` for a CS).
+     Remove the row when the idea is Done or Dropped or the CS closes at stage 6. A CS
+     that newly addresses an idea turns that idea's row to `In progress, cs###`.
+     Bucket lines and Candidates are bucket content and are never rows (cs020 D12):
+     an item gets a row only when the user pulls it out of the bucket as an `I-###`;
    - stamp the repo row's `Last confirmed` with the date and the item's file name (or
      `user`).
 
-   **Open work is reported as the table, never as counts (cs020 D9, D11):** wherever
+   **Open work is reported as the table, never as counts (cs020 D9, D12):** wherever
    open work is reported - the startup report, the board summary, an on-demand
    question such as "how many ideas and CSs are open" - copy the registry's Open work
-   table in full, one row per item (Repo, Number, Short description, Status), every
-   owned repo, Candidates and bucket lines included. A count may follow the table; it
-   never replaces it.
+   table in full, one row per open numbered idea and CS (Repo, Number, Short
+   description, Status), every owned repo. A count may follow the table; it never
+   replaces it. The bucket is not reported.
 
    **Stages only advance:** a line that would move a recorded stage backward is not
    applied - it goes on the attention list (Decide) with both stages and the source.
@@ -86,9 +83,7 @@ are internal posts — session summaries and analysis artifacts — posted with
 6. **Drift check (cs020 D7):** after ingestion, run
    `& .\Tools\scripts\survey-open-work.ps1 | Format-Table -AutoSize` in-process (a
    `pwsh -File` child returns text, not row objects) and read only its table. Carry skipped rows (repo and reason) and rows with
-   `Differs` True into the pass's output - items `bucket`, `candidates`, and `swept`
-   (cs020 D11) compare a clone's ideas-doc bucket lines, Candidate headings, and
-   `Last swept` with the record; apply a difference only on the user's word,
+   `Differs` True into the pass's output; apply a difference only on the user's word,
    never backward. The script never writes, and neither does this step. Rows with Item
    `malformed` or a Note starting `registry/board` are faults in the record itself (a
    bad Open work row, or a row and board task that disagree) - fix the record from its

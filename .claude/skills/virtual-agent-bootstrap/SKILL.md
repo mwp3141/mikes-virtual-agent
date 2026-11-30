@@ -135,6 +135,9 @@ Exactly one virtual agent session may exist at a time. Enforce it with a lock fi
    flagging the incremental update overdue past the 7-day weekly default. It also
    carries the **brain-backlog line** (cs006 D5): processed reports with no note in
    `brain\` (unconverted backlog); when any exist, offer the extraction run.
+   It also carries the **tracked-work lines** (cs020 D2, D7): one line per owned repo
+   from `Docs\virtual-agent-owned-repos.md` - its stage-1 count and ids - plus the
+   drift check's skipped and differing rows from the pass (step 4).
 
 After startup this is a normal working session: the user's request is the task, and
 `virtual-administrator`'s maintenance runs alongside it under that skill's own rules.

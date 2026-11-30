@@ -1,6 +1,6 @@
 # cs020 — Track open ideas and change specs with their SDLC stage
 
-> **Status:** Implementing (accepted to proceed 2026-11-30) — branch `main` (direct-to-main, the cs009 D8 precedent)
+> **Status:** Delivered — awaiting user acceptance — branch `main` (direct-to-main, the cs009 D8 precedent)
 
 **Addresses:** [I-026](virtual-agent-ideas.md#i-026--track-open-numbered-ideas-and-change-specs-on-the-board-or-attention-list-with-their-portable-sdlc-stage)
 
@@ -189,24 +189,32 @@ clones it can confirm are current, and only reports what it finds.
 
 *(The plan, spawned after acceptance to proceed, carries the exact steps.)*
 
-- [ ] `Docs\virtual-agent-owned-repos.md`: the registry (D1, D2) and the
-      seed (D8).
-- [ ] `Tools\scripts\survey-open-work.ps1`: the D7 guard, the D5 rules and
+- [x] `Docs\virtual-agent-owned-repos.md`: the registry (D1, D2) and the
+      seed (D8). `3463490`. kreature and hogwarts were seeded from the
+      guarded survey (both passed the guard). This repo was skipped as a
+      dirty tree because of the master's uncommitted admin changes, so its
+      line (I-019) was seeded from this working tree, which is the live
+      copy, and that source is recorded in the row.
+- [x] `Tools\scripts\survey-open-work.ps1`: the D7 guard, the D5 rules and
       the drift table, with a fixture test covering every D5 row and every
-      guard-skip reason.
-- [ ] `virtual-session-collector`: the optional **Tracked work** section,
-      who writes it, and its line format (D4).
-- [ ] `board-manager` §1: the optional `Source:` and `Stage:` lines.
-      §5: the CS-task exception (D3).
-- [ ] `virtual-administrator` §2: apply Tracked work at ingestion, apply
+      guard-skip reason. `2e95793` (red), `0c810da` (green).
+- [x] `virtual-session-collector`: the optional **Tracked work** section,
+      who writes it, and its line format (D4). `2b9a021`.
+- [x] `board-manager` §1: the optional `Source:` and `Stage:` lines.
+      §5: the CS-task exception (D3). `12fda11`.
+- [x] `virtual-administrator` §2: apply Tracked work at ingestion, apply
       the stages-only-advance rule, run the drift check after ingestion
-      (D4, D7). §5: attention lines carry the stage (D3).
-- [ ] `virtual-agent-bootstrap` §3 step 5: the per-repo stage-1 lines and
-      any drift or skip rows (D2, D7).
-- [ ] `portable-docs`: the Delivered status value (D6).
-- [ ] `portable-sdlc`: stage 5 names the Delivered status (D6); the
-      cross-reference map gains the two serving entries (D5).
-- [ ] Redeploy the changed skills and run `verify-skills.ps1`.
+      (D4, D7). §5: attention lines carry the stage (D3). `1614473`.
+      Corrected in validation: the drift check runs **in-process**
+      (`& .\Tools\scripts\survey-open-work.ps1`), because a `pwsh -File`
+      child returns text, not row objects.
+- [x] `virtual-agent-bootstrap` §3 step 5: the per-repo stage-1 lines and
+      any drift or skip rows (D2, D7). `33c5037`.
+- [x] `portable-docs`: the Delivered status value (D6). `4d8a617`.
+- [x] `portable-sdlc`: stage 5 names the Delivered status (D6); the
+      cross-reference map gains the two serving entries (D5). `4d8a617`.
+- [x] Redeploy the changed skills and run `verify-skills.ps1`. Deployed,
+      and `Result: GREEN`.
 
 ### Docs (at merge)
 
@@ -219,18 +227,23 @@ clones it can confirm are current, and only reports what it finds.
 
 ## Validation
 
-- [ ] The registry lists exactly the three owned repos. Its stage-1 lines
-      match the seeded clones' `**Open**` entries.
-- [ ] The fixture test passes for every D5 row and for every guard-skip
+- [x] The registry lists exactly the three owned repos. Its stage-1 lines
+      match the seeded clones' `**Open**` entries: kreature 10/10 and
+      hogwarts 10/10, both `Differs` False.
+- [x] The fixture test passes for every D5 row and for every guard-skip
       reason (missing path, fetch failure, dirty tree, wrong branch, behind
-      or ahead of upstream).
-- [ ] A synthetic Tracked work close-out advances a fixture CS task's stage
+      or ahead of upstream): 21/21 PASS.
+- [x] A synthetic Tracked work close-out advances a fixture CS task's stage
       and moves it to In Review at stage 5. A backward update is flagged,
-      not applied.
-- [ ] A live drift-check run on MIKES-WIN11 reports each repo as checked or
-      skipped with a reason, and writes nothing (`git status` unchanged in
-      all three repos).
-- [ ] `verify-skills.ps1` is green after redeploy.
+      not applied. This was walked through by hand on a scratch copy of the
+      board, and the real board was untouched: `fixture cs001 — stage 5`
+      created the task in In Review, and `fixture cs001 — stage 3` was
+      flagged ("recorded stage 5, close-out says 3") and not applied.
+- [x] A live drift-check run on MIKES-WIN11 reports each repo as checked or
+      skipped with a reason, and writes nothing. This repo was skipped as
+      dirty, and kreature and hogwarts were checked. `git status` in the
+      other two repos was unchanged.
+- [x] `verify-skills.ps1` is green after redeploy.
 
 ## Acceptance
 

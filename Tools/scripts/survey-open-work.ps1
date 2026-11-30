@@ -4,7 +4,8 @@
 # derives each open item's stage from the repo's own files (cs020 D5) and compares it
 # with the recorded stage (board Stage: lines; the registry's Stage 1 cell).
 # READ-ONLY: never writes to any repo, the board, or the registry. Emits one object per
-# row; the master formats it: pwsh -File Tools\scripts\survey-open-work.ps1 | Format-Table -AutoSize
+# row; run it in-process so the rows stay objects (a pwsh -File child returns text):
+#   & .\Tools\scripts\survey-open-work.ps1 | Format-Table -AutoSize
 param(
     [string]$RegistryPath = (Join-Path $PSScriptRoot "..\..\Docs\virtual-agent-owned-repos.md"),
     [string]$BoardPath = (Join-Path $PSScriptRoot "..\..\Docs\board.md"),

@@ -657,8 +657,8 @@ git commit -m "cs020: board-manager Source/Stage lines and CS-task exception" --
    repo not in the registry is reported, never added - the registry changes only on
    the user's word.
 6. **Drift check (cs020 D7):** after ingestion, run
-   `pwsh -NoProfile -File Tools\scripts\survey-open-work.ps1 | Format-Table -AutoSize`
-   and read only its table. Carry skipped rows (repo and reason) and rows with
+   `& .\Tools\scripts\survey-open-work.ps1 | Format-Table -AutoSize` in-process (a
+   `pwsh -File` child returns text, not row objects) and read only its table. Carry skipped rows (repo and reason) and rows with
    `Differs` True into the pass's output; apply a difference only on the user's word,
    never backward. The script never writes, and neither does this step.
 ````

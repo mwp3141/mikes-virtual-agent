@@ -5,7 +5,7 @@ project: home-lab-kreature
 session: minion-generic-developer-2026-11-29-6
 captured: 2026-11-30T02:04:08.236Z
 agent: claude-code
-status: ingested
+status: new
 ---
 
 # Session summary (final close-out and resume brief): kreature cs002

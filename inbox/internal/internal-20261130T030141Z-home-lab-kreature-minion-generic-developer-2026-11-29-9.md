@@ -5,7 +5,7 @@ project: home-lab-kreature
 session: minion-generic-developer-2026-11-29-9
 captured: 2026-11-30T03:01:41.527Z
 agent: claude-code
-status: ingested
+status: new
 ---
 
 # home-lab-kreature — cs002 execution, paused mid-window (RESUME REQUIRED)

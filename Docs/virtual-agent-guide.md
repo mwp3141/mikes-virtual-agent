@@ -62,9 +62,11 @@ Every session opens with a session-state report. Expect these parts:
 - **What is open on the board** — the full board listing, one line per
   task (key, summary, status), never compressed.
 - **What needs your attention** — the attention list (section 2).
-- **The bucket line** — the ideas doc's open bucket: item count and the
-  oldest item's age, flagging the incremental update overdue past 7 days
-  (the weekly default).
+- **Open work** — one row per open numbered idea and CS in every owned
+  repo (Repo, Number, Short description, Status), never a count; then any
+  drift or skipped rows from the drift check (see *Open work* below). The
+  bucket isn't reported: bucket lines and Candidates stay out of the report
+  until you pull one out as a numbered idea.
 - **The brain-backlog line** — processed reports with no note in `brain\`
   yet; when any exist, an extraction run is offered or fired.
 
@@ -94,6 +96,43 @@ keys and sit under their status heading: **In Progress, Up Next, Blocked,
 In Review, Done**. Each task has dated notes in place of comments. Because
 it is a file, you can read or edit it directly in any editor; edits you make
 outside a session are noticed and logged at the next startup.
+
+### Open work
+
+Every open numbered idea (`I-###`) and change spec (`cs###`) in every repo
+you own is tracked here, with its SDLC stage (cs020):
+
+- **Where it lives.** `Docs\virtual-agent-owned-repos.md` lists your owned
+  repos and holds the **Open work** table. Each open CS also has a board
+  task with `Source:` and `Stage:` lines, In Progress at stages 2–4 and In
+  Review at 5–6. A CS waiting for your acceptance to proceed (stage 2→3) or
+  for your acceptance of the delivery (stage 5) also appears on your
+  attention list.
+- **How it shows up.** The startup report copies the table in full. Ask
+  "what's open?" or "how many ideas and CSs are open?" any time and you get
+  the same table, not a count.
+- **How it stays current.** Minions report what they changed in their
+  close-out's **Tracked work** section, and the next admin pass applies it.
+  The record never comes from the other repos' clones, so a stale clone on
+  this workstation can't mislead it. A stage only moves forward; a report
+  that would move one back is put to you instead.
+- **Work done outside a minion.** If you open, advance or close an idea or
+  CS yourself, just tell the master, for example "kreature cs003 is closed"
+  or "hogwarts I-012 is open". It's applied the same way, with you as the
+  source.
+- **Drift and skipped rows.** After each ingestion the drift check reads
+  each owned repo's clone and compares it with the record. It never writes.
+  - A **skipped** row means it couldn't trust that clone, and gives the
+    reason: the path is missing, `git fetch` failed, the tree is dirty, a
+    different branch is checked out, or it's ahead of or behind upstream.
+    That's normal for a repo you're mid-work in; nothing is wrong with the
+    record.
+  - A **differs** row means the current clone shows a different stage than
+    the record, for example "board says stage 4, clone says stage 5".
+    Nothing changes until you confirm, and a stage never moves backward.
+  - A **malformed** row or a `registry/board` note means the record itself
+    is inconsistent (a bad table row, or a table row and board task that
+    disagree). The master fixes it from the close-out or your word.
 
 ---
 
@@ -338,6 +377,7 @@ unconverted backlog on the next startup report and self-heals.
 | `Docs\history\` | The closed-change archive: CSs, plans, and CRs move here at close; `README.md` indexes them; `Tools\scripts\materialize-history.ps1` materializes older history from git on demand. |
 | `Docs\board.md` | The board — your tasks and their status; the source of truth (section 2). |
 | `Docs\attention-list.md` | What needs *your* attention (section 2). |
+| `Docs\virtual-agent-owned-repos.md` | Your owned repos and the **Open work** table: every open numbered idea and CS (section 2). |
 | `Docs\profile-change-log.md` | The ledger of changes the framework makes to configuration outside this repo (`~\.claude\`, `~\.agents\`). |
 | `.claude\skills\` | The repo-local skills (bootstrap, administrator, board, brain). |
 | `Tools\user\` | Canonical user-level skills, personas, and rules (deployed with `Tools\scripts\deploy-user.ps1`), plus your shell profile (`shell\profile.ps1`) and `claude\CLAUDE.md` — all deployed by `Tools\scripts\setup-workstation.ps1` (section 10). |

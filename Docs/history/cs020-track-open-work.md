@@ -1,8 +1,8 @@
 # cs020 — Track open ideas and change specs with their SDLC stage
 
-> **Status:** Delivered — awaiting user acceptance (third rework per D12 after the third rejection at the stage-5 hold, 2026-11-30) — branch `main` (direct-to-main, the cs009 D8 precedent)
+> **Status:** Closed 2026-11-30 — accepted on the user's word ("open a minion to complete cs-020", master session, 2026-11-30); the rework-3 delivery (`295d04c`) stands as built — branch `main` (direct-to-main, the cs009 D8 precedent)
 
-**Addresses:** [I-026](virtual-agent-ideas.md#i-026--track-open-numbered-ideas-and-change-specs-on-the-board-or-attention-list-with-their-portable-sdlc-stage)
+**Addresses:** [I-026](../virtual-agent-ideas.md#i-026--track-open-numbered-ideas-and-change-specs-on-the-board-or-attention-list-with-their-portable-sdlc-stage)
 
 **Sources:** I-026 (numbered on the user's request 2026-11-30). No board task.
 
@@ -441,12 +441,16 @@ clones it can confirm are current, and only reports what it finds.
 
 ### Docs (at merge)
 
-- [ ] `Docs\virtual-agent-design.md`: the tracking record (registry plus
+- [x] `Docs\virtual-agent-design.md`: the tracking record (registry plus
       board), the close-out update path, the drift check and its guard.
-- [ ] `Docs\virtual-agent-guide.md`: how open work shows up, how to tell
+      Admin loop **Open-work tracking**, decision **D29**, and the scripts
+      and `Docs\` entries in Implementation structure.
+- [x] `Docs\virtual-agent-guide.md`: how open work shows up, how to tell
       the master about work done outside a minion, and what a drift or skip
-      row means.
-- [ ] `Docs\virtual-agent-ideas.md`: I-026 to Done.
+      row means. §1 startup report (the stale bucket line replaced by the
+      open-work table), §2 **Open work**, §7 the registry row.
+- [x] `Docs\virtual-agent-ideas.md`: I-026 to Done (moved to the Done
+      section).
 
 ## Validation
 

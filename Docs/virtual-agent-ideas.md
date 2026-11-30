@@ -43,44 +43,6 @@ five items into I-013)
 
 *(empty)*
 
-## I-026 — Track open numbered ideas and change specs on the board or attention list, with their portable-sdlc stage
-
-> **In progress:** [cs020](cs020-track-open-work.md)
-
-**Open** — numbered on the user's request 2026-11-30 (master session
-a72b69d6). It absorbs the 2026-11-28 open-bucket line "Track open ideas
-and CSs", which is now removed from the bucket.
-
-Every non-closed numbered idea (I-###) and change spec (cs###) in an owned
-repo is visible on the board or the attention list, whichever fits.
-User-owed decisions and acceptances go on the attention list, and active
-work goes on the board as a task. Nothing open lives only in an ideas doc
-or a CS file. Each tracked item shows its current `portable-sdlc` stage:
-1 Capture, 2 Design, 3 Plan, 4 Execute, 5 Finish or 6 Close.
-
-- **Affects:** `board-manager` (task fields for the idea/CS reference and
-  stage), `virtual-administrator` §5 (attention-list items carry the
-  stage), the startup report (`virtual-agent-bootstrap` §3 step 5), and
-  possibly `portable-sdlc` (stage transitions as the trigger to update the
-  tracked item).
-- **Approach:** add a `Stage:` line to board tasks and the stage to
-  attention-list lines. Stage changes come from the transitions
-  `portable-sdlc` already defines (CS started, Final, plan, delivered,
-  accepted, closed). The admin pass reconciles the owned repos' ideas docs
-  and CS files against the board and attention list.
-- **Context:** the 2026-11-30 survey found 21 open numbered ideas across
-  the three owned repos (kreature 10, hogwarts 10, this repo 1) and no open
-  CS. Only hogwarts I-010 is tracked, indirectly through T-001.
-- **Open questions:**
-  - Scope: all owned repos or this repo only? The bucket line said "this
-    repo", and the attention list asks whether it should be framework-wide.
-  - Does a grandfathered open idea with no CS (stage 1) get a board task,
-    an attention item, or a summary line?
-  - Where does the stage live for an idea versus a CS (idea = stage 1 until
-    assigned to a CS)?
-  - Is the reconciliation a startup-pass duty, or does it run only on
-    request?
-
 ## I-019 — Session handshaking: the three-case minion lifecycle and the completion contract
 
 **Open** — promoted from the open bucket 2026-11-24 (the line was captured
@@ -186,6 +148,44 @@ list above under the old regime — the two populations are side by side by
 design, cs015.)*
 
 ## Done
+
+## I-026 — Track open numbered ideas and change specs on the board or attention list, with their portable-sdlc stage
+
+**✅ Done 2026-11-30** (cs020, closed 2026-11-30 on the user's word as the acceptance receipt: the owned-repos registry `Docs\virtual-agent-owned-repos.md` with its Open work table, a board task per open CS with `Source:` and `Stage:` lines, Tracked work close-out lines applied at ingestion, the guarded read-only drift check `Tools\scripts\survey-open-work.ps1`, and the `Delivered — awaiting user acceptance` status; after three reworks the table is one row per open numbered idea and CS in every owned repo, and the bucket is not tracked — [cs020](history/cs020-track-open-work.md))
+
+Numbered on the user's request 2026-11-30 (master session
+a72b69d6). It absorbs the 2026-11-28 open-bucket line "Track open ideas
+and CSs", which is now removed from the bucket.
+
+Every non-closed numbered idea (I-###) and change spec (cs###) in an owned
+repo is visible on the board or the attention list, whichever fits.
+User-owed decisions and acceptances go on the attention list, and active
+work goes on the board as a task. Nothing open lives only in an ideas doc
+or a CS file. Each tracked item shows its current `portable-sdlc` stage:
+1 Capture, 2 Design, 3 Plan, 4 Execute, 5 Finish or 6 Close.
+
+- **Affects:** `board-manager` (task fields for the idea/CS reference and
+  stage), `virtual-administrator` §5 (attention-list items carry the
+  stage), the startup report (`virtual-agent-bootstrap` §3 step 5), and
+  possibly `portable-sdlc` (stage transitions as the trigger to update the
+  tracked item).
+- **Approach:** add a `Stage:` line to board tasks and the stage to
+  attention-list lines. Stage changes come from the transitions
+  `portable-sdlc` already defines (CS started, Final, plan, delivered,
+  accepted, closed). The admin pass reconciles the owned repos' ideas docs
+  and CS files against the board and attention list.
+- **Context:** the 2026-11-30 survey found 21 open numbered ideas across
+  the three owned repos (kreature 10, hogwarts 10, this repo 1) and no open
+  CS. Only hogwarts I-010 is tracked, indirectly through T-001.
+- **Open questions** (all resolved in cs020):
+  - Scope: all owned repos or this repo only? The bucket line said "this
+    repo", and the attention list asks whether it should be framework-wide.
+  - Does a grandfathered open idea with no CS (stage 1) get a board task,
+    an attention item, or a summary line?
+  - Where does the stage live for an idea versus a CS (idea = stage 1 until
+    assigned to a CS)?
+  - Is the reconciliation a startup-pass duty, or does it run only on
+    request?
 
 ## I-025 — Session-bound workstation sync: git pull at startup, push at shutdown, a host-stamped lock visible across machines
 

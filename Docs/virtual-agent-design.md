@@ -68,6 +68,28 @@ Standing maintenance alongside any user task:
   (`~\.claude\`, `~\.agents\`).
 - **Vault commits** — the master commits extraction-run changes to `brain\`
   at its admin passes (the run never commits — cs007 D14).
+- **Open-work tracking** (cs020, D29) — every open numbered idea and CS in
+  every owned repo is recorded in this repo, never read from the other
+  repos' clones:
+  - **The record:** the registry `Docs\virtual-agent-owned-repos.md` (one
+    row per owned repo, plus the **Open work** table, one row per open
+    `I-###` or `cs###`) and, for each open CS, a board task with `Source:`
+    and `Stage:` lines.
+  - **The update path:** minion close-outs carry a **Tracked work** section
+    (`virtual-session-collector`); ingestion applies it to the board task
+    and the Open work row, and stamps the repo's `Last confirmed`. The
+    user's word is applied the same way. Stages only advance; a backward
+    line is flagged, not applied.
+  - **The drift check:** `Tools\scripts\survey-open-work.ps1` runs after
+    ingestion on every admin pass. It reads a clone only after its guard
+    passes (the path exists, `git fetch` succeeds, the tree is clean, the
+    default branch is checked out, HEAD equals upstream), and reports a
+    skipped row with the reason otherwise. It compares the clone's evidence
+    to the record, and the Open work table to the board without any clone.
+    It never writes; differences go to the user.
+  - **Reporting:** the startup report and any "what's open" question copy
+    the Open work table in full, never a count. Bucket lines and Candidates
+    are bucket content and are never rows.
 
 ### Session flow
 
@@ -160,6 +182,7 @@ board as tasks that reference the idea or its CS.
 
 | D27 — The environment migration (2026-11-27, ad hoc on the user's direction) | The framework moves from the work environment (AshleyCode/opencode, Jira, `C:\Users\mpennell\…\mpennell-virtual-agent`) to an isolated one: **runtime** — Claude Code replaces opencode; repo-local skills live in `.claude\skills\`, user-level canonicals deploy to `~\.claude\skills\` (Claude Code's native home), the roster and rules deploy to `~\.agents\` (no native slot: personas are adopted, not Claude Code subagents), the rules load through `@` imports in `~\.claude\CLAUDE.md`; launchers use `claude.exe` under `pwsh`; the extraction run stays a minion in its own window (briefly a background Agent, corrected the same day); `Tools\scripts\deploy-user.ps1` byte-copies the deployment and `verify-skills.ps1` gates it. **PowerShell 7 is a prerequisite** — the converter and harness use .NET Core APIs and fail under Windows PowerShell 5.1. **Board** — the Jira EA Kanban is replaced by `Docs\board.md`, owned by the new `board-manager` skill: the source of truth (not a derived summary), `T-###` keys, dated notes as comments, the lifecycle policy carried over unchanged (agent promotes to In Review, Done is the user's; status follows activity; 7-day progress and 14-day neglect cadences), assignee and workflow-engine rules dropped; `jira-kanban-manager`, `jira-cli-adapter`, `jira-updates`, and `kanban-summary.md` deleted; the converter mines `T-###`. **State** — the brain and inbox were wiped (all content originated in the prior environment; the brain's shape is generic and unchanged), the attention list reset, the AshleyCode integration doc and profile ledger archived to `Docs\history\`, and the ledger restarted for `~\.claude\` and `~\.agents\`. **[The user-level skill home moved to `~\.agents\skills\` in D28.]** | The prior tooling does not exist here and the prior git history did not survive the move; the CS history in `Docs\history\` is the only history the user keeps. Native homes where Claude Code has them avoid a discovery shim; the lifecycle policies are user policy and outlived their storage; wiping the brain lets the new self workspace (`mikes-virtual-agent`) materialize correctly from the first post-migration session report. |
 | D28 — The deployed-skill home and ashley-standards retired (cs018) | Deployed framework skills live in `~\.agents\skills\<skill>\`, next to the roster and rules. `deploy-user.ps1` byte-copies each canonical there, then makes `~\.claude\skills\<skill>` a directory junction to it. A legacy real folder is replaced; an existing junction is deleted as a link only, never recursively. The junctions are per skill, so user-personal skills in `~\.claude\skills\` (`grill-me`, `synced`) are untouched. `verify-skills.ps1` gates the copy, checks that each junction resolves to its home, and runs the reference gate over both roots. Repo-local skills stay in `.claude\skills\`. The `ashley-standards` consultation is removed from `generic-developer.md` with no replacement. The root `.obsidian\` is gitignored. | User requirement (2026-11-27): the deployed skills sit with the agents and rules. Claude Code is not known to load `.agents\skills\` directly, and junctions need no admin rights. The ashley-standards server will never be reachable again, so the section only cost tokens (user ruling). The `brain\.obsidian\` untrack item was dropped: it was the agent's own idea and conflicted with the `second-brain` `.obsidian\` contract. |
+| D29 — Open-work tracking (cs020) | The virtual agent tracks every open numbered idea and CS in every owned repo, with its `portable-sdlc` stage. **The record lives in this repo:** the static registry `Docs\virtual-agent-owned-repos.md` (repo, prefix, path, remote, default branch, `Last confirmed`; repos added or removed only on the user's word) with its **Open work** table (Repo \| Number \| Short description \| Status; Number exactly `I-###` or `cs###`; a row leaves when the idea is Done or Dropped or the CS closes), and a board task per open CS (`board-manager` §1 `Source:` and `Stage:` lines; created without asking, a §5 exception; stages 2–4 In Progress, 5–6 In Review, Done the user's). **Updates** come from close-out **Tracked work** lines and the user's word, applied at every ingestion; stages only advance, and several lines for one item resolve by the highest stage. **Stage evidence:** idea `**Open**` = 1; CS `Draft`, or `Final` without acceptance to proceed = 2; accepted, or a plan with nothing checked = 3; `Implementing` or any plan box checked = 4; `Delivered — awaiting user acceptance` = 5 (a `portable-docs` status value added by this CS); in `Docs\history\` = 6. Stages 2→3 and 5 also put an attention line up. **The drift check** `Tools\scripts\survey-open-work.ps1` (harness `test-survey-open-work.ps1`) reads only guarded, current clones, compares the record and the board, and never writes. **Reporting** is the Open work table in full, in the startup report and on demand, never a count. **The bucket is not tracked:** bucket lines and Candidates get no row, no startup line, and no sweep flag until the user pulls an item out as a numbered idea. | Before this, open work was visible only in each repo's ideas doc or CS file (of 21 open numbered ideas on 2026-11-30, one was reachable from the board). Other repos' clones are not synced and may be stale, dirty or on another branch on any workstation, so they can't be the source; this repo is synced by cs019. Three stage-5 rejections shaped the result (2026-11-30): show each item, not counts (D9); track every owned repo, not just this one (D10); and the bucket stays untracked until the user pulls from it (D12: "that's the point of the bucket"). |
 
 ## Implementation structure
 
@@ -195,7 +218,9 @@ board as tasks that reference the idea or its CS.
     session through `@` imports in `~\.claude\CLAUDE.md`.
 - `Tools\scripts\` — `deploy-user.ps1`, `verify-skills.ps1`,
   `convert-to-brain.ps1` (the extraction converter) with its harness
-  `test-convert-to-brain.ps1`, and `materialize-history.ps1`. All require
+  `test-convert-to-brain.ps1`, `materialize-history.ps1`, and
+  `survey-open-work.ps1` (the cs020 drift check, read-only) with its
+  harness `test-survey-open-work.ps1`. All require
   PowerShell 7, as do the workstation pair: `setup-workstation.ps1` (idempotent
   per-machine setup - the canonical shell profile `Tools\user\shell\profile.ps1`
   and `Tools\user\claude\CLAUDE.md` deployed, 5.1 profiles retired, Windows
@@ -235,7 +260,8 @@ board as tasks that reference the idea or its CS.
 - `Docs\` — product documents (this design doc, the guide, the ideas doc,
   active CSs) and operational state (`board.md` — the board, the source of
   truth; `attention-list.md` — derived; `profile-change-log.md` — the
-  configuration ledger); closed CSs and plans move to `Docs\history\` at
+  configuration ledger; `virtual-agent-owned-repos.md` — the owned-repos
+  registry and its Open work table, D29); closed CSs and plans move to `Docs\history\` at
   close (the archive README indexes them — cs016 D5) and the close records
   the traceability line in the activity log. `Docs\history\` also holds the
   documents retired by the migration (D27); git history before the

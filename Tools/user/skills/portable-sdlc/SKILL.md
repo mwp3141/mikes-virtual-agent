@@ -80,6 +80,13 @@ hold below (2026-11-24).
 | 5 — Finish | `finishing-a-development-branch` | — |
 | 6 — Close | this skill's merge procedure | `board-manager` (the board disposition of the work); the close writes the traceability line to the activity log (cs006 D11) |
 
+**Stage tracking (cs020)** serves every stage in the framework's owned
+repos: the master tracks each open CS as a `board-manager` task with
+`Source:` and `Stage:` lines and each repo's stage-1 ideas in the
+owned-repos registry (`Docs\virtual-agent-owned-repos.md` in
+`mikes-virtual-agent`); a close-out's **Tracked work** lines
+(`virtual-session-collector`) carry each stage change to it.
+
 Out of the map by design: the capture stack is dissolved (cs006) — the
 `second-brain` extractor serves session variants rather than owning a stage
 (its stream runs off the stage-1 intake, out of band); `virtual-session-collector`
@@ -376,7 +383,9 @@ idea, CS, and grill):
   user?*
 - **When any acceptance criterion is user-side** — UI behavior, Obsidian,
   the editor, attachments, anything outside the minion's reach — stage 5
-  ends at **delivered — awaiting user acceptance**, not at close:
+  ends at **delivered — awaiting user acceptance**, not at close, recorded in
+  the CS status callout as `> **Status:** Delivered — awaiting user
+  acceptance` (the fixed spelling the tracking drift check reads, cs020 D6):
   - Feature-branch posture: the branch stays open; no merge until the
     receipt.
   - Direct-to-main posture (the cs009 D8 precedent): commits land as they

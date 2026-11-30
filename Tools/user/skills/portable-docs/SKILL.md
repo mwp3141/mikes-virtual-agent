@@ -375,7 +375,7 @@ Rules:
   created, iterated, finalized, merged, and disposed of is in
   portable-sdlc.
 - **Standard structure:**
-  - **Status callout:** `> **Status:** Draft | Final | Implementing`, plus
+  - **Status callout:** `> **Status:** Draft | Final | Implementing | Delivered — awaiting user acceptance | Closed`, plus
     the branch.
   - **Addresses:** links to the ideas this CS implements, by ID, and to any
     coordinated CSs in other repos. A secondary CS instead references the

@@ -45,6 +45,8 @@ five items into I-013)
 
 ## I-026 — Track open numbered ideas and change specs on the board or attention list, with their portable-sdlc stage
 
+> **In progress:** [cs020](cs020-track-open-work.md)
+
 **Open** — numbered on the user's request 2026-11-30 (master session
 a72b69d6). It absorbs the 2026-11-28 open-bucket line "Track open ideas
 and CSs", which is now removed from the bucket.

@@ -1,0 +1,284 @@
+# cs020 — Track open ideas and change specs with their SDLC stage
+
+> **Status:** Implementing (accepted to proceed 2026-11-30) — branch `main` (direct-to-main, the cs009 D8 precedent)
+
+**Addresses:** [I-026](virtual-agent-ideas.md#i-026--track-open-numbered-ideas-and-change-specs-on-the-board-or-attention-list-with-their-portable-sdlc-stage)
+
+**Sources:** I-026 (numbered on the user's request 2026-11-30). No board task.
+
+**Plan:** [cs020-track-open-work-plan.md](cs020-track-open-work-plan.md)
+
+## Overview
+
+Today an open numbered idea or an open CS in an owned repo is visible only in
+that repo's ideas doc or CS file. The board and the attention list don't show
+it unless someone created a task by hand: of 21 open numbered ideas across
+the three owned repos on 2026-11-30, only hogwarts I-010 was reachable, and
+only indirectly through T-001.
+
+This CS makes every open idea and CS visible, along with its
+`portable-sdlc` stage. The record lives **in this repo**: board tasks for
+open CSs, and a static owned-repos registry for the repo list and each
+repo's stage-1 ideas. cs019 syncs this repo with every master session, so
+the record is the same on every workstation. Updates arrive through
+minion close-outs, which also travel through this repo. The other repos'
+clones are never the source of the record, because they aren't synced and
+may be behind, on another branch, or dirty on any given workstation (user
+concern, 2026-11-30). A guarded drift check compares the record against
+clones it can confirm are current, and only reports what it finds.
+
+- **In scope:**
+  - The owned-repos registry (D1).
+  - Per-repo stage-1 summary lines (D2).
+  - A board task for each open CS, carrying its source and stage (D3).
+  - Updates applied at ingestion from a close-out **Tracked work** section
+    (D4).
+  - Defined stages and their evidence (D5).
+  - A fixed status spelling for Delivered (D6).
+  - The guarded drift check (D7).
+  - A one-time seed of the record (D8).
+- **Out of scope:**
+  - Unowned repos. They are read-only inputs, and nothing about them is
+    tracked.
+  - Candidates (unnumbered, scratch-grade) and bucket lines. The bucket
+    already has its own startup line (I-009).
+  - Writing to the owned repos. Neither the master nor the drift check
+    writes there.
+  - Syncing the other repos' clones. The record doesn't depend on them
+    (D1, D4), so every owned repo is tracked without it.
+- **Dependencies:**
+  - ✅ The cs019 workstation sync, which carries `Docs\`, the board and the
+    inbox across machines.
+  - ✅ The `portable-docs` state markers (`**Open**`, `> **In progress:**`, the CS
+    status callout).
+  - ✅ The cs015 acceptance-to-proceed gate and the stage-5 hold.
+
+## Design changes
+
+| # | Decision | Status |
+|---|---|---|
+| D1 | A static owned-repos registry, `Docs\virtual-agent-owned-repos.md` | Decided |
+| D2 | Stage-1 ideas get one summary line per repo, in the registry, the startup report and the board summary, not on the attention list | Decided |
+| D3 | Each open CS gets a board task with `Source:` and `Stage:` lines, created without asking | Decided |
+| D4 | Updates come from close-outs and the user's word, applied on every admin pass | Decided |
+| D5 | Stages and their evidence | Decided |
+| D6 | `portable-docs` gains the `Delivered — awaiting user acceptance` status value | Decided |
+| D7 | `Tools\scripts\survey-open-work.ps1` is a guarded drift check: current clones only, reports and never applies | Decided |
+| D8 | One-time seed from verified-current clones at implementation | Decided |
+
+- **D1 — The owned-repos registry (Q1, Q5, Q12).**
+  `Docs\virtual-agent-owned-repos.md` is a `portable-docs` registry. It is
+  the single source of truth for which repos are owned and tracked, with one
+  row per repo:
+  - repo name;
+  - project prefix (`virtual-agent`, `kreature`, `hogwarts`);
+  - local path;
+  - remote;
+  - default branch;
+  - the stage-1 line (D2);
+  - `Last confirmed` (date and source: close-out file, drift check, or
+    user).
+
+  The master writes it as an admin record (`virtual-administrator`,
+  Edit/Write or PowerShell only, cs017 D3). A repo is added or removed only
+  on the user's word. The derived-list and brain options are dropped: the
+  user worried that a workstation's clones would be inconsistent
+  (2026-11-30), and a static record in this repo doesn't depend on them.
+- **D2 — Stage-1 summary lines (Q2, Q7).** Each registry row carries its
+  repo's open numbered ideas that no CS addresses, e.g.:
+
+  `10 open ideas at stage 1 — I-001, I-004, …`
+
+  The startup report (`virtual-agent-bootstrap` §3 step 5) and the board
+  summary repeat these lines. They don't go on the attention list, because
+  stage-1 ideas aren't decisions the user owes. An idea gets individual
+  tracking once a CS addresses it: the CS's task carries the stage, and the
+  idea leaves its repo's stage-1 line.
+- **D3 — A board task for each open CS (Q3, Q8).**
+  - The master creates the task when a Tracked work entry first names the
+    CS. This is a recorded `board-manager` §5 policy exception: an open CS
+    is already the user's own decision.
+  - The entry format (`board-manager` §1) gains two optional lines:
+    - `- Source: <repo> cs###` (cross-project reference format)
+    - `- Stage: <n> <name>`
+  - Each stage change adds a dated note citing its source.
+  - **Placement by stage:**
+    - Stages 2–4: In Progress.
+    - Stages 5–6: In Review.
+    - Done stays the user's (board policy).
+  - **Attention list:** two stages also get an attention line with the
+    stage in the text:
+    - "stage 2 → 3: Final, awaiting your acceptance to proceed"
+    - "stage 5: Delivered, awaiting your acceptance"
+
+    These are the existing `virtual-administrator` §5/§6 surfaces, now
+    driven by the stored stage.
+- **D4 — Updates come from close-outs and run on every admin pass (Q4,
+  Q12).**
+  - **The contract change:** the `virtual-session-collector` close-out
+    contract gains an optional **Tracked work** section. Each line names an
+    owned repo, an item (`cs###` or `I-###`) and what changed. Examples:
+    - `home-lab-kreature cs003 — stage 2 Design (Draft created; addresses I-010)`
+    - `home-lab-operations I-015 — opened at stage 1`
+    - `home-lab-kreature I-008 — Done (cs003 closed)`
+  - **Who writes it:** a minion that creates, advances or closes a CS, or
+    opens, numbers or closes an idea, in an owned repo, writes the section.
+    It's working in that repo's current clone, so the facts are first-hand.
+  - **How the master applies it:** at ingestion (`virtual-administrator`
+    §2), on every admin pass, the startup pass included:
+    - it updates the board task (D3) and the registry row (D1, D2);
+    - it stamps `Last confirmed` with the close-out's file name.
+  - **The user's word** ("kreature cs003 is closed") is applied the same
+    way, with source `user`.
+  - **Two rules guard the record:**
+    - **Stages only advance.** An update that would move a stage backward is
+      flagged to the user, not applied.
+    - **Out-of-order updates for the same item resolve by the stage they
+      record,** not by arrival order.
+- **D5 — Stages and their evidence (Q3).** Stages are what close-outs
+  report and what the drift check reads:
+
+  | Evidence | Stage | Surface |
+  |---|---|---|
+  | Idea `**Open**`, no `> **In progress:**` pointer | 1 Capture | registry stage-1 line (D2) |
+  | CS status `Draft` | 2 Design | task, In Progress |
+  | CS status `Final` with no `accepted to proceed` | 2 Design | task, In Progress, plus attention: acceptance to proceed |
+  | CS `Final — accepted to proceed`, or a plan file with no checkbox checked | 3 Plan | task, In Progress |
+  | CS status `Implementing`, or any plan checkbox checked | 4 Execute | task, In Progress |
+  | CS status `Delivered — awaiting user acceptance` (D6) | 5 Finish | task, In Review, plus attention: acceptance |
+  | CS in `docs\history\` (status `Closed`) | 6 Close | task, In Review; Done is the user's |
+
+  `portable-sdlc` gains no new transition rules. Its cross-reference map
+  names `board-manager` as the serving skill for stage tracking and
+  `virtual-session-collector` as the source of Tracked work.
+- **D6 — A fixed Delivered status (Q10).** `portable-docs`' CS status
+  callout list becomes `Draft | Final | Implementing | Delivered — awaiting
+  user acceptance | Closed`. `portable-sdlc` stage 5 says the hold is
+  recorded with that status. CSs already in flight aren't re-spelled.
+- **D7 — The guarded drift check (Q6, Q9, Q12).**
+  `Tools\scripts\survey-open-work.ps1` reads the registry and checks each
+  repo's clone before reading it:
+  - the path exists;
+  - `git fetch` succeeds;
+  - the working tree is clean;
+  - the checked-out branch is the registry's default branch;
+  - HEAD equals the branch's upstream.
+
+  A clone that fails any check is **skipped** and reported as a row with
+  the reason, e.g. `kreature: skipped — 3 commits behind origin/main`.
+
+  For clones that pass, the script applies the D5 rules to the files and
+  prints a compact table: repo, item, recorded stage, observed stage, and
+  differs flag. It **never writes**. It reports differences, and the master
+  passes them to the user as drift ("the board says cs003 is at stage 4; the
+  current kreature clone says stage 5"). They're applied only on the user's
+  word, and never backward. It runs on every admin pass, after ingestion. A
+  pass with no network skips every clone and says so. The master reads only
+  the table (command-altitude). A CS on a feature branch is outside the
+  check, because it only looks at the default branch. Close-outs cover that
+  case.
+- **D8 — The one-time seed.** At implementation the executing minion:
+  - writes the registry's three rows;
+  - fills each stage-1 line from that repo's clone, but only after the D7
+    guard passes for it (a repo that fails the guard is seeded on the
+    user's word instead);
+  - writes cs020's own board task (stage 4, then 5 at delivery) as the
+    first Tracked work entry, which tests the path on itself.
+
+## Implementation
+
+*(The plan, spawned after acceptance to proceed, carries the exact steps.)*
+
+- [ ] `Docs\virtual-agent-owned-repos.md`: the registry (D1, D2) and the
+      seed (D8).
+- [ ] `Tools\scripts\survey-open-work.ps1`: the D7 guard, the D5 rules and
+      the drift table, with a fixture test covering every D5 row and every
+      guard-skip reason.
+- [ ] `virtual-session-collector`: the optional **Tracked work** section,
+      who writes it, and its line format (D4).
+- [ ] `board-manager` §1: the optional `Source:` and `Stage:` lines.
+      §5: the CS-task exception (D3).
+- [ ] `virtual-administrator` §2: apply Tracked work at ingestion, apply
+      the stages-only-advance rule, run the drift check after ingestion
+      (D4, D7). §5: attention lines carry the stage (D3).
+- [ ] `virtual-agent-bootstrap` §3 step 5: the per-repo stage-1 lines and
+      any drift or skip rows (D2, D7).
+- [ ] `portable-docs`: the Delivered status value (D6).
+- [ ] `portable-sdlc`: stage 5 names the Delivered status (D6); the
+      cross-reference map gains the two serving entries (D5).
+- [ ] Redeploy the changed skills and run `verify-skills.ps1`.
+
+### Docs (at merge)
+
+- [ ] `Docs\virtual-agent-design.md`: the tracking record (registry plus
+      board), the close-out update path, the drift check and its guard.
+- [ ] `Docs\virtual-agent-guide.md`: how open work shows up, how to tell
+      the master about work done outside a minion, and what a drift or skip
+      row means.
+- [ ] `Docs\virtual-agent-ideas.md`: I-026 to Done.
+
+## Validation
+
+- [ ] The registry lists exactly the three owned repos. Its stage-1 lines
+      match the seeded clones' `**Open**` entries.
+- [ ] The fixture test passes for every D5 row and for every guard-skip
+      reason (missing path, fetch failure, dirty tree, wrong branch, behind
+      or ahead of upstream).
+- [ ] A synthetic Tracked work close-out advances a fixture CS task's stage
+      and moves it to In Review at stage 5. A backward update is flagged,
+      not applied.
+- [ ] A live drift-check run on MIKES-WIN11 reports each repo as checked or
+      skipped with a reason, and writes nothing (`git status` unchanged in
+      all three repos).
+- [ ] `verify-skills.ps1` is green after redeploy.
+
+## Acceptance
+
+User-side, so the stage-5 hold applies (Q11).
+
+- **Who:** the user.
+- **Test:** after the first live master pass with the deployed skills:
+  - the startup report carries the per-repo stage-1 lines from the
+    registry;
+  - the board has the cs020 task at its true stage, with `Source:` and
+    `Stage:` lines;
+  - the drift check's rows (checked or skipped) read sensibly for the
+    workstation the user is on.
+- **Receipt:** the user's word, given in session or reported to the master.
+
+The executing minion's validation (above) precedes this but doesn't close
+it.
+
+## Open questions
+
+1. ~~**Scope.**~~ Resolved: all owned repos (user, 2026-11-30) → D1.
+2. ~~**Stage-1 representation.**~~ Resolved: one summary line per repo
+   (user, 2026-11-30) → D2.
+3. ~~**Where the stage lives for an idea versus a CS.**~~ Resolved: an idea
+   is stage 1 on its repo's registry line until a CS addresses it; then the
+   CS's board task carries the stage (user, 2026-11-30) → D2, D3, D5.
+4. ~~**Reconciliation trigger.**~~ Resolved: every admin pass (user,
+   2026-11-30) → D4, D7.
+5. ~~**The owned-repo list.**~~ Resolved: first answered as derived from
+   recent-workspaces, then replaced by the static registry (user,
+   2026-11-30) → D1.
+6. ~~**Which branch is read.**~~ Resolved: first answered as the local
+   working tree, then replaced. The drift check reads only clones that are
+   clean, on the default branch, and equal to upstream (user, 2026-11-30)
+   → D7.
+7. ~~**Where the stage-1 summary lines go.**~~ Resolved: the registry, the
+   startup report and the board summary, not the attention list (user,
+   2026-11-30) → D2.
+8. ~~**CS task placement and creation.**~~ Resolved: created without
+   asking (a §5 exception); In Progress for stages 2–4, In Review for 5–6
+   (user, 2026-11-30) → D3.
+9. ~~**Mechanism.**~~ Resolved: a script that returns a compact table,
+   reduced to a guarded drift check (user, 2026-11-30) → D7.
+10. ~~**The delivered marker.**~~ Resolved: `portable-docs` gains
+    `Delivered — awaiting user acceptance` (user, 2026-11-30) → D6.
+11. ~~**Acceptance.**~~ Resolved: user-side after the first live pass, with
+    the stage-5 hold (user, 2026-11-30) → Acceptance.
+12. ~~**Stale clones across workstations.**~~ Resolved: the record is
+    static in this repo (registry plus board), updated from close-outs and
+    the user's word; clones serve only the guarded drift check (user,
+    2026-11-30) → D1, D4, D7.

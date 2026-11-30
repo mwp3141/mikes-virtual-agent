@@ -54,6 +54,8 @@ Every task is one entry under its status section:
 - Subtasks: T-008, T-009 - omit when none
 - Inbox: <inbox file name(s) associated with this task> - omit when none
 - Long-running: yes - omit when not
+- Source: home-lab-kreature cs003 - omit when none (cs020: the owned-repo CS this task tracks)
+- Stage: 2 Design - present only with Source (cs020: the CS's portable-sdlc stage)
 - Notes:
   - 2026-11-27 - <dated note: what happened, decision, evidence>
 ```
@@ -69,6 +71,12 @@ Every task is one entry under its status section:
   header is refreshed on every write.
 - **Status is the section.** Moving a task means moving its entry to another section and
   adding a dated note saying so.
+- **Tracked CS tasks (cs020).** A task with a `Source:` line tracks one open CS in an
+  owned repo (`Docs\virtual-agent-owned-repos.md`). Its `Stage:` changes only from a
+  close-out's **Tracked work** line or the user's word - applied by
+  `virtual-administrator` §2 - each change with a dated note naming its source.
+  Placement follows the stage: 2-4 In Progress, 5-6 In Review; Done stays the user's
+  (§4). A stage never moves backward without the user's word.
 - **Done archive:** when `virtual-administrator` rotates the activity log at a month
   boundary, move `Done` entries whose last activity is in an earlier month to
   `logs\archive\board-done-<yyyy>-<MM>.md` (appended, same entry format). `Canceled`
@@ -141,6 +149,11 @@ Draft before writing unless the user directly asked for the task: show summary, 
 note, parent, and status, then create after the user confirms. New tasks land in **Up
 Next**, or **In Progress** when the work is already underway. Report the receipt: key,
 status, parent.
+
+**Exception - tracked CS tasks (cs020 D3):** when a **Tracked work** line first names a
+CS that has no task, create the task without drafting: summary = the CS title, the
+`Source:` and `Stage:` lines, a first note citing the close-out, placement by stage
+(§1). An open CS is already the user's decision; confirming its task adds nothing.
 
 ## 6. Progress notes on long-running tasks
 

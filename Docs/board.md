@@ -1,6 +1,6 @@
 # Board
 
-Last updated: 2026-11-30T22:50:00Z (UTC) · next key: T-003
+Last updated: 2026-12-01T00:06:00Z (UTC) · next key: T-003
 
 ## In Progress
 
@@ -21,9 +21,9 @@ Last updated: 2026-11-30T22:50:00Z (UTC) · next key: T-003
 
 ### T-002 cs020 — Track open ideas and change specs with their SDLC stage
 - Created: 2026-11-30 · Last activity: 2026-11-30
-- Inbox: internal-20261130T211740Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-16.md, internal-20261130T211816Z-mikes-virtual-agent-master-ideas-conformity-i026.md, internal-20261130T213706Z-mikes-virtual-agent-master-migration-cleanup.md, internal-20261130T214626Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-18.md, internal-20261130T214846Z-mikes-virtual-agent-master-post-close-addendum.md, internal-20261130T221340Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-20.md, internal-20261130T221434Z-mikes-virtual-agent-master-cs020-second-rejection.md, internal-20261130T222858Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-22.md, internal-20261130T223043Z-mikes-virtual-agent-master-cs020-third-rejection.md
+- Inbox: internal-20261130T211740Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-16.md, internal-20261130T211816Z-mikes-virtual-agent-master-ideas-conformity-i026.md, internal-20261130T213706Z-mikes-virtual-agent-master-migration-cleanup.md, internal-20261130T214626Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-18.md, internal-20261130T214846Z-mikes-virtual-agent-master-post-close-addendum.md, internal-20261130T221340Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-20.md, internal-20261130T221434Z-mikes-virtual-agent-master-cs020-second-rejection.md, internal-20261130T222858Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-22.md, internal-20261130T223043Z-mikes-virtual-agent-master-cs020-third-rejection.md, internal-20261130T223756Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-24.md, internal-20261130T224001Z-mikes-virtual-agent-master-cs020-accepted.md
 - Source: mikes-virtual-agent cs020
-- Stage: 5 Finish
+- Stage: 6 Close
 - Notes:
   - 2026-11-30 - Created from the Tracked work line in internal-20261130T211740Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-16.md (cs020 D3 auto-create): cs020 (addresses I-026) Delivered — awaiting user acceptance, 10 commits `3e5323a`..`a7df00e` on `main`; placed In Review by stage 5. The user's acceptance closes it; stage 6 is the master's (`virtual-administrator` §6). The spawning master report internal-20261130T211816Z is associated for context.
   - 2026-11-30 - Rejected by the user at the stage-5 hold (source: user): the startup report shows counts and bare ID lists, and the user wants one row per open item (repo, number, short description, status). Stage moved back 5 → 4 on the user's word; moved In Review → In Progress. Rework minion minion-generic-developer-2026-11-30-18 launched with the brief .state\cs020-rework-brief.md.
@@ -35,5 +35,6 @@ Last updated: 2026-11-30T22:50:00Z (UTC) · next key: T-003
   - 2026-11-30 - Rejected a third time (source: user, verbatim): "normalize to bucket the bucket if in doubt. just finish for god sake." Candidates are bucket content too: no bucket or Candidate rows, no per-repo bucket line or sweep nag, until the user pulls an item. Stage 5 → 4 on the user's word; moved In Review → In Progress. Rework minion minion-generic-developer-2026-11-30-22 launched with the brief .state\cs020-rework-brief-3.md (no grilling).
   - 2026-11-30 - Rework 3 per D12 delivered (Tracked work line, internal-20261130T222858Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-22.md): bucket and Candidate rows, Last swept and the bucket line removed; leftover Bucket/Candidate rows now report as malformed; harness 30/30 PASS, verify-skills GREEN; commit `295d04c`. Stage 4 → 5 (highest stage wins over the master report's stage-4 line, internal-20261130T223043Z); moved In Progress → In Review. Awaiting your acceptance; stage 6 is the master's.
   - 2026-11-30 - Accepted by the user (source: user, verbatim: "open a minion to complete cs-020"). Completion minion minion-generic-developer-2026-11-30-24 launched with the brief .state\cs020-complete-brief.md: Docs-at-merge items, stage-6 close, I-026 Done.
+  - 2026-11-30 - Closed at stage 6 (Tracked work line, internal-20261130T223756Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-24.md): design folded into the guide and design docs, I-026 Done, CS and plan moved to `Docs\history\`, commit `996dc9f` (pushed with the 22:40Z depart sync). Stage 5 → 6; stays In Review. Awaiting your Done. The master report internal-20261130T224001Z is associated for context.
 
 ## Done

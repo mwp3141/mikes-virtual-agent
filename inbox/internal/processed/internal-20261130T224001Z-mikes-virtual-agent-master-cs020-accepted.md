@@ -5,7 +5,7 @@ project: mikes-virtual-agent
 session: d5b8c978-5fea-4476-8b0f-4ba1c2566d30
 captured: 2026-11-30T22:40:01.000Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # Master session: startup pass, cs020 accepted, completion minion launched

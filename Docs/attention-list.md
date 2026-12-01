@@ -1,6 +1,6 @@
 # Attention list
 
-Last refreshed: 2026-11-30T22:50:00Z (UTC) · user-directed items only
+Last refreshed: 2026-12-01T00:07:00Z (UTC) · user-directed items only
 
 ## Act
 
@@ -11,12 +11,12 @@ Last refreshed: 2026-11-30T22:50:00Z (UTC) · user-directed items only
 
 ## Review
 
+- **T-002 — mikes-virtual-agent cs020 - stage 6: Closed, awaiting your Done** — the CS and plan are in `Docs\history\`, I-026 is Done (`996dc9f`). Move T-002 to Done (arose 2026-11-30; internal-20261130T223756Z)
 - **Reconstructed close-out for master session e457e133** — the window closed before `goodbye` reached it. The report was rebuilt at takeover from the activity log and the working tree (`reconstructed: true`, internal-20261130T170400Z). Its **What was lost** section says nothing after 16:33Z was recorded. Correct it if you gave direction after that point (arose 2026-11-30)
 
 ## Decide
 
 - **`next-gen` after the closes (kreature and hogwarts)** — in both repos `next-gen` is identical to `main` (kreature `93c6f73`, hogwarts `d3ceab0`). Keep it as the long-lived branch, or reset it for the next CS? (arose 2026-11-30; internal-20261130T184510Z, internal-20261130T190325Z)
-- **The stale I-008 body trim in hogwarts-ideas.md** — offered, not done. cs001's Task 12 close will mark I-008 Done anyway (arose 2026-11-29; internal-20261129T004220Z)
 - **Followers close disposition** — at stage 6, Followers are minted as open ideas (the agent's choice when MVP/Followers was applied ad hoc). Confirm, then the bucket line is removed (arose 2026-11-29; internal-20261130T030334Z)
 - **Bake the registry environment reload into minion launch lines (bootstrap §5)?** — a framework candidate from the stale-Terminal diagnosis. Not captured without your word (arose 2026-11-29; internal-20261130T030334Z)
 - **portable-sdlc first-test findings** — five frictions from cs017 are still live: branch-pinned CS naming; the shared dirty worktree (commit/stash before launch, or worktrees); broken `materialize-history.ps1 -IndexOnly` (it rewrites every Departed date, `$files.Count` throws under StrictMode on an empty or single-file archive, and the case-sensitive `Docs/` pathspec misses `docs/`); `virtual-administrator` §6 still says "delete" the CS and plan (portable-sdlc says move to `Docs\history\`); and owning skills skipped for receipt-sized work. Which should go into the bucket? Nothing is captured without your word (arose 2026-11-27; internal-20261127T194143Z, internal-20261129T004954Z)

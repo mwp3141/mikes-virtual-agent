@@ -5,7 +5,7 @@ project: mikes-virtual-agent
 session: minion-generic-developer-2026-11-30-23
 captured: 2026-11-30T22:32:46.000Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # Second-brain extraction run (minion-generic-developer-2026-11-30-23)

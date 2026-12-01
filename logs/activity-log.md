@@ -1,5 +1,21 @@
 # Activity log
 
+## 2026-12-01
+- Close-out (the user's `goodbye`): pending writes confirmed. Session report posted inbox\internal\internal-20261201T004751Z-mikes-virtual-agent-master-cs020-closed-bucket-rule.md (label virtual-agent-master-2026-12-01-1). Extraction -26 close-out left for the next pass. Session lock cleared. Depart push via `Out -Session`
+- Captured bucket line **Bucket holds any size** in Docs\virtual-agent-ideas.md (open bucket) on your word: the bucket takes changes of any size, and promotion is yours by appetite and priority. Prompted by the home-lab-tools minion (-12-01-2) proposing to promote a sync item to I-001 on size grounds
+- Spawned minion-generic-developer-2026-12-01-2 (generic-developer) on C:\Users\mwp31\source\repos\home-lab-tools in its own window on your word - new empty folder, no git repo yet, launch line with the environment clear; recent-workspaces entry added
+- Pushed home-lab-operations main (3670ba4, the I-008 trim bucket line) on your word
+- Bucketed the I-008 body trim in home-lab-operations on your word (open bucket line in Docs\hogwarts-ideas.md, committed locally on main, not pushed); cleared the I-008 Decide item from Docs\attention-list.md
+- Pass tail: spawned extraction minion minion-generic-developer-2026-12-01-1 on mikes-virtual-agent in its own window (3 reports moved to processed this pass), launch line with the environment clear; recent-workspaces entry updated
+- Refreshed Docs\attention-list.md: added T-002 (cs020, stage 6) awaiting your Done (Review)
+- Drift check (`survey-open-work.ps1`, in-process): kreature and hogwarts stage-1 none/none, Differs False; mikes-virtual-agent skipped (dirty tree, this pass's writes); one registry/board row - T-002 (cs020, Stage 6) has no Open work row, expected after a stage-6 close (the task stays until Done), a script false positive
+- cs020 traceability: source cs020-track-open-work + plan, branch main; closed 2026-11-30 (`996dc9f`); disposition moved to Docs\history\, text also in git history
+- Ingested inbox\internal\internal-20261130T223756Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-24.md (cs020 stage-6 close, `996dc9f`): T-002 Stage 5 → 6, stays In Review; Open work rows I-026 and cs020 removed from Docs\virtual-agent-owned-repos.md; mikes-virtual-agent Last confirmed stamped
+- Ingested inbox\internal\internal-20261130T224001Z-mikes-virtual-agent-master-cs020-accepted.md (previous master, label virtual-agent-master-2026-11-30-9): its stage-5 line superseded by the stage-6 line; associated with T-002
+- Ingested inbox\internal\internal-20261130T223246Z-mikes-virtual-agent-second-brain-extraction-25.md (extraction -30-23): 3 records converted, backlog zero; vault already committed with the depart push
+- Repaired a missing newline in the 2026-11-30 log (startup line of session d5b8c978)
+- Startup (session 5452e9d6, host MERCURY): In -Session pull GREEN (setup redeployed the framework), no lock on disk, lock claimed and pushed as `aaa8203`
+
 ## 2026-11-30
 - Close-out (the user's `goodbye`): pending writes confirmed. Session report posted inbox\internal\internal-20261130T224001Z-mikes-virtual-agent-master-cs020-accepted.md (label virtual-agent-master-2026-11-30-9). Close-outs from extraction -25 and completion -30-24 left for the next pass. Session lock cleared. Depart push via `Out -Session`
 - Refreshed Docs\attention-list.md: cleared the cs020 stage-5 acceptance item (accepted)
@@ -10,7 +26,8 @@
 - Ingested inbox\internal\internal-20261130T222858Z-mikes-virtual-agent-minion-generic-developer-2026-11-30-22.md (cs020 rework 3 per D12, commit 295d04c): T-002 Stage 4 → 5, In Progress → In Review; registry cs020 row Stage 5, Delivered, awaiting acceptance; mikes-virtual-agent Last confirmed stamped
 - Ingested inbox\internal\internal-20261130T223043Z-mikes-virtual-agent-master-cs020-third-rejection.md (previous master session, label virtual-agent-master-2026-11-30-8): its cs020 stage-4 line superseded by the later stage-5 line; associated with T-002
 - Ingested inbox\internal\internal-20261130T221822Z-mikes-virtual-agent-second-brain-extraction-24.md (extraction -30-21): 3 records converted, backlog zero; vault already committed with the depart push
-- Startup (session d5b8c978, host MIKES-WIN11): In -Session pull GREEN, no lock on disk, lock claimed and pushed as 2939d9b- Close-out (the user's `goodbye`): pending writes confirmed. The attention-list clear-out proposal was not answered and not applied. Session report posted inbox\internal\internal-20261130T223043Z-mikes-virtual-agent-master-cs020-third-rejection.md (label virtual-agent-master-2026-11-30-8). Saved the reduce-active-status feedback memory. Session lock cleared. Depart push via `Out -Session`
+- Startup (session d5b8c978, host MIKES-WIN11): In -Session pull GREEN, no lock on disk, lock claimed and pushed as 2939d9b
+- Close-out (the user's `goodbye`): pending writes confirmed. The attention-list clear-out proposal was not answered and not applied. Session report posted inbox\internal\internal-20261130T223043Z-mikes-virtual-agent-master-cs020-third-rejection.md (label virtual-agent-master-2026-11-30-8). Saved the reduce-active-status feedback memory. Session lock cleared. Depart push via `Out -Session`
 - Refreshed Docs\attention-list.md: cleared the cs020 stage-5 item (rework in flight) and the brief items 2-4 Decide (normalized to the bucket per the user's word)
 - Spawned minion-generic-developer-2026-11-30-22 (generic-developer) on mikes-virtual-agent in its own window on the user's word ("just finish"): cs020 third rework, brief .state\cs020-rework-brief-3.md; recent-workspaces entry updated
 - cs020 rejected a third time (source: user, verbatim: "normalize to bucket the bucket if in doubt. just finish for god sake."): Candidates normalized to the bucket, neither tracked until pulled; T-002 Stage 5 → 4, In Review → In Progress; registry cs020 row set to Stage 4, Implementing

@@ -1,6 +1,6 @@
 # Attention list
 
-Last refreshed: 2026-12-01T00:07:00Z (UTC) · user-directed items only
+Last refreshed: 2026-12-01T00:48:31Z (UTC) · user-directed items only
 
 ## Act
 
@@ -11,7 +11,6 @@ Last refreshed: 2026-12-01T00:07:00Z (UTC) · user-directed items only
 
 ## Review
 
-- **T-002 — mikes-virtual-agent cs020 - stage 6: Closed, awaiting your Done** — the CS and plan are in `Docs\history\`, I-026 is Done (`996dc9f`). Move T-002 to Done (arose 2026-11-30; internal-20261130T223756Z)
 - **Reconstructed close-out for master session e457e133** — the window closed before `goodbye` reached it. The report was rebuilt at takeover from the activity log and the working tree (`reconstructed: true`, internal-20261130T170400Z). Its **What was lost** section says nothing after 16:33Z was recorded. Correct it if you gave direction after that point (arose 2026-11-30)
 
 ## Decide

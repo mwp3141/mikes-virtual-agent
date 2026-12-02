@@ -1,12 +1,17 @@
 ---
-category: internal
-kind: session-summary
+tags:
+  - session-record
 project: mikes-virtual-agent
 session: minion-generic-developer-2026-12-01-1
 captured: 2026-12-01T00:05:54.000Z
 agent: claude-code
-status: new
+board-keys:
+  - T-001
+  - T-002
+source: inbox/internal/processed/internal-20261201T000554Z-mikes-virtual-agent-second-brain-extraction-26.md
+workspace: "[[mikes-virtual-agent]]"
 ---
+
 
 # Second-brain extraction run (minion-generic-developer-2026-12-01-1)
 

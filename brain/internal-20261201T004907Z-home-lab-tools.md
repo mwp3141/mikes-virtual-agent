@@ -1,12 +1,14 @@
 ---
-category: internal
-kind: session-summary
+tags:
+  - session-record
 project: home-lab-tools
 session: minion-generic-developer-2026-12-01-2
 captured: 2026-12-01T00:49:07.609Z
 agent: claude-code
-status: new
+source: inbox/internal/processed/internal-20261201T004907Z-home-lab-tools.md
+workspace: "[[home-lab-tools]]"
 ---
+
 
 # Session summary — home-lab-tools (generic-developer minion)
 

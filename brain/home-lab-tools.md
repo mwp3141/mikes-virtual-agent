@@ -1,0 +1,20 @@
+---
+tags:
+  - workspace
+first-captured: 2026-12-01T00:49:07.609Z
+kind: folder
+last-used: 2026-12-01T00:58:23.532Z
+sessions: 2
+---
+
+# home-lab-tools
+
+## Operational
+
+- Path: not present on this machine
+- Launch history: first captured 2026-12-01T00:49:07.609Z, last used 2026-12-01T00:58:23.532Z, 2 session record(s).
+
+## Recent sessions
+
+- [[internal-20261201T005823Z-home-lab-tools-minion-generic-developer-2026-12-01-3|Session summary — home-lab-tools (generic-developer minion)]]
+- [[internal-20261201T004907Z-home-lab-tools|Session summary — home-lab-tools (generic-developer minion)]]

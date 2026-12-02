@@ -1,6 +1,17 @@
 # Activity log
 
 ## 2026-12-01
+- Close-out (the user's `goodbye`): pending writes confirmed. Session report posted inbox\internal\internal-20261202T001700Z-mikes-virtual-agent-master-next-gen-deleted.md (label virtual-agent-master-2026-12-01-2). Extraction -12-01-4 close-out left for the next pass. Session lock cleared. Depart push via `Out -Session`
+- Refreshed Docs\attention-list.md: cleared the next-gen Decide item (resolved)
+- Deleted next-gen in home-lab-kreature and home-lab-operations on your word, on GitHub and locally (kreature was 93c6f73, hogwarts d3ceab0), after a fresh check showed nothing missing from main; home-lab-operations main fast-forwarded to 3670ba4 first
+- Pass tail: spawned extraction minion minion-generic-developer-2026-12-01-4 on mikes-virtual-agent in its own window (4 reports moved to processed this pass), launch line with the environment clear; recent-workspaces entry updated
+- Refreshed Docs\attention-list.md: no change in items (timestamp only)
+- Drift check (`survey-open-work.ps1`, in-process): kreature stage-1 none/none, Differs False; mikes-virtual-agent skipped (dirty tree, this pass's writes); home-lab-operations skipped (0 ahead, 1 behind upstream)
+- Ingested inbox\internal\internal-20261201T005823Z-home-lab-tools-minion-generic-developer-2026-12-01-3.md (home-lab-tools): pushed main to https://github.com/mwp3141/home-lab-tools, 4 commits to `b1bbffc`; no board item
+- Ingested inbox\internal\internal-20261201T004907Z-home-lab-tools.md (home-lab-tools, minion -12-01-2): repo initialized on main, docs scaffold (prefix labtools), kit/ and opencode/ folders, bucket line Sync kit from master; not in the owned-repos registry (registered only on your word); no board item
+- Ingested inbox\internal\internal-20261201T004751Z-mikes-virtual-agent-master-cs020-closed-bucket-rule.md (previous master, label virtual-agent-master-2026-12-01-1, host MERCURY): Tracked work cs020 stage 6 already applied (rows removed, T-002 Done); no board change
+- Ingested inbox\internal\internal-20261201T000554Z-mikes-virtual-agent-second-brain-extraction-26.md (extraction -12-01-1): 3 records converted, backlog zero; vault already committed
+- Startup (session f7cc4e2c, host MIKES-WIN11): In -Session pull GREEN (b77c5b8, setup redeployed the framework), no lock on disk, lock claimed and pushed as `9b00378`
 - Spawned minion-generic-developer-2026-12-01-3 (generic-developer) on C:\Users\mwp31\source\repos\home-lab-tools in its own window on your word, after the master close-out (repo now initialized on main), launch line with the environment clear; recent-workspaces entry updated
 - Moved T-002 (cs020) In Review → Done on your word, after the close-out; cleared its Review item from Docs\attention-list.md; pushed with a second depart sync
 - Close-out (the user's `goodbye`): pending writes confirmed. Session report posted inbox\internal\internal-20261201T004751Z-mikes-virtual-agent-master-cs020-closed-bucket-rule.md (label virtual-agent-master-2026-12-01-1). Extraction -26 close-out left for the next pass. Session lock cleared. Depart push via `Out -Session`

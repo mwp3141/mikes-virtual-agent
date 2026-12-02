@@ -5,7 +5,7 @@ project: mikes-virtual-agent
 session: 5452e9d6-c2c2-4b22-b3c7-0ca83354a1c9
 captured: 2026-12-01T00:47:51.000Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # Master session: cs020 close ingested, I-008 trim bucketed, home-lab-tools minion, bucket-size rule captured

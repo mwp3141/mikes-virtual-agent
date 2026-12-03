@@ -154,6 +154,71 @@ word: one branch per CS from now on, no long-lived overlapping branches.
 urgent-or-broken clause (minion minion-generic-developer-2026-12-03-2, brief
 `.state\i027-fixes-brief.md`). The CS covers items 1 and 4 only.
 
+**Grill decisions (2026-12-03, master session 88b2cfa1):**
+
+- Q2 (item 1, where a minion works): **(c)** — CS work runs in a git
+  worktree per CS branch, and the main checkout stays on `main` for the
+  master and admin minions. Short admin minions (extraction, ad hoc fixes)
+  run on `main`, and the master commits its pending writes before launching
+  one. (User: "ok, (c) worktree".)
+- Q3 (who creates the worktree, where): **the master, at spawn.** It
+  names the branch (`cs###-<name>`: the next CS number and a short name
+  from the idea), runs `git worktree add`, and launches the minion with
+  `-d` set to the worktree. The minion's git verification checks the
+  worktree and branch. Location: `<repo>\.worktrees\<branch>`, the
+  `using-git-worktrees` default (git-ignored). (User: "agree".)
+- Q4 (how a worktree ends): the stage-6 close runs on the CS branch in its
+  worktree, done by the CS minion, or by a completion minion launched into
+  the same worktree when the original window is gone. The minion's last close
+  step merges the branch into `main` with `--no-ff` from the main checkout,
+  removes the worktree, deletes the branch locally and on the remote, and
+  reports the merge commit in its close-out. The master only ingests the
+  receipt and moves the board task. The master commits its pending writes
+  before it gives the go-ahead to close (the Q2 rule). (User: "i agree".)
+- Q5 (where the rules live, which repos): every owned repo. The master adds
+  `.worktrees/` to a repo's `.gitignore` the first time it creates a
+  worktree there. `portable-sdlc` states the rule as method: CS work runs on
+  its own branch in its own worktree, and the close merges with `--no-ff`,
+  then removes the worktree and branch. The framework skills hold the
+  mechanics: `virtual-agent-bootstrap` §5 (the spawn step creates the
+  worktree, the `-d` launch path, launching a completion minion into an
+  existing worktree) and `virtual-minion-bootstrap` (the worktree check).
+  Servers are unchanged: worktrees exist only on the workstation, and the
+  servers deploy from `main`. (User: "i agree".)
+- Q6 (workstation sync): the main checkout always follows `main`.
+  `sync-workstation.ps1` stops following the most recently pushed branch
+  (lines 75-80). That behavior would move the main checkout onto a CS
+  branch, and `git switch` fails on a branch that is already checked out in
+  a worktree. CS branches travel through the remote: the minion pushes at
+  session end, and on another workstation the master runs `git worktree add`
+  on the existing remote branch at the next spawn on that CS (the Q3 step,
+  starting from a branch that already exists). At startup the master
+  reports stale worktrees (merged or deleted branch) and cleans them up
+  only on the user's word. (User: "i agree".)
+- Q7 (item 4, owning skills): **(a) always required.** Every stage of a CS
+  loads its owning skill (`writing-plans`, `executing-plans` or
+  `subagent-driven-development`, `finishing-a-development-branch`,
+  `verification-before-completion`), even for a small CS. Slack lives in
+  the skills themselves, for example a short plan for small, fully known
+  edits, never in a skip. After Q4, `finishing-a-development-branch` is the
+  stage that runs the `--no-ff` merge and the worktree and branch cleanup.
+  (User: "i agree".)
+- Q8 (checking Q7): a CS minion's close-out carries a **Stages** line that
+  names the owning skill loaded at each stage it ran (format in
+  `virtual-session-collector`). At ingestion (`virtual-administrator` §2)
+  the master compares it against the stages the close-out says it covered.
+  A missing skill gets an activity-log line and a note on the CS's board
+  task, never an attention-list item (agent hygiene, not the user's to
+  clear). (User: "i agree".)
+- Q9 (records from a worktree): the main checkout of mikes-virtual-agent is
+  the home of every framework record. A minion in a worktree posts its
+  close-out to `C:\Users\mwp31\source\repos\mikes-virtual-agent\inbox\internal\`
+  by full path, as minions on other repos already do. It reads briefs from the
+  main checkout's `.state\`, and the launch prompt gives the full path. It
+  never writes `inbox\`, `logs\`, `.state\` or `brain\` inside its worktree.
+  This goes in `virtual-minion-bootstrap`, and the `virtual-session-collector`
+  posting path is always the full path. (User: "i agree".)
+
 1. **Shared dirty worktree.** Minions launch into the repo's one worktree,
    which can already hold other sessions' uncommitted changes, so "commit
    only your files" takes care and judgment. Options: commit or stash before
@@ -166,9 +231,12 @@ urgent-or-broken clause (minion minion-generic-developer-2026-12-03-2, brief
 3. **`virtual-administrator` §6 says "delete".** The stage-6 close there
    still says delete the CS and plan, but `portable-sdlc` moves them to
    `Docs\history\` (cs016 D5).
-4. **Owning skills skipped for receipt-sized work.** Sessions do small,
-   bounded work inline without loading the skill that owns it, so that
-   skill's rules (logging, record formats, gates) are missed.
+4. **Owning skills skipped for receipt-sized work.** The cs017 CS minion
+   skipped each stage's owning skill: `writing-plans` at stage 3 (it wrote a
+   short plan inline), `finishing-a-development-branch` at stage 5, and
+   `verification-before-completion`. It still verified with evidence. It
+   asked whether "route to the owning skill" applies even to receipt-sized
+   work (internal-20261127T194143Z, finding 6).
 
 - **Affects:** `virtual-agent-bootstrap` §5 (launch lines, if per-minion
   worktrees), `virtual-minion-bootstrap` (worktree verification),

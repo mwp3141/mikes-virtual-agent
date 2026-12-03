@@ -8,3 +8,6 @@ temp/
 
 # Obsidian UI state from opening the repo root as a vault - never committed (cs018)
 /.obsidian/
+
+# CS worktrees - one per CS branch, workstation-local, never committed (I-027 Q3/Q5)
+.worktrees/

@@ -225,13 +225,17 @@ script take effect at the merge. Skill changes take effect at the next session s
 - [ ] `Tools\user\skills\virtual-session-collector\SKILL.md`: the §2 Stages line
       (D7), the §3 full-path rule, and the repository slug (D8).
 - [ ] `.claude\skills\virtual-administrator\SKILL.md`: the §2 Stages check (D7). §6
-      becomes "on the receipt, launch or green-light the close minion" (D3). §2 step
-      0 gets a note that the master commits pending writes before a close go-ahead
-      or an admin-minion launch (D1).
+      becomes "on the receipt, launch or green-light the close minion" (D3), with the
+      master committing its pending writes first. The same pending-writes rule for
+      admin-minion launches goes in `virtual-agent-bootstrap` §5 (D1).
 - [ ] `Tools\user\skills\finishing-a-development-branch\SKILL.md`: the Option 1
       framework worktree form (D6).
+- [ ] `Tools\user\skills\writing-plans\SKILL.md`: the Context line, where the CS
+      worktree is standing, not optional (D4).
 - [ ] `Tools\scripts\sync-workstation.ps1`: In fast-forwards `main` only, and adds
       the stale-worktree report (D5). Update the header comments.
+- [ ] `Tools\scripts\test-sync-workstation.ps1`: a new fixture harness for In (D5,
+      open questions 2 and 3).
 - [ ] Deploy the user-level skills from this worktree (`deploy-user.ps1`) and
       confirm with `verify-skills.ps1` (stage 5).
 - [ ] After the merge, deploy again from the main checkout so the deployed copies

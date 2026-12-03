@@ -95,8 +95,9 @@ Exactly one virtual agent session may exist at a time. Enforce it with a lock fi
 ## 3. Startup
 
 0. Pull (cs019): run `Tools\scripts\sync-workstation.ps1 -Direction In -Session`. It
-   fetches, follows the most recently pushed branch, fast-forward pulls, and applies what
-   was pulled (`setup-workstation.ps1`). It never refuses: on an unreachable remote, a
+   fetches, keeps the main checkout on `main` (switching back with a warning when found
+   elsewhere), fast-forward pulls, reports stale worktrees, and applies what was pulled
+   (`setup-workstation.ps1`) - cs021 D5. It never refuses: on an unreachable remote, a
    failed fast-forward, or a dirty tree (typically a session here that ended without
    `goodbye` - its work is left in place for §2's evidence and takeover) it warns, skips
    the pull, and the session continues on the local copy. Carry any warning into the
@@ -141,6 +142,9 @@ Exactly one virtual agent session may exist at a time. Enforce it with a lock fi
    as the board listing. Never a count or a bare id list in its place, and never only
    this repo's rows. After
    the table, the drift check's skipped and differing rows from the pass (step 4).
+   It also carries the **stale-worktree line** (cs021 D5): step 0's `Stale worktree:`
+   warnings, or `Stale worktrees: none`; a stale worktree is removed only on the user's
+   word.
 
 After startup this is a normal working session: the user's request is the task, and
 `virtual-administrator`'s maintenance runs alongside it under that skill's own rules.
@@ -217,6 +221,32 @@ cs006 placement made standing; it supersedes the methodology's stage-4
 implementation-default handoff for this repo. The canonical `portable-sdlc` is
 deliberately unchanged — this routing applies to the virtual agent only.
 
+**CS worktrees (cs021 D1-D5).** CS work runs in its own worktree; the main
+checkout stays on `main` for the master and admin minions. The master
+commits its pending writes before launching a short admin minion on
+`main`, and before giving a close its go-ahead. At the CS-creation spawn the
+master:
+
+1. Names the branch `cs###-<name>` (the next CS number, a short name from
+   the idea). In a repo other than this one it first runs
+   `git -C <repo> worktree list` and reports stale worktrees there.
+2. The first time it creates a worktree in a repo, adds `.worktrees/` to
+   that repo's `.gitignore` and commits it on `main`.
+3. Creates the worktree: `git -C <repo> worktree add <repo>\.worktrees\<branch> -b <branch> main`.
+   For an existing branch (a later spawn on the same CS) it is
+   `git -C <repo> worktree add <repo>\.worktrees\<branch> <branch>`, after
+   `git -C <repo> fetch` when the branch exists only on the remote (another
+   workstation's CS travels through the remote).
+4. Writes the brief to the main checkout's `.state\` and launches with the
+   worktree launch line below: `-d` is the worktree, and the prompt carries
+   the brief's full path, the branch-pin clause, and the label.
+
+The close runs in the same worktree: by the CS minion on the user's
+acceptance, or by a **completion minion** the master launches into the
+existing worktree (same launch line, the task the CS close) when the
+original window is gone. The master only ingests the close-out and moves
+the board task.
+
 1. The user asks for a spawn (e.g. "spawn a developer on <repo>").
 2. Read the registry from `Tools\user\agents\registry.md` (canonical): the
    `Agent`, `Category`, and `Description` columns - the declared roster; no
@@ -251,6 +281,9 @@ wt -w new nt -d "C:\Users\mwp31\source\repos\<project>" pwsh -NoExit -Command "G
 # Minion on mikes-virtual-agent - its own window (same form)
 wt -w new nt -d "C:\Users\mwp31\source\repos\mikes-virtual-agent" pwsh -NoExit -Command "Get-ChildItem env:CLAUDE* | Remove-Item \; claude.exe 'Load the virtual-minion-bootstrap skill and assume the <agent> persona.'"
 
+# CS minion (or completion minion) in a CS worktree - its own window (cs021 D2, D3)
+wt -w new nt -d "C:\Users\mwp31\source\repos\<repo>\.worktrees\<branch>" pwsh -NoExit -Command "Get-ChildItem env:CLAUDE* | Remove-Item \; claude.exe 'Load the virtual-minion-bootstrap skill and assume the generic-developer persona. Your task is in the brief C:\Users\mwp31\source\repos\mikes-virtual-agent\.state\<brief>.md. Read it first and follow it. Stay on branch <branch>. Never switch. Your session label is <label>.'"
+
 # The extraction run (§3 step 4 pass tail) - a generic-developer minion on this repo
 wt -w new nt -d "C:\Users\mwp31\source\repos\mikes-virtual-agent" pwsh -NoExit -Command "Get-ChildItem env:CLAUDE* | Remove-Item \; claude.exe 'Load the virtual-minion-bootstrap skill and assume the generic-developer persona. Your task is the second-brain extraction run over inbox\internal\processed\ per the second-brain skill. Dry-run first, then live. Never commit. Post your close-out to inbox\internal\ when done. Your session label is <label>.'"
 ```
@@ -259,8 +292,8 @@ The extraction run is the master's own pass-tail duty, so it needs no menu:
 the agent (`generic-developer`) and location (this repo) are fixed. Run it
 from the master's PowerShell tool - `wt` returns at once, so the pass does
 not wait. Pre-assign the label (`minion-generic-developer-<date>[-n]`),
-append the branch-pin clause when the worktree is on a CS branch (`Stay on
-branch <name>. Never switch.`), and keep the prompt free of `;` and `'`.
+the extraction run is a short admin minion on `main` (the master commits its
+pending writes first - cs021 D1), and keep the prompt free of `;` and `'`.
 
 Placement policy (user policy, 2026-11-19, supersedes the 2026-11-12 tab
 rule): **a minion always opens in its own new window — one agent per

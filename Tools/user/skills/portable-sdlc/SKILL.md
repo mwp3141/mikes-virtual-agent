@@ -69,6 +69,23 @@ Stages 3 and 5 carry their substance by delegation: stage 3's is the
 stage 5's is the `finishing-a-development-branch` skill plus the acceptance
 hold below (2026-11-24).
 
+**Owning skills are always loaded (cs021 D6).** Every stage of a CS
+loads its owning skill — `writing-plans`, `executing-plans` or
+`subagent-driven-development`, `finishing-a-development-branch`,
+`verification-before-completion` — even for a small CS. Slack lives in the
+skills themselves (a short plan for small, fully known edits), never in a
+skip. A CS minion's close-out names the skill loaded at each stage it ran
+(the **Stages** line, `virtual-session-collector`).
+
+**Each CS runs in its own worktree (cs021 D1, D4).** CS work runs on its own
+branch in its own git worktree (`<repo>\.worktrees\<branch>`, git-ignored);
+the repo's main checkout stays on `main`. The close merges the branch into
+`main` with `--no-ff` from the main checkout, then removes the worktree and
+deletes the branch locally and on the remote. The framework skills hold the
+mechanics (`virtual-agent-bootstrap` §5 creates the worktree at spawn,
+`virtual-minion-bootstrap` verifies it, `finishing-a-development-branch`
+merges and cleans up).
+
 ## The stage cross-reference map
 
 | Stage | Owning skill(s) | Serving skills (role) |
@@ -76,8 +93,8 @@ hold below (2026-11-24).
 | 1 — Capture | the ideas doc (format: `portable-docs`) | `board-manager` (board intake and task lifecycle); the intake reports are also what the `second-brain` extractor consumes (out-of-band, cs006 D5) |
 | 2 — Design | `brainstorming` (facilitate); `grill-me` (iterate the CS to Final) | `multi-agent-brainstorming` (optional formal review for high-stakes/cross-repo designs, user opt-in); the CS structure itself is `portable-docs` |
 | 3 — Plan | `writing-plans` (the writing discipline) | the plan document standard lives in `portable-docs` |
-| 4 — Execute | `test-driven-development`; `subagent-driven-development` or `executing-plans` (the two dispatch shapes); `verification-before-completion` (throughout) | `requesting-code-review` / `receiving-code-review` (the two-stage review's code-quality leg); `systematic-debugging` (the bug discipline inside execution); `using-git-worktrees` (optional isolation mechanics, invoked only when isolation is actually needed) |
-| 5 — Finish | `finishing-a-development-branch` | — |
+| 4 — Execute | `test-driven-development`; `subagent-driven-development` or `executing-plans` (the two dispatch shapes); `verification-before-completion` (throughout) | `requesting-code-review` / `receiving-code-review` (the two-stage review's code-quality leg); `systematic-debugging` (the bug discipline inside execution); `using-git-worktrees` (the per-CS worktree mechanics, cs021 D1) |
+| 5 — Finish | `finishing-a-development-branch` (also runs the close's last step: the `--no-ff` merge and the worktree and branch cleanup, cs021 D3) | — |
 | 6 — Close | this skill's merge procedure | `board-manager` (the board disposition of the work); the close writes the traceability line to the activity log (cs006 D11) |
 
 **Stage tracking (cs020)** serves every stage in the framework's owned
@@ -401,10 +418,13 @@ idea, CS, and grill):
 
 **Gate — the acceptance receipt.** Close executes only when the CS's
 acceptance criteria are met: the user's receipt, given in-session or
-reported later and ingested through the master's pass. When stage 5 ended
-in the acceptance hold, the originating minion's window is typically gone —
-the **master's admin pass executes this procedure on the receipt** (the
-close is decision-driven admin work, not implementation).
+reported later and ingested through the master's pass. The close runs on
+the CS branch in its worktree, done by the CS minion — or, when stage 5
+ended in the acceptance hold and the originating window is gone, by a
+**completion minion** the master launches into the same worktree on the
+receipt (cs021 D3). The master ingests the close-out and moves the board
+task; it commits its own pending writes before it gives the go-ahead to
+close.
 
 **Bugs found during the acceptance window ride the open CS:** a bug-fix
 section appended and implemented in place, the grill context still alive —
@@ -433,6 +453,11 @@ for the accepted state, not the implemented state.
    and branch), timing (merge/close date), disposition ("moved to
    Docs\history\; text also in git history"). The ideas doc's Done callout
    keeps naming the CS and merge date as the durable human-readable pointer.
+6. **Merge and clean up (cs021 D3)** — the last step, per
+   `finishing-a-development-branch` Option 1's worktree form: from the main
+   checkout, `git merge --no-ff <branch>` and push `main`; remove the
+   worktree; delete the branch locally and on the remote. Report the merge
+   commit in the close-out.
 
 The CS should carry a **Docs (at merge)** checklist naming the specific
 sections each current-state doc needs changed. Merging is then just working

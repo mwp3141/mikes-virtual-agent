@@ -1,6 +1,6 @@
 # cs021 — CS worktrees and required owning skills
 
-> **Status:** Final — branch `cs021-worktrees-and-owning-skills` (worktree
+> **Status:** Final — accepted to proceed 2026-12-03 — branch `cs021-worktrees-and-owning-skills` (worktree
 > `.worktrees\cs021-worktrees-and-owning-skills`; the first CS worked in a worktree,
 > with the mechanics applied by hand)
 
@@ -10,7 +10,7 @@ Items 2 and 3 were fixed ad hoc under the urgent-or-broken clause (grill Q1;
 
 **Sources:** I-027 (numbered on the user's request 2026-12-03). No board task.
 
-**Plan:** to be spawned at Final, after the user accepts to proceed.
+**Plan:** [cs021-worktrees-and-owning-skills-plan.md](cs021-worktrees-and-owning-skills-plan.md)
 
 ## Overview
 

@@ -245,7 +245,9 @@ script take effect at the merge. Skill changes take effect at the next session s
 
 - [ ] `Docs\virtual-agent-design.md`: amend D2 (Isolation), where worktrees become
       standing per-CS mechanics and are no longer optional. Amend D3 (finish and
-      close), where the minion runs the close and the `--no-ff` merge. Add a D30 row
+      close), where the minion runs the close and the `--no-ff` merge. Add a bracketed
+      superseded-by-D30 note to D24's "executed by the master's admin pass" clause.
+      Add a D30 row
       for cs021.
 - [ ] `Docs\virtual-agent-guide.md`: the `pullagent` row (line ~484), which no longer
       switches to the most recently pushed branch. Add a short worktree note wherever

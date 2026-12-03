@@ -1,6 +1,6 @@
 # cs021 — CS worktrees and required owning skills
 
-> **Status:** Draft — branch `cs021-worktrees-and-owning-skills` (worktree
+> **Status:** Final — branch `cs021-worktrees-and-owning-skills` (worktree
 > `.worktrees\cs021-worktrees-and-owning-skills`; the first CS worked in a worktree,
 > with the mechanics applied by hand)
 
@@ -76,6 +76,8 @@ one. User: "ok, (c) worktree".
 At the CS-creation spawn (`virtual-agent-bootstrap` §5 standing routing), the master:
 
 1. Names the branch `cs###-<name>`: the next CS number and a short name from the idea.
+   In a repo other than this one, it first runs `git worktree list` and reports
+   any stale worktrees there (D5).
 2. Runs `git -C <repo> worktree add <repo>\.worktrees\<branch> -b <branch> main`. On
    a later spawn for a branch that already exists, it runs
    `git worktree add <path> <branch>` instead. If the branch exists only on the
@@ -139,15 +141,21 @@ User: "i agree".
 - `sync-workstation.ps1 -Direction In` stops following the most recently pushed
   branch (lines 75-80). That behavior would move the main checkout onto a CS branch,
   and `git switch` fails on a branch that is already checked out in a worktree.
-  -Direction In now fast-forwards `main` only. Open question 2 covers a main checkout
-  found on another branch.
+  -Direction In now fast-forwards `main` only. When it finds the main checkout on
+  another branch (the tree is already known to be clean), it warns
+  (`Main checkout was on <branch> - switching to main`), runs `git switch main`, then
+  fast-forwards. A failed switch follows the script's never-refuse rule: warn and
+  continue on the local copy (open question 2, resolved).
 - **CS branches travel through the remote.** The CS minion pushes its branch at
   session end. On another workstation, the master runs `git worktree add` on the
   existing remote branch at the next spawn on that CS (D2 step 2).
 - **Stale worktrees.** At startup the master reports stale worktrees: those whose
   branch is merged into `main`, or deleted. It cleans them up only on the user's
-  word. The report comes from the sync script (open question 3) and appears as a
-  line in the `virtual-agent-bootstrap` §3 startup report.
+  word. For this repo, `sync-workstation.ps1 -Direction In` produces the report after
+  the fast-forward, and it appears as a line in the `virtual-agent-bootstrap` §3
+  startup report. For other owned repos, the master checks `git worktree list` at its
+  next spawn there (D2), before it adds a worktree. `survey-open-work.ps1` is
+  unchanged (open question 3, resolved).
 
 User: "i agree".
 
@@ -194,13 +202,16 @@ minion in a worktree follows these rules:
 
 This rule goes in `virtual-minion-bootstrap` §1. The `virtual-session-collector`
 posting path is always the full path. The collector's `<project-slug>` names the
-repository, not the worktree folder (open question 1). User: "i agree".
+repository, taken from the main checkout's folder (the parent of
+`git rev-parse --git-common-dir`), never the worktree folder (open question 1,
+resolved). User: "i agree".
 
 ## Implementation
 
-Canonical copies are edited in this worktree. They are deployed byte-copied and
-SHA256-verified (`Tools\scripts\deploy-user.ps1`) after the merge, from the main
-checkout. Skill changes take effect at the next session start.
+Canonical copies are edited in this worktree. The user-level skills (`Tools\user\`)
+are deployed byte-copied and verified from this worktree at stage 5, as the
+Acceptance section describes. The repo-local skills (`.claude\skills\`) and the sync
+script take effect at the merge. Skill changes take effect at the next session start.
 
 - [ ] `Tools\user\skills\portable-sdlc\SKILL.md`: the worktree method (D1, D4). The
       close-run-by-minion rule in stage 6 (D3). The owning-skill rule (D6). The
@@ -221,8 +232,10 @@ checkout. Skill changes take effect at the next session start.
       framework worktree form (D6).
 - [ ] `Tools\scripts\sync-workstation.ps1`: In fast-forwards `main` only, and adds
       the stale-worktree report (D5). Update the header comments.
-- [ ] Deploy the user-level skills (`deploy-user.ps1`) and confirm with
-      `verify-skills.ps1`.
+- [ ] Deploy the user-level skills from this worktree (`deploy-user.ps1`) and
+      confirm with `verify-skills.ps1` (stage 5).
+- [ ] After the merge, deploy again from the main checkout so the deployed copies
+      trace to `main`.
 
 ### Docs (at merge)
 
@@ -258,22 +271,53 @@ None.
 
 ## Acceptance
 
-To be settled at the grill (open question 4).
+Acceptance is split: part of it lives with the user, and the master-side pieces can
+only run live after the merge.
+
+- **Who tests:**
+  - **The minion, at stage 5:** the Validation list. That includes testing
+    `sync-workstation.ps1` against a scratch clone and deploying the user-level
+    skills (`deploy-user.ps1`, `verify-skills.ps1`).
+  - **The user:** the receipt.
+- **Why not a fresh-session test before the merge:** `deploy-user.ps1` deploys only
+  `Tools\user\`. The master reads `virtual-agent-bootstrap`, `virtual-administrator`
+  (`.claude\skills\`) and `sync-workstation.ps1` from the main checkout, which stays
+  on `main`. A fresh master session before the merge therefore sees only the
+  minion-side changes.
+- **Why not a test master session from this worktree:** it would claim the lock and
+  write `.state\` inside the worktree, which D8 forbids.
+- **Stage 5 hold:** the CS is `Delivered — awaiting user acceptance`. The branch and
+  the worktree stay open.
+- **Receipt:** the user's word on the delivered summary and the minion's test
+  evidence.
+- **Stage 6:** this CS's close is the live test of D3. The minion merges `--no-ff`
+  from the main checkout, removes the worktree, deletes the branch locally and on the
+  remote, and reports the merge commit.
+- **After the merge:** the first master session is the live check of the master-side
+  pieces:
+  - the pull stays on `main`;
+  - the stale-worktree line appears and is empty;
+  - the close-out's Stages line is checked at ingestion.
+
+  A fault found there is fixed ad hoc under the urgent-or-broken clause.
+
+User, 2026-12-03: "agree, deploy at stage 5", then "agree, revised acceptance".
 
 ## Open questions
 
-1. **Collector slug from a worktree.** `virtual-session-collector` §3 builds
-   `<project-slug>` from the current folder name. In a worktree that name is the
-   branch name. Recommendation: the slug names the repository, taken from the main
-   checkout folder (the parent of `git rev-parse --git-common-dir`).
-2. **Main checkout found off `main`.** What should `-Direction In` do when the main
-   checkout is on another branch? (The tree is already known to be clean.)
-   Recommendation: warn, `git switch main`, then fast-forward.
-3. **Stale-worktree report: where, and for which repos?** Q6 places it at startup.
-   Recommendation: `sync-workstation.ps1 -Direction In` reports this repo's stale
-   worktrees. The startup report carries them. Other owned repos are checked at the
-   master's next spawn on each repo, which avoids widening the sync script to clones
-   it does not manage.
-4. **Acceptance.** Who verifies, and what receipt closes this CS? Recommendation:
-   the minion's Validation list, then the user's word on the delivered skills. This
-   CS's own close then runs D3 live.
+1. ~~**Collector slug from a worktree.**~~ Resolved (user, 2026-12-03: "agree,
+   use the repository name"): `<project-slug>` names the repository, taken from
+   the main checkout's folder (the parent of `git rev-parse --git-common-dir`),
+   never the worktree folder. Folded into D8.
+2. ~~**Main checkout found off `main`.**~~ Resolved (user, 2026-12-03: "agree,
+   warn and switch to main"): `-Direction In` warns
+   (`Main checkout was on <branch> - switching to main`), runs `git switch main`,
+   then fast-forwards. A failed switch follows the never-refuse rule: warn and
+   continue on the local copy (with `-Session`). Folded into D5.
+3. ~~**Stale-worktree report: where, and for which repos?**~~ Resolved (user,
+   2026-12-03: "agree, (a) this repo only"): `sync-workstation.ps1 -Direction In`
+   reports this repo's stale worktrees, and the startup report carries them. Other
+   owned repos are checked (`git worktree list`) at the master's next spawn in that
+   repo. `survey-open-work.ps1` is unchanged. Folded into D2 and D5.
+4. ~~**Acceptance.**~~ Resolved (user, 2026-12-03: "agree, deploy at stage 5",
+   then "agree, revised acceptance"): see the Acceptance section.

@@ -53,7 +53,7 @@ one owning skill; route to it, and nothing more:
 | 3 Plan | `writing-plans` — spawns the plan doc at CS Final, referenced from the CS |
 | 4 Execute | `test-driven-development`; `subagent-driven-development` (dispatch-per-task with two-stage review: spec compliance, then code quality) or `executing-plans` (batched with checkpoints); `verification-before-completion` discipline throughout |
 | 5 Finish | `finishing-a-development-branch` — verification and the merge/PR/cleanup options |
-| 6 Close | the CS merge — fold decisions into current-state docs, mark the idea Done, delete the CS and plan with the traceability line in the activity log (cs006 D11) |
+| 6 Close | the CS merge — fold decisions into current-state docs, mark the idea Done, move the CS and plan to `Docs\history\` with the archive index regenerated and the traceability line in the activity log (cs016 D5) |
 
 External asks (unowned repos and teams) go through the CS's External
 dependencies group to a standalone change request (`cr###x-<branch>.md`);

@@ -23,10 +23,11 @@ Assume they are a skilled developer, but know almost nothing about our toolset o
 **Save plans to:** `Docs\cs###-<branch>-plan.md` - the CS-correlated
 name (parent-CS number + branch; one CS, one plan), beside the CS in
 `Docs\`. The plan is spawned at CS Final, referenced from the CS both ways,
-and is deleted beside the CS at close - git history retains the text and
-the close records the traceability line (cs006 D11) - managed together
-with the CS. CS, CR, and plan share the same folder locations at every
-status: active in `Docs\`, deleted at close.
+and moves beside the CS to `Docs\history\` at close - the archive index is
+regenerated, git history retains every version, and the close records the
+traceability line (cs016 D5, amending cs006 D11) - managed together with
+the CS. CS, CR, and plan share the same folder locations at every status:
+active in `Docs\`, `Docs\history\` once closed.
 
 The plan document standard of record lives in `portable-docs` (the
 cs###-<branch>-plan.md section); this skill owns the writing discipline.

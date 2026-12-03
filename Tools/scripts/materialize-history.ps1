@@ -21,9 +21,13 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
-$historyDir = Join-Path $RepoRoot 'Docs/history'
+# The docs folder as the repo spells it (Docs\ or docs\).
+$docsName = @(Get-ChildItem -LiteralPath $RepoRoot -Directory |
+    Where-Object { $_.Name -ieq 'docs' } | Select-Object -First 1 -ExpandProperty Name)
+$docsName = if ($docsName) { $docsName[0] } else { 'Docs' }
+$historyDir = Join-Path $RepoRoot "$docsName/history"
 New-Item -ItemType Directory -Force -Path $historyDir | Out-Null
-$pathSpecs = @('Docs/cs*.md', 'Docs/cr*x*.md')
+$pathSpecs = @(':(icase)docs/cs*.md', ':(icase)docs/cr*x*.md')
 
 if (-not $IndexOnly) {
     $delCommits = & git -C $RepoRoot log --all --diff-filter=D --format=%H -- @pathSpecs
@@ -41,11 +45,24 @@ if (-not $IndexOnly) {
     }
 }
 
-# The index README: regenerated wholesale from the folder's contents.
+# The index README: regenerated from the folder's contents.
 $readme = Join-Path $historyDir 'README.md'
-$files = Get-ChildItem -LiteralPath $historyDir -File -Filter '*.md' |
+$files = @(Get-ChildItem -LiteralPath $historyDir -File -Filter '*.md' |
     Where-Object Name -ne 'README.md' |
-    Sort-Object Name
+    Sort-Object Name)
+
+# Rows already in the index are the record: their title and Departed date are
+# kept as written. Recomputing them is not stable - history from before a
+# repo migration is gone from git, and a file-time fallback moves with every
+# checkout or clone.
+$existing = @{}
+if (Test-Path -LiteralPath $readme) {
+    foreach ($row in Get-Content -LiteralPath $readme -Encoding utf8) {
+        if ($row -match '^\| \[([^\]]+)\]\([^)]+\) \| (.*) \| (\d{4}-\d{2}-\d{2}) \|$') {
+            $existing[$Matches[1]] = @{ Title = $Matches[2]; Departed = $Matches[3] }
+        }
+    }
+}
 $lines = [System.Collections.Generic.List[string]]::new()
 $lines.Add('# Docs\history\ - the closed-change archive')
 $lines.Add('')
@@ -58,12 +75,22 @@ $lines.Add('')
 $lines.Add('| File | Title | Departed |')
 $lines.Add('|---|---|---|')
 foreach ($f in $files) {
-    $title = (Select-String -LiteralPath $f.FullName -Pattern '^# ' |
-        Select-Object -First 1).Line -replace '^#\s*', ''
-    # The departure date: the last commit that touched the file's Docs\ path
-    # (the close-time move or the historical deletion). Fallback: LastWriteTime.
-    $departed = & git -C $RepoRoot log --all --format=%ad --date=short -1 -- "Docs/$($f.Name)"
-    if (-not $departed) { $departed = $f.LastWriteTime.ToString('yyyy-MM-dd') }
+    if ($existing.ContainsKey($f.Name)) {
+        $title = $existing[$f.Name].Title
+        $departed = $existing[$f.Name].Departed
+    } else {
+        $heading = Select-String -LiteralPath $f.FullName -Pattern '^# ' | Select-Object -First 1
+        $title = if ($heading) { $heading.Line -replace '^#\s*', '' } else { $f.BaseName }
+        # The departure date, first found of: the last commit that touched the
+        # file's docs path (case-insensitive - repos use Docs\ or docs\); the
+        # commit that added it to the archive; today (a close-time move not yet
+        # committed). Once written, the row above keeps it.
+        $departed = & git -C $RepoRoot log --all --format=%ad --date=short -1 -- ":(icase)docs/$($f.Name)"
+        if (-not $departed) {
+            $departed = & git -C $RepoRoot log --all --format=%ad --date=short --diff-filter=A -1 -- ":(icase)docs/history/$($f.Name)"
+        }
+        if (-not $departed) { $departed = (Get-Date).ToString('yyyy-MM-dd') }
+    }
     $lines.Add("| [$($f.Name)]($($f.Name)) | $title | $departed |")
 }
 if ($files.Count -eq 0) {

@@ -210,8 +210,10 @@ Stage 6 of `portable-sdlc` assigns the close's execution to the master's
 admin pass: when a CS's acceptance receipt arrives — given in-session or
 reported later and ingested through this pass (§2) — this pass executes the
 CS's close procedure: fold the design into the current-state docs, mark the
-addressed ideas Done, delete the CS and plan, and write the traceability
-line (§3). The close is decision-driven admin work, not implementation.
+addressed ideas Done, move the CS and plan to `Docs\history\` and regenerate
+the archive index (`Tools\scripts\materialize-history.ps1 -IndexOnly`;
+`portable-sdlc` stage 6 step 5, cs016 D5), and write the traceability line
+(§3). The close is decision-driven admin work, not implementation.
 
 The attention list (§5) carries both acceptance surfaces: a CS sitting at
 **Final — awaiting your acceptance to proceed** (the stage-3 gate) and a

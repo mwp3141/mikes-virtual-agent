@@ -63,6 +63,11 @@ Sections (omit any with nothing to report):
   The master applies these lines at ingestion; never omit an item.
   Bucket lines and Candidates get no Tracked work line (cs020 D12); an item pulled
   out of the bucket gets one as the `I-###` it becomes.
+- **Stages** (cs021 D7) — a CS minion's close-out names the owning skill
+  loaded at each `portable-sdlc` stage the session ran, one line:
+  `Stages: 2 grill-me · 3 writing-plans · 4 executing-plans+verification-before-completion · 5 finishing-a-development-branch · 6 finishing-a-development-branch`
+  (stage number, then the skills joined with `+`; stages separated by ` · `;
+  only the stages run). The master checks it at ingestion.
 - **Follow-ups** — work the user agreed to, or that clearly remains.
 - **Open questions** — anything needing a later decision.
 
@@ -75,6 +80,9 @@ Post one file per hand-off to:
 ```
 C:\Users\mwp31\source\repos\mikes-virtual-agent\inbox\internal\
 ```
+
+Always post by this full path — from a worktree too, and from inside
+`mikes-virtual-agent` itself — never a relative `inbox\` path (cs021 D8).
 
 `internal` is the one **producer lane** of the inbox: everything a framework
 contract posts lands there, and the header explains exactly what it is (cs010).
@@ -92,8 +100,10 @@ internal-YYYYMMDDTHHMMSSZ-<project-slug>[-<short-session-ref>].md
 - Timestamp is UTC in basic ISO 8601 without colons (`20261030T141500Z`) — the
   filename-safe encoding of the `captured` value, because `:` is illegal in Windows file
   names.
-- `<project-slug>` is the current working folder name, lowercased, with spaces and
-  underscores replaced by hyphens.
+- `<project-slug>` is the repository's folder name, lowercased, with spaces and
+  underscores replaced by hyphens. In a worktree that is the main checkout's
+  folder — the parent of `git rev-parse --git-common-dir` — never the worktree
+  folder, which carries the branch name (cs021 D8).
 - The short session reference is optional; the full session identifier belongs in the
   frontmatter.
 - Example: `internal-20261030T141500Z-aprimo-tools.md`

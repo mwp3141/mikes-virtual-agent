@@ -80,6 +80,13 @@ are internal posts — session summaries and analysis artifacts — posted with
    Several lines for one item resolve by the highest stage, not by arrival order. A
    repo not in the registry is reported, never added - the registry changes only on
    the user's word.
+
+   **Stages check (cs021 D7):** for a CS minion's close-out, compare its
+   **Stages** line against the stages its Tracked work lines and summary say
+   it covered. A stage run without its owning skill (`portable-sdlc`), or a
+   missing Stages line, gets an activity-log line and a dated note on the
+   CS's board task — never an attention-list item (agent hygiene, not the
+   user's to clear).
 6. **Drift check (cs020 D7):** after ingestion, run
    `& .\Tools\scripts\survey-open-work.ps1 | Format-Table -AutoSize` in-process (a
    `pwsh -File` child returns text, not row objects) and read only its table. Carry skipped rows (repo and reason) and rows with
@@ -204,16 +211,21 @@ it as the day progresses; keep it true at all times.
   Delivered, awaiting your acceptance`.
 - Every refresh is logged in the activity log (§3).
 
-## 6. Execute the CS close on the acceptance receipt
+## 6. Launch the CS close on the acceptance receipt
 
-Stage 6 of `portable-sdlc` assigns the close's execution to the master's
-admin pass: when a CS's acceptance receipt arrives — given in-session or
-reported later and ingested through this pass (§2) — this pass executes the
-CS's close procedure: fold the design into the current-state docs, mark the
-addressed ideas Done, move the CS and plan to `Docs\history\` and regenerate
-the archive index (`Tools\scripts\materialize-history.ps1 -IndexOnly`;
-`portable-sdlc` stage 6 step 5, cs016 D5), and write the traceability line
-(§3). The close is decision-driven admin work, not implementation.
+The CS close runs in the CS's worktree, executed by a minion, not by this
+pass (cs021 D3). When a CS's acceptance receipt arrives — given in-session
+or ingested through this pass (§2) — the master commits its pending writes,
+then gives the CS minion the go-ahead if its window is open, or launches a
+**completion minion** into the existing worktree (`virtual-agent-bootstrap`
+§5) to run the close: fold the design into the current-state docs, mark
+the addressed ideas Done, move the CS and plan to `Docs\history\` and
+regenerate the archive index (`Tools\scripts\materialize-history.ps1
+-IndexOnly`; `portable-sdlc` stage 6 step 5, cs016 D5), merge `--no-ff`
+from the main checkout, remove the worktree, and delete the branch locally
+and on the remote. This pass ingests the close-out (the merge commit, the
+Tracked work lines), writes the traceability line (§3), and moves the
+board task.
 
 The attention list (§5) carries both acceptance surfaces: a CS sitting at
 **Final — awaiting your acceptance to proceed** (the stage-3 gate) and a

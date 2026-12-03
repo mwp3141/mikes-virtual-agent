@@ -1,5 +1,25 @@
 # Activity log
 
+## 2026-12-03
+- Spawned minion-generic-developer-2026-12-03-2 (generic-developer) on mikes-virtual-agent in its own window on your word (grill Q1), brief .state\i027-fixes-brief.md: I-027 items 2 (materialize-history -IndexOnly) and 3 (virtual-administrator §6 delete wording) fixed ad hoc; launch line with the environment clear; recent-workspaces entry updated
+- Grill Q1 on I-027 (source: user, "fine, do what you recommend"): items 2 and 3 split out as ad hoc fixes under the urgent-or-broken clause; the CS covers items 1 (shared worktree) and 4 (owning skills) only; I-027 record updated
+- Captured I-027 in Docs\virtual-agent-ideas.md on your request: portable-sdlc first-test frictions (shared worktree, materialize-history -IndexOnly, virtual-administrator §6 delete wording, owning skills skipped); Open work row added, registry Last confirmed stamped (user)
+- Refreshed Docs\attention-list.md: cleared the portable-sdlc first-test findings Decide item (now I-027)
+- Decision recorded (source: user): branch-pinned CS naming friction (cs017 finding 1, internal-20261127T194143Z) dropped - one branch per CS from now on, no long-lived overlapping branches; the earlier hesitation was cross-repo, cross-server impact, which the agent architecture now handles
+- Refreshed Docs\attention-list.md: portable-sdlc first-test findings narrowed from five to four (branch-pinned CS naming dropped)
+- Decision recorded (source: user): Followers close disposition - at stage 6, each Followers entry in a closed CS maps to a bucket item in the ideas doc carrying the CS number and a summary description (not an open numbered idea). Reverses the agent's ad hoc choice in Docs\virtual-agent-ideas.md (bucket line 2026-11-29 Grill deferrals to Followers); portable-sdlc stage 6 step 3 still says mint as open ideas - change pending
+- Refreshed Docs\attention-list.md: cleared the Followers close disposition Decide item (decided)
+- Ingested inbox\internal\internal-20261203T230759Z-mikes-virtual-agent-second-brain-extraction-28.md (extraction -12-03-1): 2 records converted, backlog zero; home-lab-tools still kind folder; no board item
+- Committed vault updates from extraction -12-03-1 as `196ea0a` (D14)
+- Refreshed Docs\attention-list.md: removed three Act items on your word - finish the client side after cs001 (client migrations move to home-lab-tools), set up the other two workstations, and confirm the stray kreature minion window (you confirmed it is closed)
+- Recorded your direction: home-lab-tools will be used for client migrations (not registered as an owned repo; that still needs your word)
+- Pass tail: spawned extraction minion minion-generic-developer-2026-12-03-1 on mikes-virtual-agent in its own window (2 reports moved to processed this pass), launch line with the environment clear; recent-workspaces entry updated
+- Refreshed Docs\attention-list.md: no change in items (timestamp only)
+- Drift check (`survey-open-work.ps1`, in-process): kreature and hogwarts stage-1 none/none, Differs False; mikes-virtual-agent skipped (dirty tree, this pass's writes)
+- Startup (session 88b2cfa1, host MIKES-WIN11): In -Session pull GREEN (already up to date at df513a8, setup redeployed the framework), no lock on disk, lock claimed and pushed as `6548ee3`
+- Ingested inbox\internal\internal-20261201T235900Z-mikes-virtual-agent-second-brain-extraction-27.md (extraction -12-01-4): 4 records converted, home-lab-tools workspace note created as kind folder (not cloned on this host, self-heals once cloned), backlog zero; vault already committed (no brain changes pending); no board item
+- Ingested inbox\internal\internal-20261202T001700Z-mikes-virtual-agent-master-next-gen-deleted.md (previous master, label virtual-agent-master-2026-12-01-2): next-gen deleted in kreature and hogwarts, no Tracked work lines; no board change
+
 ## 2026-12-01
 - Close-out (the user's `goodbye`): pending writes confirmed. Session report posted inbox\internal\internal-20261202T001700Z-mikes-virtual-agent-master-next-gen-deleted.md (label virtual-agent-master-2026-12-01-2). Extraction -12-01-4 close-out left for the next pass. Session lock cleared. Depart push via `Out -Session`
 - Refreshed Docs\attention-list.md: cleared the next-gen Decide item (resolved)

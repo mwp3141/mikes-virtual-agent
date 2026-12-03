@@ -5,7 +5,7 @@ project: mikes-virtual-agent
 session: f7cc4e2c-02a4-41ec-a86a-df2789145340
 captured: 2026-12-02T00:17:00.000Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # Master session: startup pass, next-gen deleted in kreature and hogwarts

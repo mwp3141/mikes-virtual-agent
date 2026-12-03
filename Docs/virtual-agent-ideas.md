@@ -140,6 +140,41 @@ execution contract (the run's delivery and self-termination), and
 `virtual-session-collector` (the close-out contract gains the checklist
 audit).
 
+## I-027 — portable-sdlc first-test frictions: shared worktree, archive index, close wording, owning skills
+
+**Open** — numbered on the user's request 2026-12-03 (master session
+88b2cfa1). It bundles the portable-sdlc first-test findings the attention
+list carried as a Decide item since 2026-11-27 (cs017 test report
+internal-20261127T194143Z, follow-up internal-20261129T004954Z). A fifth
+finding, branch-pinned CS naming, was dropped the same day on the user's
+word: one branch per CS from now on, no long-lived overlapping branches.
+
+**Split 2026-12-03 (grill Q1, user: "fine, do what you recommend"):** items
+2 and 3 are broken or wrong, not design, so they are fixed ad hoc under the
+urgent-or-broken clause (minion minion-generic-developer-2026-12-03-2, brief
+`.state\i027-fixes-brief.md`). The CS covers items 1 and 4 only.
+
+1. **Shared dirty worktree.** Minions launch into the repo's one worktree,
+   which can already hold other sessions' uncommitted changes, so "commit
+   only your files" takes care and judgment. Options: commit or stash before
+   launch, or give each minion its own git worktree on its CS branch. One
+   branch per CS makes per-minion worktrees the natural fit.
+2. **`materialize-history.ps1 -IndexOnly` is broken.** It rewrites every
+   Departed date, `$files.Count` throws under StrictMode on an empty or
+   single-file archive, and the case-sensitive `Docs/` pathspec misses
+   `docs/`.
+3. **`virtual-administrator` §6 says "delete".** The stage-6 close there
+   still says delete the CS and plan, but `portable-sdlc` moves them to
+   `Docs\history\` (cs016 D5).
+4. **Owning skills skipped for receipt-sized work.** Sessions do small,
+   bounded work inline without loading the skill that owns it, so that
+   skill's rules (logging, record formats, gates) are missed.
+
+- **Affects:** `virtual-agent-bootstrap` §5 (launch lines, if per-minion
+  worktrees), `virtual-minion-bootstrap` (worktree verification),
+  `Tools\scripts\materialize-history.ps1`, `virtual-administrator` §6, and
+  the rules or skill text that decides when an owning skill must load.
+
 ## Candidates
 
 *(Empty — candidates land here named and unnumbered, scratch-grade; a

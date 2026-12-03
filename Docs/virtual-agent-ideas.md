@@ -142,6 +142,8 @@ audit).
 
 ## I-027 — portable-sdlc first-test frictions: shared worktree, archive index, close wording, owning skills
 
+> **In progress:** [cs021](cs021-worktrees-and-owning-skills.md) (items 1 and 4)
+
 **Open** — numbered on the user's request 2026-12-03 (master session
 88b2cfa1). It bundles the portable-sdlc first-test findings the attention
 list carried as a Decide item since 2026-11-27 (cs017 test report

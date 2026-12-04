@@ -1,6 +1,8 @@
 # Activity log
 
 ## 2026-12-04
+- Moved T-001 (Find and delete the committed OPNsense config backup file) Up Next → Done on your word ("i told you it was done 2 hours ago"). The previous session should have moved it when you first said it. Your word on Done is final
+- Pass tail: spawned print-mode extraction minion on mikes-virtual-agent (main) in its own window, after committing pending writes (`de997fd`) - 5 processed reports unconverted; recent-workspaces entry updated. launch: minion-generic-developer-2026-12-04-4 801c149f-02d3-4a6f-846c-88ef6635d0f3 2026-12-04T01:25:51Z
 - Inbox pass (your request): committed the vault (brain\index.md from extraction -30 and the test run), then ingested 5 items:
   - internal-20261204T005239Z-mikes-virtual-agent-second-brain-extraction-30.md (minion-generic-developer-2026-12-04-2): 2 records converted, backlog zero
   - internal-20261204T011316Z-mikes-virtual-agent-cs022-final-hold.md: cs022 Final at stage 2, D3-D8 decided in the grill

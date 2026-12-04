@@ -1,6 +1,7 @@
 # Activity log
 
 ## 2026-12-04
+- home-lab-tools: applied the bucket line "Sync kit from master" ad hoc on your word ("just fix it ad hoc"): kit\agents, kit\skills and kit\rules mirrored from Tools\user (82 files), re-runnable kit\sync-from-master.ps1 added, bucket line cleared; commit `cda6c82`, pushed to origin/main
 - Registered home-lab-tools (prefix labtools, https://github.com/mwp3141/home-lab-tools) as an owned repo on your word ("well that's me"); cloned to C:\Users\mwp31\source\repos\home-lab-tools at `b1bbffc`. No open numbered ideas or CSs (one bucket line, untracked). Drift check: no differences
 - Startup (session b09320bd, MIKES-WIN11): `In -Session` pull GREEN, already up to date, `Stale worktrees: none`; no lock on disk; claimed and pushed `f0065ba`
 - Ingested internal-20261204T012614Z-mikes-virtual-agent-second-brain-extraction-31.md (minion-generic-developer-2026-12-04-4, the first print-mode extraction run): 5 session records converted, 4 workspaces and 3 repo notes updated, index regenerated, backlog zero; vault already committed by the depart sync. No board items

@@ -47,4 +47,6 @@ older history from git on demand).
 | [cs019-workstation-sync.md](cs019-workstation-sync.md) | cs019 — Session-bound workstation sync | 2026-11-30 |
 | [cs020-track-open-work-plan.md](cs020-track-open-work-plan.md) | cs020 plan — Track open ideas and change specs | 2026-11-30 |
 | [cs020-track-open-work.md](cs020-track-open-work.md) | cs020 — Track open ideas and change specs with their SDLC stage | 2026-11-30 |
+| [cs021-worktrees-and-owning-skills-plan.md](cs021-worktrees-and-owning-skills-plan.md) | cs021 Worktrees and Owning Skills Implementation Plan | 2026-12-03 |
+| [cs021-worktrees-and-owning-skills.md](cs021-worktrees-and-owning-skills.md) | cs021 — CS worktrees and required owning skills | 2026-12-03 |
 | [profile-change-log-ashleycode.md](profile-change-log-ashleycode.md) | OpenCode profile changes ledger (the AshleyCode era) | 2026-11-27 |

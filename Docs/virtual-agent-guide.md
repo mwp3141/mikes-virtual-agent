@@ -195,6 +195,13 @@ the agent files. Today:
   creates the CS from the idea record, grills it to Final *with you* (you
   answer the grill in the minion window), generates the plan, and
   implements it.
+- **CS worktrees** (cs021): the master creates a git worktree for each CS
+  at that spawn (`.worktrees\<branch>`), and the minion's window opens in
+  it; this checkout stays on `main`. The minion closes its own CS on your
+  acceptance — merging into `main`, then removing the worktree and the
+  branch. If its window is gone, the master launches a completion minion
+  into the same worktree. Startup reports any stale worktrees; they are
+  removed only on your word.
 
 ---
 
@@ -481,7 +488,7 @@ Windows PowerShell 5.1 is retired. The single profile is `$PROFILE`
 
 | Command | When | What it does |
 |---|---|---|
-| `pullagent` | Fallback only — the session pulls at startup | Refuses if the session lock is held or the tree has uncommitted changes; fetches, switches to the most recently pushed branch, fast-forward pulls, then runs `setup-workstation.ps1` to apply what was pulled. |
+| `pullagent` | Fallback only — the session pulls at startup | Refuses if the session lock is held or the tree has uncommitted changes; fetches, keeps this checkout on `main` (switching back with a warning when it is found on another branch), fast-forward pulls, reports stale CS worktrees, then runs `setup-workstation.ps1` to apply what was pulled. CS branches live in worktrees and travel through the remote. |
 | `myagent` | To start the agent | Opens Claude Code in this repo and loads `virtual-agent-bootstrap`, which pulls, claims the lock, and pushes the claim. |
 | `pushagent` | Fallback only — `goodbye` pushes; use it when that push failed (`PUSH FAILED`) | Refuses if the session lock is held; asks first if any `claude` process is still running (close minion windows); commits everything as `sync: depart <host> <utc>` and pushes. |
 

@@ -1,10 +1,10 @@
 # cs021 — CS worktrees and required owning skills
 
-> **Status:** Delivered — awaiting user acceptance (accepted to proceed 2026-12-03; delivered 2026-12-03) — branch `cs021-worktrees-and-owning-skills` (worktree
+> **Status:** Closed 2026-12-03 — accepted on the user's word ("agree, accepted - proceed with the close", 2026-12-03); merged `--no-ff` into `main` from the main checkout (the merge commit is in the close-out and the activity log) — branch `cs021-worktrees-and-owning-skills` (worktree
 > `.worktrees\cs021-worktrees-and-owning-skills`; the first CS worked in a worktree,
 > with the mechanics applied by hand)
 
-**Addresses:** [I-027](virtual-agent-ideas.md#i-027--portable-sdlc-first-test-frictions-shared-worktree-archive-index-close-wording-owning-skills), items 1 and 4.
+**Addresses:** [I-027](../virtual-agent-ideas.md#i-027--portable-sdlc-first-test-frictions-shared-worktree-archive-index-close-wording-owning-skills), items 1 and 4.
 Items 2 and 3 were fixed ad hoc under the urgent-or-broken clause (grill Q1;
 `1a06dfd`).
 
@@ -243,16 +243,16 @@ script take effect at the merge. Skill changes take effect at the next session s
 
 ### Docs (at merge)
 
-- [ ] `Docs\virtual-agent-design.md`: amend D2 (Isolation), where worktrees become
+- [x] `Docs\virtual-agent-design.md`: amend D2 (Isolation), where worktrees become
       standing per-CS mechanics and are no longer optional. Amend D3 (finish and
       close), where the minion runs the close and the `--no-ff` merge. Add a bracketed
       superseded-by-D30 note to D24's "executed by the master's admin pass" clause.
       Add a D30 row
       for cs021.
-- [ ] `Docs\virtual-agent-guide.md`: the `pullagent` row (line ~484), which no longer
+- [x] `Docs\virtual-agent-guide.md`: the `pullagent` row (line ~484), which no longer
       switches to the most recently pushed branch. Add a short worktree note wherever
       the guide describes spawning a CS minion.
-- [ ] `Docs\virtual-agent-ideas.md`: I-027 → Done (cs021).
+- [x] `Docs\virtual-agent-ideas.md`: I-027 → Done (cs021).
 
 ## Migration scripts
 

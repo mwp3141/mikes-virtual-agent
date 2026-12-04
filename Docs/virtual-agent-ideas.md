@@ -140,11 +140,25 @@ execution contract (the run's delivery and self-termination), and
 `virtual-session-collector` (the close-out contract gains the checklist
 audit).
 
+**Note (cs021, 2026-12-03):** §5 now has a CS-worktree launch line and a
+**completion minion** launched into an existing worktree (cs021 D2, D3);
+any launcher-pattern change here keeps the worktree `-d` path.
+
+## Candidates
+
+*(Empty — candidates land here named and unnumbered, scratch-grade; a
+candidate graduates to `## I-###` when the user assigns it to a CS.
+Grandfathered numbered ideas without a CS (I-019) stay in the open
+list above under the old regime — the two populations are side by side by
+design, cs015.)*
+
+## Done
+
 ## I-027 — portable-sdlc first-test frictions: shared worktree, archive index, close wording, owning skills
 
-> **In progress:** [cs021](cs021-worktrees-and-owning-skills.md) (items 1 and 4)
+**✅ Done 2026-12-03** (cs021, closed 2026-12-03 on the user's acceptance receipt: items 2-3 fixed ad hoc (`1a06dfd`); items 1 and 4 delivered by cs021 — each CS runs in its own git worktree with the main checkout on `main`, the minion closes with a `--no-ff` merge and worktree and branch cleanup, `sync-workstation.ps1` keeps the main checkout on `main` and reports stale worktrees, owning skills load at every stage with a **Stages** close-out line checked at ingestion — [cs021](history/cs021-worktrees-and-owning-skills.md))
 
-**Open** — numbered on the user's request 2026-12-03 (master session
+Numbered on the user's request 2026-12-03 (master session
 88b2cfa1). It bundles the portable-sdlc first-test findings the attention
 list carried as a Decide item since 2026-11-27 (cs017 test report
 internal-20261127T194143Z, follow-up internal-20261129T004954Z). A fifth
@@ -244,16 +258,6 @@ urgent-or-broken clause (minion minion-generic-developer-2026-12-03-2, brief
   worktrees), `virtual-minion-bootstrap` (worktree verification),
   `Tools\scripts\materialize-history.ps1`, `virtual-administrator` §6, and
   the rules or skill text that decides when an owning skill must load.
-
-## Candidates
-
-*(Empty — candidates land here named and unnumbered, scratch-grade; a
-candidate graduates to `## I-###` when the user assigns it to a CS.
-Grandfathered numbered ideas without a CS (I-019) stay in the open
-list above under the old regime — the two populations are side by side by
-design, cs015.)*
-
-## Done
 
 ## I-026 — Track open numbered ideas and change specs on the board or attention list, with their portable-sdlc stage
 

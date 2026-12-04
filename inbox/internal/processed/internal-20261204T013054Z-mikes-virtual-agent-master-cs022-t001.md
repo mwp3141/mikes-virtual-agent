@@ -6,7 +6,7 @@ session: fbb81bbe-2ddb-4e28-ae7a-5d5540b48637
 session-id: fbb81bbe-2ddb-4e28-ae7a-5d5540b48637
 captured: 2026-12-04T01:30:54.000Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # Master session: I-019 run through cs022, T-001 closed and the file deleted

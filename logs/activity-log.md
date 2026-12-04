@@ -1,6 +1,11 @@
 # Activity log
 
 ## 2026-12-04
+- Startup (session b09320bd, MIKES-WIN11): `In -Session` pull GREEN, already up to date, `Stale worktrees: none`; no lock on disk; claimed and pushed `f0065ba`
+- Ingested internal-20261204T012614Z-mikes-virtual-agent-second-brain-extraction-31.md (minion-generic-developer-2026-12-04-4, the first print-mode extraction run): 5 session records converted, 4 workspaces and 3 repo notes updated, index regenerated, backlog zero; vault already committed by the depart sync. No board items
+- Ingested internal-20261204T013054Z-mikes-virtual-agent-master-cs022-t001.md (virtual-agent-master-2026-12-03-2): T-001 (Find and delete the committed OPNsense config backup file) and T-005 (cs022 — Session handshaking) already in Done; T-004 (Back up OPNsense) unchanged. Tracked work cs022 and I-019 Done - no Open work rows; mikes-virtual-agent Last confirmed stamped from this report
+- Drift check: home-lab-kreature and home-lab-operations no differences; mikes-virtual-agent skipped (dirty tree, mid-pass). Launch check: both launch records matched (-12-04-4, -12-04-cs022test), none overdue
+- Refreshed Docs\attention-list.md: no change in items
 - Close-out (the user's `goodbye`): pending writes confirmed. Session report posted inbox\internal\internal-20261204T013054Z-mikes-virtual-agent-master-cs022-t001.md (label virtual-agent-master-2026-12-03-2). Session lock cleared. Depart push via `Out -Session`
 - T-001 (Find and delete the committed OPNsense config backup file): deleted OPNsense/config-OPNsense.hogwarts-20261104144828.xml from home-lab-operations on your request; commit `2181583`, pushed to origin/main. The file is still in git history (`4b67494`)
 - Moved T-001 (Find and delete the committed OPNsense config backup file) Up Next → Done on your word ("i told you it was done 2 hours ago"). The previous session should have moved it when you first said it. Your word on Done is final

@@ -17,7 +17,7 @@ board (`Docs\board.md`) as tasks with `Source:` and `Stage:` lines.
 
 | Repo | Prefix | Path | Remote | Default branch | Last confirmed |
 |---|---|---|---|---|---|
-| mikes-virtual-agent | virtual-agent | C:\Users\mwp31\source\repos\mikes-virtual-agent | https://github.com/mwp3141/mikes-virtual-agent | main | 2026-12-04 internal-20261204T012303Z-mikes-virtual-agent-cs022-closed.md |
+| mikes-virtual-agent | virtual-agent | C:\Users\mwp31\source\repos\mikes-virtual-agent | https://github.com/mwp3141/mikes-virtual-agent | main | 2026-12-04 internal-20261204T013054Z-mikes-virtual-agent-master-cs022-t001.md |
 | home-lab-kreature | kreature | C:\Users\mwp31\source\repos\home-lab-kreature | https://github.com/mwp3141/home-lab-kreature | main | 2026-11-30 cs020 D11 seed (guarded clone, clean on main = origin): no open numbered ideas or CSs |
 | home-lab-operations | hogwarts | C:\Users\mwp31\source\repos\home-lab-operations | https://github.com/mwp3141/home-lab-operations | main | 2026-11-30 cs020 D11 seed (guarded clone, clean on main = origin): no open numbered ideas or CSs |
 

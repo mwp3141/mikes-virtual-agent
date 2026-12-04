@@ -1,6 +1,6 @@
 # cs021 — CS worktrees and required owning skills
 
-> **Status:** Final — accepted to proceed 2026-12-03 — branch `cs021-worktrees-and-owning-skills` (worktree
+> **Status:** Delivered — awaiting user acceptance (accepted to proceed 2026-12-03; delivered 2026-12-03) — branch `cs021-worktrees-and-owning-skills` (worktree
 > `.worktrees\cs021-worktrees-and-owning-skills`; the first CS worked in a worktree,
 > with the mechanics applied by hand)
 
@@ -213,30 +213,30 @@ are deployed byte-copied and verified from this worktree at stage 5, as the
 Acceptance section describes. The repo-local skills (`.claude\skills\`) and the sync
 script take effect at the merge. Skill changes take effect at the next session start.
 
-- [ ] `Tools\user\skills\portable-sdlc\SKILL.md`: the worktree method (D1, D4). The
+- [x] `Tools\user\skills\portable-sdlc\SKILL.md`: the worktree method (D1, D4). The
       close-run-by-minion rule in stage 6 (D3). The owning-skill rule (D6). The
       `using-git-worktrees` map row (D4).
-- [ ] `.claude\skills\virtual-agent-bootstrap\SKILL.md` §5: the worktree-creating
+- [x] `.claude\skills\virtual-agent-bootstrap\SKILL.md` §5: the worktree-creating
       spawn step, the worktree launch line, and the completion-minion launch (D2,
       D3). The gitignore-on-first-use step (D4). §3 step 0 wording and the
       stale-worktree startup line (D5).
-- [ ] `Tools\user\skills\virtual-minion-bootstrap\SKILL.md`: the §4 worktree check
+- [x] `Tools\user\skills\virtual-minion-bootstrap\SKILL.md`: the §4 worktree check
       (D2) and the §1 records rule (D8).
-- [ ] `Tools\user\skills\virtual-session-collector\SKILL.md`: the §2 Stages line
+- [x] `Tools\user\skills\virtual-session-collector\SKILL.md`: the §2 Stages line
       (D7), the §3 full-path rule, and the repository slug (D8).
-- [ ] `.claude\skills\virtual-administrator\SKILL.md`: the §2 Stages check (D7). §6
+- [x] `.claude\skills\virtual-administrator\SKILL.md`: the §2 Stages check (D7). §6
       becomes "on the receipt, launch or green-light the close minion" (D3), with the
       master committing its pending writes first. The same pending-writes rule for
       admin-minion launches goes in `virtual-agent-bootstrap` §5 (D1).
-- [ ] `Tools\user\skills\finishing-a-development-branch\SKILL.md`: the Option 1
+- [x] `Tools\user\skills\finishing-a-development-branch\SKILL.md`: the Option 1
       framework worktree form (D6).
-- [ ] `Tools\user\skills\writing-plans\SKILL.md`: the Context line, where the CS
+- [x] `Tools\user\skills\writing-plans\SKILL.md`: the Context line, where the CS
       worktree is standing, not optional (D4).
-- [ ] `Tools\scripts\sync-workstation.ps1`: In fast-forwards `main` only, and adds
+- [x] `Tools\scripts\sync-workstation.ps1`: In fast-forwards `main` only, and adds
       the stale-worktree report (D5). Update the header comments.
-- [ ] `Tools\scripts\test-sync-workstation.ps1`: a new fixture harness for In (D5,
+- [x] `Tools\scripts\test-sync-workstation.ps1`: a new fixture harness for In (D5,
       open questions 2 and 3).
-- [ ] Deploy the user-level skills from this worktree (`deploy-user.ps1`) and
+- [x] Deploy the user-level skills from this worktree (`deploy-user.ps1`) and
       confirm with `verify-skills.ps1` (stage 5).
 - [ ] After the merge, deploy again from the main checkout so the deployed copies
       trace to `main`.
@@ -265,12 +265,12 @@ None.
 
 ## Validation
 
-- [ ] `sync-workstation.ps1 -Direction In` on a clean main checkout with a newer
+- [x] `sync-workstation.ps1 -Direction In` on a clean main checkout with a newer
       remote CS branch stays on `main`.
-- [ ] The stale-worktree report lists a worktree whose branch is merged, and lists
+- [x] The stale-worktree report lists a worktree whose branch is merged, and lists
       nothing when there is none.
-- [ ] Parse-check every edited script.
-- [ ] `verify-skills.ps1` passes after deploy.
+- [x] Parse-check every edited script.
+- [x] `verify-skills.ps1` passes after deploy.
 - [ ] This CS's own close is the live test of D3. It merges `--no-ff` from the main
       checkout, removes `.worktrees\cs021-worktrees-and-owning-skills`, deletes the
       branch locally and on the remote, and reports the merge commit.

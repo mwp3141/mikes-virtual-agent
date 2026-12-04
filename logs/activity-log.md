@@ -1,6 +1,7 @@
 # Activity log
 
 ## 2026-12-04
+- Close-out (the user's `goodbye`): pending writes confirmed. Session report posted inbox\internal\internal-20261204T014500Z-mikes-virtual-agent-master-home-lab-tools.md (label virtual-agent-master-2026-12-04-1). Session lock cleared. Depart push via `Out -Session`
 - Brain: home-lab-tools workspace note was a plain folder (captured 2026-12-01, before the repo existed); after the clone, a live conversion run relinked it as a repo and created brain\repo-home-lab-tools.md (remote https://github.com/mwp3141/home-lab-tools). Vault committed `1e155e8` with extraction -32's notes
 - Ingested internal-20261204T013413Z-mikes-virtual-agent-second-brain-extraction-32.md (minion-generic-developer-2026-12-04-5): 2 session records converted, backlog zero; vault committed. No board items
 - home-lab-tools: applied the bucket line "Sync kit from master" ad hoc on your word ("just fix it ad hoc"): kit\agents, kit\skills and kit\rules mirrored from Tools\user (82 files), re-runnable kit\sync-from-master.ps1 added, bucket line cleared; commit `cda6c82`, pushed to origin/main

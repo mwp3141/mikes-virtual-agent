@@ -1,6 +1,7 @@
 # Activity log
 
 ## 2026-12-04
+- Decision recorded (source: user): materialize-history.ps1 - if it keeps a purpose, it moves to home-lab-tools and is deployed from there, not from mikes-virtual-agent. Pending alongside: the portable-sdlc close step 5 drops its call to the script (rows added by hand), and the Followers-to-bucket change - neither started
 - Pass tail: spawned extraction minion minion-generic-developer-2026-12-04-1 on mikes-virtual-agent (main) in its own window, after committing pending writes (cs021 rule) - 3 processed reports unconverted (extraction -28, minions -12-03-2 and -12-03-3); launch line with the environment clear; recent-workspaces entry updated
 - Refreshed Docs\attention-list.md: added T-003 (cs021) to Review, awaiting your Done
 - Deleted the empty worktree folder .worktrees\cs021-worktrees-and-owning-skills (git had already unregistered it; the minion could not delete its own working directory)

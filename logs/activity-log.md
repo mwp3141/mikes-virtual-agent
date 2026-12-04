@@ -1,6 +1,8 @@
 # Activity log
 
 ## 2026-12-04
+- Brain: home-lab-tools workspace note was a plain folder (captured 2026-12-01, before the repo existed); after the clone, a live conversion run relinked it as a repo and created brain\repo-home-lab-tools.md (remote https://github.com/mwp3141/home-lab-tools). Vault committed `1e155e8` with extraction -32's notes
+- Ingested internal-20261204T013413Z-mikes-virtual-agent-second-brain-extraction-32.md (minion-generic-developer-2026-12-04-5): 2 session records converted, backlog zero; vault committed. No board items
 - home-lab-tools: applied the bucket line "Sync kit from master" ad hoc on your word ("just fix it ad hoc"): kit\agents, kit\skills and kit\rules mirrored from Tools\user (82 files), re-runnable kit\sync-from-master.ps1 added, bucket line cleared; commit `cda6c82`, pushed to origin/main
 - Registered home-lab-tools (prefix labtools, https://github.com/mwp3141/home-lab-tools) as an owned repo on your word ("well that's me"); cloned to C:\Users\mwp31\source\repos\home-lab-tools at `b1bbffc`. No open numbered ideas or CSs (one bucket line, untracked). Drift check: no differences
 - Startup (session b09320bd, MIKES-WIN11): `In -Session` pull GREEN, already up to date, `Stale worktrees: none`; no lock on disk; claimed and pushed `f0065ba`

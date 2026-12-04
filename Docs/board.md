@@ -1,6 +1,6 @@
 # Board
 
-Last updated: 2026-12-04T00:27:39Z (UTC) · next key: T-004
+Last updated: 2026-12-04T00:36:56Z (UTC) · next key: T-005
 
 ## In Progress
 
@@ -14,6 +14,11 @@ Last updated: 2026-12-04T00:27:39Z (UTC) · next key: T-004
   - 2026-11-30 - Related, no state change: hogwarts cs001's OPNsense `config.xml` export (an open cs001 item) was deferred by the user until after the MVP window and must stay out of the repo per I-010, which matches step (3) here (internal-20261130T030236Z-home-lab-operations-minion-generic-developer-2026-11-29-8.md). The 2026-11-29 master report noted the same link and took no action. The remediation decision is still open.
   - 2026-11-30 - Related, no state change: hogwarts cs001 reached delivered (awaiting acceptance) and the tracked export `OPNsense/config-OPNsense.hogwarts-20261104144828.xml` is still on `next-gen`, untouched. Purge vs accept is still this task's open question (internal-20261130T165631Z-home-lab-operations-minion-generic-developer-2026-11-30-5.md).
   - 2026-11-30 - Rescoped on the user's word ("change to find and delete backup file", Decide walk-through, internal-20261130T221434Z-mikes-virtual-agent-master-cs020-second-rejection.md): the task is now to find and delete the committed backup file; was "Remediate the committed OPNsense config backup credentials". The CS-vs-operational-fix decision is resolved by this rescope.
+
+### T-004 Back up OPNsense
+- Created: 2026-12-04 · Last activity: 2026-12-04
+- Notes:
+  - 2026-12-04 - Created on your request. Keep the backup out of every repo: off-repo, encrypted, or under L:\Computers\k8s-secrets (the hogwarts bucket line "OPNsense config backup", was I-010). Related: T-001 removes the old committed backup.
 
 ## Blocked
 

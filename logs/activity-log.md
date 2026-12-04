@@ -1,6 +1,7 @@
 # Activity log
 
 ## 2026-12-04
+- Created T-004 Back up OPNsense in Up Next on your request (backup kept off-repo per the hogwarts OPNsense config backup bucket line)
 - Decision recorded (source: user): a CS board task moves itself to Done when its close-out reports stage 6 - the close already carries your acceptance, so nothing on the task can still be open. Your Done stays only for tasks with no acceptance gate of their own (e.g. T-001). board-manager and the attention-list rule still say Done is always yours - change pending, not started
 - Moved T-003 (cs021) In Review → Done under that rule; refreshed Docs\attention-list.md: removed T-003 from Review
 - Decision recorded (source: user): materialize-history.ps1 - if it keeps a purpose, it moves to home-lab-tools and is deployed from there, not from mikes-virtual-agent. Pending alongside: the portable-sdlc close step 5 drops its call to the script (rows added by hand), and the Followers-to-bucket change - neither started

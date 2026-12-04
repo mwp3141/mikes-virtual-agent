@@ -95,6 +95,14 @@ are internal posts — session summaries and analysis artifacts — posted with
    `malformed` or a Note starting `registry/board` are faults in the record itself (a
    bad Open work row, or a row and board task that disagree) - fix the record from its
    source, the close-out or the user's word.
+7. **Launch check (cs022 D7):** after the drift check, run
+   `& .\Tools\scripts\survey-launches.ps1 | Where-Object { $_.Overdue -or $_.State -eq 'malformed' } | Format-Table -AutoSize`
+   in-process. Carry the rows (label, age, purpose) into the pass's output.
+   Report only: never the attention list, never the board. A late close-out
+   clears its row at the next pass. When the user says a launch was
+   abandoned, write `launch-closed: <uuid> <reason>` as an activity-log line;
+   that clears it. A malformed row is a fault in the launch record: fix the
+   log line from the launch's own record.
 
 ## 3. Maintain an activity log
 

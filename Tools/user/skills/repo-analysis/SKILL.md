@@ -50,11 +50,24 @@ question(s), if any, come from the user's request.
    so the interactive ask is overridden.
 3. **Spawn the analyst minion** per `skill://virtual-agent-bootstrap` §5 —
    its own new window (the placement policy), cwd = the workspace path, the
-   launcher pattern. The launch prompt (ASCII only, no semicolons — the wt
-   hazard; use "section 2", not the section sign):
+   launcher pattern, with the session id and launch record (cs022 D7, D8).
+   The run is a missioned minion (cs022 D3): the master first writes a brief,
+   `C:\Users\mwp31\source\repos\mikes-virtual-agent\.state\analysis-<slug>-<date>.md`,
+   holding the mission (the repo-analysis run on this workspace per this
+   skill's section 2 - the standardized baseline - plus the investigative
+   questions, or "none - baseline run only") and a `## Deliverables` list:
+
+   ```markdown
+   ## Deliverables
+
+   - [ ] analysis report posted (analysis-*.md)
+   - [ ] close-out posted
+   ```
+
+   The launch prompt (ASCII only, no semicolons — the wt hazard):
 
    ```text
-   Load the virtual-minion-bootstrap skill and assume the generic-analyst persona. This session performs the repo-analysis run on this workspace per the repo-analysis skill section 2 - the standardized baseline - plus these investigative questions - <questions, or "none - baseline run only">.
+   Load the virtual-minion-bootstrap skill and assume the generic-analyst persona. Your task is in the brief C:\Users\mwp31\source\repos\mikes-virtual-agent\.state\<brief>.md. Read it first and follow it. Your session label is <label>. Your session id is <uuid>.
    ```
 
 4. **Report to the user**: what was cloned or reused, where, and the spawned

@@ -53,7 +53,7 @@ layer); the minion is persona-agnostic plumbing.
   — deliver the session summary through `virtual-session-collector`, report
   what remains open, and end. No clarifying question, no interpretation.
   Other farewell language is judged as before, asking rather than guessing
-  when unclear.
+  when unclear. A case-2 session ends with its terminal line (§5).
 
 ## 2. Assume the persona from the launch prompt
 
@@ -119,7 +119,46 @@ git status --short --branch        # branch plus uncommitted state
   persona is assumed, the session delivers through
   `virtual-session-collector`, and the vault is read-only for retrieval.
 
-## 5. What it owns
+## 5. The session case and its ending (cs022)
+
+Every minion owes one close-out through `virtual-session-collector`. Its
+mission and mode decide when it posts and how the session ends (cs022 D1).
+Decide the case at launch and state it in the launch report:
+
+| Case | How the minion knows | Ending |
+|---|---|---|
+| 1 — background | Launched in print mode (`claude.exe -p`): the task is in the prompt, no user is in the loop | Task done → close-out posted → the session exits |
+| 2 — missioned | A brief with a `## Deliverables` section, or a list drafted in the window and confirmed by the user | Last deliverable delivered, a hold, or `goodbye` → audited close-out |
+| 3 — unmissioned | Neither | `goodbye` → plain summary close-out |
+
+- **Case 1 (D2).** A print-mode session never receives `goodbye`. Posting
+  the close-out is the run's final act, triggered by finishing the task,
+  failed or not (a failed run posts what failed). Nothing follows it: the
+  session ends and its window closes.
+- **Case 2 (D3).** The brief's Deliverables are read-only (§1: never write
+  `.state\`). For a mission given in the window, draft the list and confirm
+  it with the user before starting. The close-out audits every item:
+  delivered, held (with what it waits for), or not delivered (with why).
+  The checklist never blocks the close-out. Post it:
+  - when the last deliverable is delivered — at once, not waiting for
+    `goodbye`; work in the window afterwards gets a short second close-out
+    at `goodbye`;
+  - at every hold (the stage-3 gate, the stage-5 acceptance hold);
+  - at `goodbye`, whatever remains open.
+- **The terminal line (D4).** When a case-2 session ends, its last output
+  is exactly one of:
+  - `Mission complete. Close-out posted. This window may be closed.`
+  - `Mission incomplete: N deliverables open (listed in the close-out). Close-out posted. This window may be closed.`
+
+  Never at a hold: a hold is not the end of the session.
+- **Case 3 (D5).** Today's behavior: `goodbye` posts a plain session
+  summary. No checklist, no terminal line.
+- **The session id (D8).** The launch prompt carries `Your session id is
+  <uuid>.` Stamp it as `session-id:` in every post the session makes,
+  beside the `session:` label. A prompt without one (a user-launched
+  session) omits the field.
+
+## 6. What it owns
 
 - Assuming the persona named in the launch prompt (or presenting the
   fallback roster).
@@ -128,7 +167,7 @@ git status --short --branch        # branch plus uncommitted state
   assumed persona.
 - Reporting outcomes back to the invoking session.
 
-## 6. Maintenance
+## 7. Maintenance
 
 The canonical copy of this skill lives in the `mikes-virtual-agent`
 repository at `Tools\user\skills\virtual-minion-bootstrap\`. The user-level
@@ -146,3 +185,4 @@ a copy — edit the canonical version, then re-deploy it SHA256-verified.
 | Admin workflows - activity log, inbox, kanban | `virtual-administrator` (board mechanics: `board-manager`) |
 | Board mechanics | `board-manager` |
 | Session summaries handed in from other projects | `virtual-session-collector` |
+| The session case, its close-out timing and its terminal line | `virtual-minion-bootstrap` §5 (this skill); the close-out's content is `virtual-session-collector`'s |

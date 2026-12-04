@@ -143,7 +143,7 @@ is owed.
 The extraction run launches in print mode, without `pwsh -NoExit`:
 
 ```powershell
-wt -w new nt -d "C:\Users\mwp31\source\repos\mikes-virtual-agent" pwsh -Command "Get-ChildItem env:CLAUDE* | Remove-Item \; claude.exe -p '<prompt>' --permission-mode auto --session-id <uuid> \; if ($LASTEXITCODE) { Read-Host 'Run failed - press Enter to close' }"
+wt -w new nt -d "C:\Users\mwp31\source\repos\mikes-virtual-agent" pwsh -Command "Get-ChildItem env:CLAUDE* | Remove-Item \; claude.exe -p '<prompt>' --permission-mode auto --session-id <uuid> \; if (`$LASTEXITCODE) { Read-Host 'Run failed - press Enter to close' }"
 ```
 
 - `-p` runs the task, prints the result and exits. The window closes with it.

@@ -144,7 +144,9 @@ Exactly one virtual agent session may exist at a time. Enforce it with a lock fi
    the table, the drift check's skipped and differing rows from the pass (step 4).
    It also carries the **stale-worktree line** (cs021 D5): step 0's `Stale worktree:`
    warnings, or `Stale worktrees: none`; a stale worktree is removed only on the user's
-   word.
+   word. It also carries the **launch line** (cs022 D7): the launch check's overdue
+   rows from the pass (step 4) - label, age, purpose - or `Open launches: none`. Report
+   only: never the attention list.
 
 After startup this is a normal working session: the user's request is the task, and
 `virtual-administrator`'s maintenance runs alongside it under that skill's own rules.
@@ -276,16 +278,16 @@ the board task.
 
 ```powershell
 # Minion on a project repo - its own window
-wt -w new nt -d "C:\Users\mwp31\source\repos\<project>" pwsh -NoExit -Command "Get-ChildItem env:CLAUDE* | Remove-Item \; claude.exe 'Load the virtual-minion-bootstrap skill and assume the <agent> persona.'"
+wt -w new nt -d "C:\Users\mwp31\source\repos\<project>" pwsh -NoExit -Command "Get-ChildItem env:CLAUDE* | Remove-Item \; claude.exe --session-id <uuid> 'Load the virtual-minion-bootstrap skill and assume the <agent> persona. Your session id is <uuid>.'"
 
 # Minion on mikes-virtual-agent - its own window (same form)
-wt -w new nt -d "C:\Users\mwp31\source\repos\mikes-virtual-agent" pwsh -NoExit -Command "Get-ChildItem env:CLAUDE* | Remove-Item \; claude.exe 'Load the virtual-minion-bootstrap skill and assume the <agent> persona.'"
+wt -w new nt -d "C:\Users\mwp31\source\repos\mikes-virtual-agent" pwsh -NoExit -Command "Get-ChildItem env:CLAUDE* | Remove-Item \; claude.exe --session-id <uuid> 'Load the virtual-minion-bootstrap skill and assume the <agent> persona. Your session id is <uuid>.'"
 
 # CS minion (or completion minion) in a CS worktree - its own window (cs021 D2, D3)
-wt -w new nt -d "C:\Users\mwp31\source\repos\<repo>\.worktrees\<branch>" pwsh -NoExit -Command "Get-ChildItem env:CLAUDE* | Remove-Item \; claude.exe 'Load the virtual-minion-bootstrap skill and assume the generic-developer persona. Your task is in the brief C:\Users\mwp31\source\repos\mikes-virtual-agent\.state\<brief>.md. Read it first and follow it. Stay on branch <branch>. Never switch. Your session label is <label>.'"
+wt -w new nt -d "C:\Users\mwp31\source\repos\<repo>\.worktrees\<branch>" pwsh -NoExit -Command "Get-ChildItem env:CLAUDE* | Remove-Item \; claude.exe --session-id <uuid> 'Load the virtual-minion-bootstrap skill and assume the generic-developer persona. Your task is in the brief C:\Users\mwp31\source\repos\mikes-virtual-agent\.state\<brief>.md. Read it first and follow it. Stay on branch <branch>. Never switch. Your session label is <label>. Your session id is <uuid>.'"
 
-# The extraction run (§3 step 4 pass tail) - a generic-developer minion on this repo
-wt -w new nt -d "C:\Users\mwp31\source\repos\mikes-virtual-agent" pwsh -NoExit -Command "Get-ChildItem env:CLAUDE* | Remove-Item \; claude.exe 'Load the virtual-minion-bootstrap skill and assume the generic-developer persona. Your task is the second-brain extraction run over inbox\internal\processed\ per the second-brain skill. Dry-run first, then live. Never commit. Post your close-out to inbox\internal\ when done. Your session label is <label>.'"
+# The extraction run (§3 step 4 pass tail) - a print-mode generic-developer minion on this repo (cs022 D6)
+wt -w new nt -d "C:\Users\mwp31\source\repos\mikes-virtual-agent" pwsh -Command "Get-ChildItem env:CLAUDE* | Remove-Item \; claude.exe -p --permission-mode auto --session-id <uuid> 'Load the virtual-minion-bootstrap skill and assume the generic-developer persona. Your task is the second-brain extraction run over inbox\internal\processed\ per the second-brain skill. Dry-run first, then live. Never commit. Post your close-out to inbox\internal\ as your final act. Your session label is <label>. Your session id is <uuid>.' \; if (`$LASTEXITCODE) { Read-Host 'Run failed - press Enter to close' }"
 ```
 
 The extraction run is the master's own pass-tail duty, so it needs no menu:
@@ -294,6 +296,12 @@ from the master's PowerShell tool - `wt` returns at once, so the pass does
 not wait. Pre-assign the label (`minion-generic-developer-<date>[-n]`),
 the extraction run is a short admin minion on `main` (the master commits its
 pending writes first - cs021 D1), and keep the prompt free of `;` and `'`.
+It runs in print mode (cs022 D6): no `-NoExit`, `auto` permissions because
+print mode cannot answer a prompt; the window closes when the run exits and
+stays open on a failure. A closed window means the run finished; its
+close-out in the inbox is the proof. The line is run from PowerShell, so
+`$LASTEXITCODE` is escaped with a backtick: it must reach the new window
+unexpanded.
 
 Placement policy (user policy, 2026-11-19, supersedes the 2026-11-12 tab
 rule): **a minion always opens in its own new window — one agent per
@@ -313,9 +321,26 @@ window the master's environment, `CLAUDE*` variables included, and a
 `claude.exe` started with them never writes its session transcript - no
 master-launched minion left one on MIKES-WIN11. Every launch line above
 therefore clears `CLAUDE*` first (`Get-ChildItem env:CLAUDE* | Remove-Item \;`)
-- the one deliberate, escaped `;` in the line. Verified by test: the same
+- the deliberate, escaped `;` (the extraction line has a second, before its
+failure pause). Verified by test: the same
 launch without the clear wrote no transcript, with it the transcript saved.
 The Start-Process fallback (`virtual-session-tools` §3) needs the same clear.
+
+**Session ids and launch records (cs022 D7, D8).** Every minion launch,
+on every line above:
+
+1. Generate a UUID: `$sid = [guid]::NewGuid().ToString()`.
+2. Pass it as `claude.exe --session-id <uuid>` and in the prompt as
+   `Your session id is <uuid>.`, and write it into the brief when there is
+   one.
+3. Record the launch in the activity log with the line ending in the
+   token `launch: <label> <uuid> <utc>` (`<utc>` as
+   `yyyy-MM-ddTHH:mm:ssZ`). `survey-launches.ps1` reads the token.
+
+**Briefs for missions (cs022 D3).** A missioned launch (CS work, a
+completion minion, a repo analysis) writes its brief to `.state\` with a
+`## Deliverables` section: a `- [ ]` list of the outcomes the mission owes.
+The minion reads it and never writes it; its close-out audits it.
 
 ## Scope boundaries
 

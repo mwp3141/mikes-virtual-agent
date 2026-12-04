@@ -1,6 +1,6 @@
 # Board
 
-Last updated: 2026-12-04T00:51:57Z (UTC) · next key: T-005
+Last updated: 2026-12-04T01:25:26Z (UTC) · next key: T-006
 
 ## In Progress
 
@@ -27,6 +27,14 @@ Last updated: 2026-12-04T00:51:57Z (UTC) · next key: T-005
 ## In Review
 
 ## Done
+
+### T-005 cs022 — Session handshaking: the three-case minion lifecycle and the completion contract
+- Created: 2026-12-04 · Last activity: 2026-12-04
+- Inbox: internal-20261204T011316Z-mikes-virtual-agent-cs022-final-hold.md, internal-20261204T011858Z-mikes-virtual-agent-cs022-delivered-hold.md, internal-20261204T012016Z-mikes-virtual-agent-second-brain-extraction-30.md, internal-20261204T012303Z-mikes-virtual-agent-cs022-closed.md
+- Source: mikes-virtual-agent cs022
+- Stage: 6 Close
+- Notes:
+  - 2026-12-04 - Created from the Tracked work lines (cs022 addresses I-019). Final at stage 2 (01:13Z), accepted to proceed, delivered at stage 5 (01:18Z), live print-mode extraction test accepted ("window closed, accepted"), closed at stage 6: merged --no-ff as `bc43751`, pushed, redeployed, verify-skills GREEN, I-019 Done, CS and plan in Docs\history\. Stages line checked: an owning skill at every stage 2-6. Placed in Done directly: a CS task closes itself at stage 6.
 
 ### T-003 cs021 — CS worktrees and required owning skills
 - Created: 2026-12-03 · Last activity: 2026-12-04

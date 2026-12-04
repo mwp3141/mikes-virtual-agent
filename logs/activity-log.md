@@ -1,6 +1,20 @@
 # Activity log
 
 ## 2026-12-04
+- Inbox pass (your request): committed the vault (brain\index.md from extraction -30 and the test run), then ingested 5 items:
+  - internal-20261204T005239Z-mikes-virtual-agent-second-brain-extraction-30.md (minion-generic-developer-2026-12-04-2): 2 records converted, backlog zero
+  - internal-20261204T011316Z-mikes-virtual-agent-cs022-final-hold.md: cs022 Final at stage 2, D3-D8 decided in the grill
+  - internal-20261204T011858Z-mikes-virtual-agent-cs022-delivered-hold.md: cs022 delivered at stage 5 (`200fb39`..`6668614`)
+  - internal-20261204T012016Z-mikes-virtual-agent-second-brain-extraction-30.md (minion-generic-developer-2026-12-04-cs022test, the cs022 acceptance run): 0 new, backlog zero. Same -30 number as the 00:52Z run - harmless, numbering noted
+  - internal-20261204T012303Z-mikes-virtual-agent-cs022-closed.md: cs022 closed at stage 6, merge `bc43751`, redeployed, verify-skills GREEN, I-019 Done
+- cs022 acceptance test: print-mode extraction run fired from the cs022 worktree session. launch: minion-generic-developer-2026-12-04-cs022test 8efa621c-f42c-4a03-a434-a3cf45baf434 2026-12-04T01:19:53Z
+- Created T-005 cs022 — Session handshaking in Done (a CS task closes itself at stage 6); Stages line checked: an owning skill at every stage 2-6
+- Traceability: cs022 / plan, branch cs022-session-handshaking, closed 2026-12-04, merge `bc43751`; moved to Docs\history\, text also in git history
+- Open work: removed the I-019 row (Done via cs022); mikes-virtual-agent Last confirmed 2026-12-04 from the cs022 close-out. No open numbered ideas or CSs remain in any owned repo
+- Profile-changes ledger: row for the cs022 redeploy (virtual-minion-bootstrap, virtual-session-collector, repo-analysis)
+- Deleted the empty worktree folder .worktrees\cs022-session-handshaking (git had already unregistered it)
+- Drift check: home-lab-kreature and home-lab-operations no differences; mikes-virtual-agent skipped (dirty tree, mid-pass). Launch check: no launch records yet
+- Refreshed Docs\attention-list.md: no change in items (cs022 cleared both of its gates within the minion session)
 - I-019 (Session handshaking: three-case minion lifecycle, completion contract) started on your word ("can we do i-019 now?"): worktree .worktrees\cs022-session-handshaking on branch cs022-session-handshaking from main; brief .state\cs022-brief.md; spawned CS minion minion-generic-developer-2026-12-04-3 (generic-developer) in its own window to create cs022, grill to Final with you, plan, and implement; recent-workspaces entry updated
 - Opened a PowerShell tab in the current window on mikes-virtual-agent (your request)
 - Startup (session fbb81bbe, MIKES-WIN11): `In -Session` pull GREEN, already up to date; no lock on disk; claimed and pushed `18e6e5a`. cs021 post-merge live check passed: checkout on `main`, `Stale worktrees: none`

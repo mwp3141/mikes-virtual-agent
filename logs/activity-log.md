@@ -1,9 +1,11 @@
 # Activity log
 
 ## 2026-12-04
+- Registered home-lab-tools (prefix labtools, https://github.com/mwp3141/home-lab-tools) as an owned repo on your word ("well that's me"); cloned to C:\Users\mwp31\source\repos\home-lab-tools at `b1bbffc`. No open numbered ideas or CSs (one bucket line, untracked). Drift check: no differences
 - Startup (session b09320bd, MIKES-WIN11): `In -Session` pull GREEN, already up to date, `Stale worktrees: none`; no lock on disk; claimed and pushed `f0065ba`
 - Ingested internal-20261204T012614Z-mikes-virtual-agent-second-brain-extraction-31.md (minion-generic-developer-2026-12-04-4, the first print-mode extraction run): 5 session records converted, 4 workspaces and 3 repo notes updated, index regenerated, backlog zero; vault already committed by the depart sync. No board items
 - Ingested internal-20261204T013054Z-mikes-virtual-agent-master-cs022-t001.md (virtual-agent-master-2026-12-03-2): T-001 (Find and delete the committed OPNsense config backup file) and T-005 (cs022 — Session handshaking) already in Done; T-004 (Back up OPNsense) unchanged. Tracked work cs022 and I-019 Done - no Open work rows; mikes-virtual-agent Last confirmed stamped from this report
+- Pass tail: spawned print-mode extraction minion on mikes-virtual-agent (main) in its own window, after committing pending writes (`49fbdd0`) - 2 processed reports unconverted; recent-workspaces entry updated. launch: minion-generic-developer-2026-12-04-5 066b2664-ef21-4445-8453-5a6266f415fa 2026-12-04T01:33:40Z
 - Drift check: home-lab-kreature and home-lab-operations no differences; mikes-virtual-agent skipped (dirty tree, mid-pass). Launch check: both launch records matched (-12-04-4, -12-04-cs022test), none overdue
 - Refreshed Docs\attention-list.md: no change in items
 - Close-out (the user's `goodbye`): pending writes confirmed. Session report posted inbox\internal\internal-20261204T013054Z-mikes-virtual-agent-master-cs022-t001.md (label virtual-agent-master-2026-12-03-2). Session lock cleared. Depart push via `Out -Session`

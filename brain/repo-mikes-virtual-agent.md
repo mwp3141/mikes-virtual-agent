@@ -4,6 +4,8 @@ tags:
 board-keys:
   - T-001
   - T-002
+  - T-003
+  - T-004
 remote: https://github.com/mwp3141/mikes-virtual-agent
 ---
 
@@ -12,7 +14,7 @@ remote: https://github.com/mwp3141/mikes-virtual-agent
 ## Characteristics
 
 - Remote: https://github.com/mwp3141/mikes-virtual-agent
-- Board keys: T-001, T-002
+- Board keys: T-001, T-002, T-003, T-004
 - Key docs: none recorded.
 
 ## Relationships

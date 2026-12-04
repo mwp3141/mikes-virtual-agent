@@ -1,12 +1,15 @@
 # Activity log
 
 ## 2026-12-04
+- I-019 (Session handshaking: three-case minion lifecycle, completion contract) started on your word ("can we do i-019 now?"): worktree .worktrees\cs022-session-handshaking on branch cs022-session-handshaking from main; brief .state\cs022-brief.md; spawned CS minion minion-generic-developer-2026-12-04-3 (generic-developer) in its own window to create cs022, grill to Final with you, plan, and implement; recent-workspaces entry updated
+- Opened a PowerShell tab in the current window on mikes-virtual-agent (your request)
 - Startup (session fbb81bbe, MIKES-WIN11): `In -Session` pull GREEN, already up to date; no lock on disk; claimed and pushed `18e6e5a`. cs021 post-merge live check passed: checkout on `main`, `Stale worktrees: none`
 - Ingested internal-20261204T000754Z-mikes-virtual-agent-second-brain-extraction-29.md (minion-generic-developer-2026-12-04-1): 3 session records converted, 4 workspaces and 3 repo notes updated, index regenerated, backlog zero; vault already committed. No board items
 - Ingested internal-20261204T004000Z-mikes-virtual-agent-master-cs021-worktrees-closes.md (master virtual-agent-master-2026-12-03-1): I-027 and cs021 closed, T-003 Done, T-004 created, four decided skill changes pending (not ordered), closing-friction fix proposed (not ordered); associated with T-001 and T-004
 - T-001 (Find and delete the committed OPNsense config backup file): checked home-lab-operations `origin/main` - the backup file is still tracked; note added, stays Up Next
 - Drift check: home-lab-kreature and home-lab-operations no differences; mikes-virtual-agent skipped (dirty tree, mid-pass)
 - Refreshed Docs\attention-list.md: no change in items
+- Pass tail: spawned extraction minion minion-generic-developer-2026-12-04-2 on mikes-virtual-agent (main) in its own window, after committing pending writes (`7bdcbf9`) - 2 processed reports unconverted (extraction -29, master cs021 close-out); recent-workspaces entry updated
 - Close-out (the user's `goodbye`): pending writes confirmed. Session report posted inbox\internal\internal-20261204T004000Z-mikes-virtual-agent-master-cs021-worktrees-closes.md (label virtual-agent-master-2026-12-03-1). Extraction -29 close-out left for the next pass. Session lock cleared. Depart push via `Out -Session`
 - Created T-004 Back up OPNsense in Up Next on your request (backup kept off-repo per the hogwarts OPNsense config backup bucket line)
 - Decision recorded (source: user): a CS board task moves itself to Done when its close-out reports stage 6 - the close already carries your acceptance, so nothing on the task can still be open. Your Done stays only for tasks with no acceptance gate of their own (e.g. T-001). board-manager and the attention-list rule still say Done is always yours - change pending, not started

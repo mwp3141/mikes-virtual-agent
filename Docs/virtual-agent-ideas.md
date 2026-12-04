@@ -46,6 +46,8 @@ five items into I-013)
 
 ## I-019 — Session handshaking: the three-case minion lifecycle and the completion contract
 
+> **In progress:** [cs022](cs022-session-handshaking.md)
+
 **Open** — promoted from the open bucket 2026-11-24 (the line was captured
 2026-11-23 after the extraction loop's first missing close-out; the design
 settled in conversation 2026-11-24 on the user's three-case frame, agreed

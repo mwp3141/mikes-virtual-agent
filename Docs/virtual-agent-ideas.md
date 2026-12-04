@@ -2,8 +2,8 @@
 
 Candidate features and changes for the virtual agent framework, managed under the
 `portable-sdlc` process. New ideas enter [Candidates](#candidates) unnumbered;
-an `I-###` is minted when the user assigns an idea to a change spec. Open
-idea I-019 predates that rule and keeps its number (grandfathered). Small
+an `I-###` is minted when the user assigns an idea to a change spec. The
+last grandfathered idea, I-019, kept its number and closed with cs022. Small
 changes ride in the [Buckets](#buckets). Finished ideas move to [Done](#done),
 abandoned ones to [Dropped](#dropped).
 
@@ -44,9 +44,21 @@ five items into I-013)
 
 *(empty)*
 
+## Candidates
+
+*(Empty — candidates land here named and unnumbered, scratch-grade; a
+candidate graduates to `## I-###` when the user assigns it to a CS.
+Grandfathered numbered ideas without a CS stayed in the open list under
+the old regime, side by side with candidates by design (cs015). The last of
+them, I-019, closed with cs022.)*
+
+## Done
+
 ## I-019 — Session handshaking: the three-case minion lifecycle and the completion contract
 
-**Open** — promoted from the open bucket 2026-11-24 (the line was captured
+**✅ Done 2026-12-04** (cs022, accepted on the user's word after the live test — a print-mode extraction run whose window closed itself, whose close-out carried its `session-id:`, and which `survey-launches.ps1` showed as matched: D1 one close-out contract, three endings; D2/D6 the background run in print mode with `auto` permissions; D3 the brief's `## Deliverables` checklist, audited in the close-out, never blocking, posted at completion and at holds; D4 the terminal line; D5 the plain summary; D7 the `launch:` token and the read-only launch check, report only; D8 a UUID `--session-id` on every launch, stamped as `session-id:` — [cs022](history/cs022-session-handshaking.md))
+
+*Recorded at promotion:* promoted from the open bucket 2026-11-24 (the line was captured
 2026-11-23 after the extraction loop's first missing close-out; the design
 settled in conversation 2026-11-24 on the user's three-case frame, agreed
 in session: "agreed").
@@ -143,16 +155,6 @@ audit).
 **Note (cs021, 2026-12-03):** §5 now has a CS-worktree launch line and a
 **completion minion** launched into an existing worktree (cs021 D2, D3);
 any launcher-pattern change here keeps the worktree `-d` path.
-
-## Candidates
-
-*(Empty — candidates land here named and unnumbered, scratch-grade; a
-candidate graduates to `## I-###` when the user assigns it to a CS.
-Grandfathered numbered ideas without a CS (I-019) stay in the open
-list above under the old regime — the two populations are side by side by
-design, cs015.)*
-
-## Done
 
 ## I-027 — portable-sdlc first-test frictions: shared worktree, archive index, close wording, owning skills
 

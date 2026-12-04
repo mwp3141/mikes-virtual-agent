@@ -19,6 +19,11 @@ auto-post is pre-authorized by user policy (2026-11-13; see `virtual-agent-boots
 as to a requested hand-off; its project slug is `mikes-virtual-agent`, and being
 inside the repo it needs none of the §4 permissions.
 
+Minions carry a second standing authorization (cs022): a minion posts its
+close-out at the points its session case sets — a background run as its final
+act, a missioned minion at completion, at holds and at `goodbye`
+(`virtual-minion-bootstrap` §5) — with no per-post ask.
+
 Because the session usually runs outside the `mikes-virtual-agent` repo, every path it
 touches there is an external directory and needs permission. See "Configuration
 prerequisite".
@@ -68,6 +73,11 @@ Sections (omit any with nothing to report):
   `Stages: 2 grill-me · 3 writing-plans · 4 executing-plans+verification-before-completion · 5 finishing-a-development-branch · 6 finishing-a-development-branch`
   (stage number, then the skills joined with `+`; stages separated by ` · `;
   only the stages run). The master checks it at ingestion.
+- **Deliverables** (cs022 D3) — a missioned minion's close-out lists every
+  item of its Deliverables checklist (the brief's `## Deliverables`, or the
+  list confirmed in the window), one line each: `- [x] <item> — delivered`,
+  `- [ ] <item> — held: <what it waits for>`, or
+  `- [ ] <item> — not delivered: <why>`. Never omit an item.
 - **Follow-ups** — work the user agreed to, or that clearly remains.
 - **Open questions** — anything needing a later decision.
 
@@ -120,6 +130,7 @@ category: internal
 kind: session-summary
 project: <project-slug>
 session: <a stable session label - minion-<persona>-<date>[-<n>], or the Claude Code session id when known - stamped identically in every post this session makes>
+session-id: <the Claude Code session id from the launch prompt - omit when the prompt carries none>
 captured: <YYYY-MM-DDTHH:MM:SS.sssZ>
 agent: claude-code
 status: new
@@ -134,6 +145,11 @@ post the session makes (its summary, any artifact post, any analysis post) so
 every record it produces resolves back to it (user direction, 2026-11-24). A
 minion composes its label at bootstrap (`minion-<persona>-<date>`, suffixed
 `-2`, `-3`, … when the persona runs again the same day).
+
+`session-id:` (cs022 D8) is the UUID the master launched the session with
+(`--session-id`). The master's launch check (`survey-launches.ps1`) matches
+launches to posts by it, so it is copied exactly, in every post the session
+makes. A session launched without one omits the field.
 
 ### The artifact post (cs010)
 

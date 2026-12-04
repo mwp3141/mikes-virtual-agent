@@ -543,7 +543,9 @@ repositories — **read-only** (the brain's location is published in
 - **Executor:** batch volume (the report stream, the backfill) always runs
   in a **spawned minion bound to this repository, in its own window** (the
   extraction launch line in `virtual-agent-bootstrap` §5; never an
-  in-session background Agent); inline
+  in-session background Agent). The run is a print-mode session (cs022
+  D2, D6): it posts its close-out as its final act, then exits, and its
+  window closes with it. Inline
   execution in a this-repo session is permitted only for a single trivial
   ad-hoc item (bounded, known, receipt-sized work).
 - **Never inside the administrator's ingestion pass** — the pass's only new

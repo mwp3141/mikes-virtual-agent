@@ -186,7 +186,15 @@ the agent files. Today:
 - **The close-out report**: when a minion finishes, it posts a session
   summary to `inbox\internal\`. The virtual agent ingests it (at its next
   startup pass, or live), captures it to the activity log, and applies any
-  board changes it implies.
+  board changes it implies. A minion with a mission (CS work, a repo
+  analysis) posts it as soon as its last deliverable is done, and at each
+  point where it waits for you, listing every deliverable as delivered, held,
+  or not delivered.
+- **Knowing a minion is done**: an extraction window closes by itself when
+  its run finishes (it stays open only on a failure). A minion with a
+  mission ends with the line *Mission complete. Close-out posted. This
+  window may be closed.* (or *Mission incomplete: ...*). The startup report
+  lists any launch still without a close-out after 24 hours.
 - **Ending a minion**: `goodbye` in the minion's window runs the same
   shutdown discipline there.
 - **The standing routing for ideas** (this repo): idea curation — capture,
@@ -388,6 +396,7 @@ unconverted backlog on the next startup report and self-heals.
 | `Docs\profile-change-log.md` | The ledger of changes the framework makes to configuration outside this repo (`~\.claude\`, `~\.agents\`). |
 | `.claude\skills\` | The repo-local skills (bootstrap, administrator, board, brain). |
 | `Tools\user\` | Canonical user-level skills, personas, and rules (deployed with `Tools\scripts\deploy-user.ps1`), plus your shell profile (`shell\profile.ps1`) and `claude\CLAUDE.md` — all deployed by `Tools\scripts\setup-workstation.ps1` (section 10). |
+| `Tools\scripts\survey-launches.ps1` | The launch check: matches each minion launch to its close-out by session id; the admin pass and the startup report list launches still open after 24 h. Read-only. |
 | `Tools\scripts\sync-workstation.ps1` | The workstation sync: run by the session at startup (`In`, `Claim`) and at `goodbye` (`Out`), and behind the `pullagent` / `pushagent` fallbacks (section 10). |
 | `logs\activity-log.md` | Append-only record of everything done for you; rotates monthly to `logs\archive\`. |
 | `inbox\internal\` | Framework posts awaiting ingestion (`status: new`) — session summaries, analysis reports, and artifact transport posts; the post's `kind:` header says which. Ingested copies move to `inbox\internal\processed\` and are never rewritten. |

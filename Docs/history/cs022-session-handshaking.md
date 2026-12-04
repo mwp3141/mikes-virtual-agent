@@ -1,9 +1,8 @@
 # cs022 — Session handshaking: the three-case minion lifecycle
 
-> **Status:** Delivered — awaiting user acceptance (accepted to proceed 2026-12-04, "accepted, proceed") — branch `cs022-session-handshaking` (worktree
-> `.worktrees\cs022-session-handshaking`)
+> **Status:** Closed 2026-12-04 — accepted on the user's word after the live test ("window closed, accepted"); merged `--no-ff` into `main` from the main checkout (the merge commit is in the close-out), then redeployed with `deploy-user.ps1` — branch `cs022-session-handshaking` (worktree `.worktrees\cs022-session-handshaking`)
 
-**Addresses:** [I-019](virtual-agent-ideas.md#i-019--session-handshaking-the-three-case-minion-lifecycle-and-the-completion-contract)
+**Addresses:** [I-019](../virtual-agent-ideas.md#i-019--session-handshaking-the-three-case-minion-lifecycle-and-the-completion-contract)
 
 **Sources:** I-019 (grandfathered number, promoted 2026-11-24). No board task.
 
@@ -240,15 +239,15 @@ close, after the merge.
 
 ### Docs (at merge)
 
-- [ ] `Docs\virtual-agent-design.md`: a new decision row, D31 — Session
+- [x] `Docs\virtual-agent-design.md`: a new decision row, D31 — Session
   handshaking (cs022), summarizing D1-D8. The Architecture / internals passage on
   the close-out (around step 5, line 124) names the three endings. The
   Implementation structure lists `survey-launches.ps1` and its harness.
-- [ ] `Docs\virtual-agent-guide.md`: the minions section (**The close-out
+- [x] `Docs\virtual-agent-guide.md`: the minions section (**The close-out
   report**, **Ending a minion**): the three endings, the terminal line, and that
   an extraction window closes itself. The scripts table gains
   `survey-launches.ps1`.
-- [ ] `Docs\virtual-agent-ideas.md`: I-019 to Done at the close.
+- [x] `Docs\virtual-agent-ideas.md`: I-019 to Done at the close.
 
 ## Validation
 
@@ -259,7 +258,9 @@ close, after the merge.
   virtual-session-collector) differ from their deployed copies.
 - [x] Every launch line in `virtual-agent-bootstrap` §5 carries `--session-id`, and
   no line contains an unescaped `;`.
-- [ ] The live test in Acceptance.
+- [x] The live test in Acceptance: session `8efa621c-f42c-4a03-a434-a3cf45baf434`, window closed
+  itself, close-out `internal-20261204T012016Z-mikes-virtual-agent-second-brain-extraction-30.md`
+  carried the `session-id:`, the check showed it matched (2026-12-04).
 
 ## Acceptance
 

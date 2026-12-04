@@ -1,5 +1,12 @@
 # Activity log
 
+## 2026-12-04
+- Pass tail: spawned extraction minion minion-generic-developer-2026-12-04-1 on mikes-virtual-agent (main) in its own window, after committing pending writes (cs021 rule) - 3 processed reports unconverted (extraction -28, minions -12-03-2 and -12-03-3); launch line with the environment clear; recent-workspaces entry updated
+- Refreshed Docs\attention-list.md: added T-003 (cs021) to Review, awaiting your Done
+- Deleted the empty worktree folder .worktrees\cs021-worktrees-and-owning-skills (git had already unregistered it; the minion could not delete its own working directory)
+- Traceability: cs021 / plan, branch cs021-worktrees-and-owning-skills, closed 2026-12-03, merge `37c6fd5`; moved to Docs\history\, text also in git history
+- Ingested inbox\internal\internal-20261204T000341Z-mikes-virtual-agent-minion-generic-developer-2026-12-03-3.md (minion -12-03-3): cs021 closed at stage 6 on your acceptance in the minion session, merged --no-ff as `37c6fd5` and pushed, branch deleted locally and on the remote, skills redeployed (verify-skills GREEN); Stages line checked - an owning skill at every stage 2-6; created T-003 in In Review (Source cs021, Stage 6); removed the I-027 Open work row (Done), registry Last confirmed stamped
+
 ## 2026-12-03
 - Ingested inbox\internal\internal-20261203T233904Z-mikes-virtual-agent-minion-generic-developer-2026-12-03-2.md (minion -12-03-2): I-027 items 2 and 3 fixed ad hoc in `1a06dfd` - materialize-history -IndexOnly (array Count, icase docs pathspec, Departed dates kept from the index README), close wording now moves to Docs\history\ in virtual-administrator §6, writing-plans and generic-developer (deploy GREEN); I-027 stays Open, stage 1; no board item
 - Spawned minion-generic-developer-2026-12-03-3 (generic-developer) on your word in its own window, in the new worktree .worktrees\cs021-worktrees-and-owning-skills on branch cs021-worktrees-and-owning-skills (created by hand per I-027 Q3, first CS worktree), brief .state\cs021-brief.md: create cs021 from I-027 with grill decisions Q2-Q9 carried in as resolved; launch line with the environment clear and the branch pin; recent-workspaces entry updated

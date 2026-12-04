@@ -1,6 +1,6 @@
 # Board
 
-Last updated: 2026-12-01T00:48:31Z (UTC) · next key: T-003
+Last updated: 2026-12-04T00:07:10Z (UTC) · next key: T-004
 
 ## In Progress
 
@@ -19,6 +19,13 @@ Last updated: 2026-12-01T00:48:31Z (UTC) · next key: T-003
 
 ## In Review
 
+### T-003 cs021 — CS worktrees and required owning skills
+- Created: 2026-12-03 · Last activity: 2026-12-03
+- Inbox: internal-20261204T000341Z-mikes-virtual-agent-minion-generic-developer-2026-12-03-3.md
+- Source: mikes-virtual-agent cs021
+- Stage: 6 Close
+- Notes:
+  - 2026-12-03 - Created from the Tracked work line in internal-20261204T000341Z-mikes-virtual-agent-minion-generic-developer-2026-12-03-3.md: cs021 (addresses I-027 items 1 and 4) closed at stage 6 on your acceptance in the minion session; merged --no-ff as `37c6fd5` and pushed; CS and plan in Docs\history\; I-027 Done. Stages line checked: an owning skill at every stage 2-6. Placed In Review by stage 6; awaiting your Done.
 
 ## Done
 

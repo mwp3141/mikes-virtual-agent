@@ -1,6 +1,6 @@
 # Attention list
 
-Last refreshed: 2026-12-03T23:22:48Z (UTC) · user-directed items only
+Last refreshed: 2026-12-04T00:07:19Z (UTC) · user-directed items only
 
 ## Act
 
@@ -8,6 +8,7 @@ Last refreshed: 2026-12-03T23:22:48Z (UTC) · user-directed items only
 
 ## Review
 
+- **T-003 cs021 — CS worktrees and required owning skills** — mikes-virtual-agent cs021 - stage 6: Closed (merge `37c6fd5`), In Review awaiting your Done (arose 2026-12-03; internal-20261204T000341Z)
 - **Reconstructed close-out for master session e457e133** — the window closed before `goodbye` reached it. The report was rebuilt at takeover from the activity log and the working tree (`reconstructed: true`, internal-20261130T170400Z). Its **What was lost** section says nothing after 16:33Z was recorded. Correct it if you gave direction after that point (arose 2026-11-30)
 
 ## Decide

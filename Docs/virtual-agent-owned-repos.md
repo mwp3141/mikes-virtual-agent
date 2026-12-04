@@ -17,7 +17,7 @@ board (`Docs\board.md`) as tasks with `Source:` and `Stage:` lines.
 
 | Repo | Prefix | Path | Remote | Default branch | Last confirmed |
 |---|---|---|---|---|---|
-| mikes-virtual-agent | virtual-agent | C:\Users\mwp31\source\repos\mikes-virtual-agent | https://github.com/mwp3141/mikes-virtual-agent | main | 2026-12-03 user (I-027 numbered) |
+| mikes-virtual-agent | virtual-agent | C:\Users\mwp31\source\repos\mikes-virtual-agent | https://github.com/mwp3141/mikes-virtual-agent | main | 2026-12-03 internal-20261204T000341Z-mikes-virtual-agent-minion-generic-developer-2026-12-03-3.md |
 | home-lab-kreature | kreature | C:\Users\mwp31\source\repos\home-lab-kreature | https://github.com/mwp3141/home-lab-kreature | main | 2026-11-30 cs020 D11 seed (guarded clone, clean on main = origin): no open numbered ideas or CSs |
 | home-lab-operations | hogwarts | C:\Users\mwp31\source\repos\home-lab-operations | https://github.com/mwp3141/home-lab-operations | main | 2026-11-30 cs020 D11 seed (guarded clone, clean on main = origin): no open numbered ideas or CSs |
 
@@ -44,4 +44,3 @@ on-demand question about what's open.
 | Repo | Number | Short description | Status |
 |---|---|---|---|
 | mikes-virtual-agent | I-019 | Session handshaking: three-case minion lifecycle, completion contract | Open, stage 1 |
-| mikes-virtual-agent | I-027 | portable-sdlc first-test frictions: shared worktree, archive index, close wording, owning skills | Open, stage 1 |

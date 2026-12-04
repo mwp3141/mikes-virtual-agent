@@ -5,7 +5,7 @@ generated: true
 
 # Second Brain - Index
 
-Generated 2026-12-04T00:52:34Z by convert-to-brain.ps1. Presentation, never truth - every fact here derives from the notes.
+Generated 2026-12-04T01:20:11Z by convert-to-brain.ps1. Presentation, never truth - every fact here derives from the notes.
 
 ## Counts
 

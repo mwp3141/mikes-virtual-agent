@@ -1,6 +1,6 @@
 # cs022 — Session handshaking: the three-case minion lifecycle
 
-> **Status:** Final — accepted to proceed 2026-12-04 ("accepted, proceed") — branch `cs022-session-handshaking` (worktree
+> **Status:** Delivered — awaiting user acceptance (accepted to proceed 2026-12-04, "accepted, proceed") — branch `cs022-session-handshaking` (worktree
 > `.worktrees\cs022-session-handshaking`)
 
 **Addresses:** [I-019](virtual-agent-ideas.md#i-019--session-handshaking-the-three-case-minion-lifecycle-and-the-completion-contract)
@@ -204,37 +204,37 @@ close, after the merge.
 
 ### The launch check script (D7)
 
-- [ ] `Tools\scripts\test-survey-launches.ps1`: a fixture harness first (TDD).
+- [x] `Tools\scripts\test-survey-launches.ps1`: a fixture harness first (TDD).
   Cases: a matched launch (in `internal\`, in `processed\`), an open launch under
   and over 24 h, a `launch-closed:` line clearing a launch, lines without a token
   ignored, a malformed token reported.
-- [ ] `Tools\scripts\survey-launches.ps1`: read-only. Parameters for the log and
+- [x] `Tools\scripts\survey-launches.ps1`: read-only. Parameters for the log and
   inbox paths (defaults: the main checkout's), the threshold (default 24 h). It
   outputs row objects (Label, SessionId, Launched, AgeHours, State, Purpose).
 
 ### Skills
 
-- [ ] `virtual-minion-bootstrap` (`Tools\user\skills\`): a new section, the three
+- [x] `virtual-minion-bootstrap` (`Tools\user\skills\`): a new section, the three
   cases and their endings (D1-D5): how the minion knows its case (print mode,
   a brief with Deliverables, an in-window mission, none), the close-out posted at
   completion and at holds, the case-1 final act, the terminal and partial-ending
   lines, and the session id from the launch prompt (D8).
-- [ ] `virtual-session-collector` (`Tools\user\skills\`): the `session-id:`
+- [x] `virtual-session-collector` (`Tools\user\skills\`): the `session-id:`
   frontmatter field (D8). A **Deliverables** section in the summary, each item
   delivered, held, or not delivered with the reason (D3). The posting rules:
   case 1 posts unprompted as its final act, case 2 at completion, at holds and at
   `goodbye`. These are standing authorizations, like the master's own self-report.
-- [ ] `virtual-agent-bootstrap` §5 (`.claude\skills\`): the UUID step on every
+- [x] `virtual-agent-bootstrap` §5 (`.claude\skills\`): the UUID step on every
   launch, `--session-id` on every launch line, the `launch: <label> <uuid>` token
   in the activity-log record (D7, D8). The extraction line in print mode (D6).
   Missioned launches write a brief with `## Deliverables` (D3).
-- [ ] `virtual-agent-bootstrap` §3: the startup report runs `survey-launches.ps1`
+- [x] `virtual-agent-bootstrap` §3: the startup report runs `survey-launches.ps1`
   and lists open launches past 24 h (D7).
-- [ ] `virtual-administrator` §2: the launch check after ingestion, beside the drift
+- [x] `virtual-administrator` §2: the launch check after ingestion, beside the drift
   check. Report only. `launch-closed:` on the user's word (D7).
-- [ ] `second-brain` §5 (`.claude\skills\`): the executor runs in print mode and
+- [x] `second-brain` §5 (`.claude\skills\`): the executor runs in print mode and
   exits after posting its close-out (D2, D6).
-- [ ] `repo-analysis` (`Tools\user\skills\`) §1 step 3: the launch writes a brief
+- [x] `repo-analysis` (`Tools\user\skills\`) §1 step 3: the launch writes a brief
   with `## Deliverables` (the report, the artifact post) and the prompt points to it
   (D3).
 
@@ -252,10 +252,12 @@ close, after the merge.
 
 ## Validation
 
-- [ ] `test-survey-launches.ps1` passes.
-- [ ] `Tools\scripts\verify-skills.ps1` GREEN on the canonical skills (before the
-  merge) and on the deployment (after the redeploy at close).
-- [ ] Every launch line in `virtual-agent-bootstrap` §5 carries `--session-id`, and
+- [x] `test-survey-launches.ps1` passes.
+- [ ] `Tools\scripts\verify-skills.ps1` GREEN on the deployment after the redeploy
+  at close. Before the merge it reports only the expected drift: the three edited
+  canonical skills (repo-analysis, virtual-minion-bootstrap,
+  virtual-session-collector) differ from their deployed copies.
+- [x] Every launch line in `virtual-agent-bootstrap` §5 carries `--session-id`, and
   no line contains an unescaped `;`.
 - [ ] The live test in Acceptance.
 

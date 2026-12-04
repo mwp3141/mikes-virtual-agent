@@ -1,6 +1,6 @@
 # Board
 
-Last updated: 2026-12-04T00:07:10Z (UTC) · next key: T-004
+Last updated: 2026-12-04T00:27:39Z (UTC) · next key: T-004
 
 ## In Progress
 
@@ -19,15 +19,16 @@ Last updated: 2026-12-04T00:07:10Z (UTC) · next key: T-004
 
 ## In Review
 
+## Done
+
 ### T-003 cs021 — CS worktrees and required owning skills
-- Created: 2026-12-03 · Last activity: 2026-12-03
+- Created: 2026-12-03 · Last activity: 2026-12-04
 - Inbox: internal-20261204T000341Z-mikes-virtual-agent-minion-generic-developer-2026-12-03-3.md
 - Source: mikes-virtual-agent cs021
 - Stage: 6 Close
 - Notes:
   - 2026-12-03 - Created from the Tracked work line in internal-20261204T000341Z-mikes-virtual-agent-minion-generic-developer-2026-12-03-3.md: cs021 (addresses I-027 items 1 and 4) closed at stage 6 on your acceptance in the minion session; merged --no-ff as `37c6fd5` and pushed; CS and plan in Docs\history\; I-027 Done. Stages line checked: an owning skill at every stage 2-6. Placed In Review by stage 6; awaiting your Done.
-
-## Done
+  - 2026-12-04 - Moved In Review → Done: a CS task closes itself at stage 6, because the close already carries your acceptance (source: user, "so explain how anything can possibly be open on any cs?")
 
 ### T-002 cs020 — Track open ideas and change specs with their SDLC stage
 - Created: 2026-11-30 · Last activity: 2026-12-01

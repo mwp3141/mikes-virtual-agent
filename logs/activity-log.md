@@ -1,6 +1,8 @@
 # Activity log
 
 ## 2026-12-04
+- Close-out (the user's `goodbye`): pending writes confirmed. Session report posted inbox\internal\internal-20261204T013054Z-mikes-virtual-agent-master-cs022-t001.md (label virtual-agent-master-2026-12-03-2). Session lock cleared. Depart push via `Out -Session`
+- T-001 (Find and delete the committed OPNsense config backup file): deleted OPNsense/config-OPNsense.hogwarts-20261104144828.xml from home-lab-operations on your request; commit `2181583`, pushed to origin/main. The file is still in git history (`4b67494`)
 - Moved T-001 (Find and delete the committed OPNsense config backup file) Up Next → Done on your word ("i told you it was done 2 hours ago"). The previous session should have moved it when you first said it. Your word on Done is final
 - Pass tail: spawned print-mode extraction minion on mikes-virtual-agent (main) in its own window, after committing pending writes (`de997fd`) - 5 processed reports unconverted; recent-workspaces entry updated. launch: minion-generic-developer-2026-12-04-4 801c149f-02d3-4a6f-846c-88ef6635d0f3 2026-12-04T01:25:51Z
 - Inbox pass (your request): committed the vault (brain\index.md from extraction -30 and the test run), then ingested 5 items:

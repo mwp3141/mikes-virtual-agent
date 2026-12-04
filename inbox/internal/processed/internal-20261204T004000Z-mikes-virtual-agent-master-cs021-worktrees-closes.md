@@ -5,7 +5,7 @@ project: mikes-virtual-agent
 session: 88b2cfa1-0e34-47f3-984a-e1ed23604137
 captured: 2026-12-04T00:40:00.000Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # Master session: I-027 grilled and closed through cs021, closing friction, T-004

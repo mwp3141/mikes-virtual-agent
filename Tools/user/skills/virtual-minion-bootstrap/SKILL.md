@@ -32,6 +32,13 @@ layer); the minion is persona-agnostic plumbing.
 - Work done here is delivered back to the invoking session through
   `virtual-session-collector` (a session summary posted to
   `inbox\internal\`), which `virtual-administrator` ingests.
+- **Records live in the main checkout (cs021 D8).** The main checkout of
+  `mikes-virtual-agent` is the home of every framework record. A minion in
+  a worktree posts its close-out to
+  `C:\Users\mwp31\source\repos\mikes-virtual-agent\inbox\internal\` by full
+  path, reads its brief from the main checkout's `.state\` (the launch
+  prompt gives the full path), and never writes `inbox\`, `logs\`,
+  `.state\` or `brain\` inside its worktree.
 - **The second brain (cs006):** the framework's knowledge vault lives at
   `C:\Users\mwp31\source\repos\mikes-virtual-agent\brain\` — minions
   are **read-only** to it; retrieval follows the `second-brain` skill's
@@ -96,6 +103,13 @@ git status --short --branch        # branch plus uncommitted state
   the selected agent's work may not touch the working repository at all.
 - **Branch and worktree state:** report them in the launch report so work
   starts with eyes open.
+- **The CS worktree check (cs021 D2).** A launch prompt carrying the
+  branch-pin clause (`Stay on branch <branch>. Never switch.`) is CS work:
+  the repo root must be a linked worktree (`git rev-parse --git-dir` differs
+  from `git rev-parse --git-common-dir`) and the current branch must equal
+  the pinned branch. If either fails — the main checkout, or another branch —
+  report it and stop before any work. A short admin minion (no branch pin)
+  expects the main checkout on `main`.
 - **The locationless variant (cs010):** when the launch prompt carries the
   locationless binding (`The workspace binding is locationless`), verify
   "no repo expected" instead of the git trio: report the locationless

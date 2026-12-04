@@ -92,6 +92,26 @@ git branch -d <feature-branch>
 
 Then: Cleanup worktree (Step 5)
 
+**Framework CS worktree form (cs021 D3, D6).** When the branch is a CS
+branch in `<repo>\.worktrees\<branch>`, `git checkout <base-branch>` fails
+(`main` is checked out in the main checkout). Merge from the main checkout
+instead, at the CS close's last step (`portable-sdlc` stage 6), and only
+after the master has committed its pending writes:
+
+```powershell
+$main = "<repo>"                                  # the main checkout, on main
+git -C $main pull --ff-only
+git -C $main merge --no-ff <branch> -m "Merge <branch>: <CS title>"
+<test command, run in $main>
+git -C $main push origin main
+git -C $main worktree remove "$main\.worktrees\<branch>"
+git -C $main branch -d <branch>
+git -C $main push origin --delete <branch>
+git -C $main log -1 --format='%h %s'              # the merge commit, for the close-out
+```
+
+Run these from a shell whose working directory is not the worktree being removed.
+
 #### Option 2: Push and Create PR
 
 ```powershell

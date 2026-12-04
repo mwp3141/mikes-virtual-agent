@@ -17,8 +17,8 @@ Assume they are a skilled developer, but know almost nothing about our toolset o
 
 **Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
 
-**Context:** work runs on the CS's branch; a worktree is optional mechanics
-(`using-git-worktrees`), invoked only when isolation is actually needed.
+**Context:** work runs on the CS's branch in its own worktree
+(`<repo>\.worktrees\<branch>`, created by the master at spawn — cs021 D1, D2).
 
 **Save plans to:** `Docs\cs###-<branch>-plan.md` - the CS-correlated
 name (parent-CS number + branch; one CS, one plan), beside the CS in

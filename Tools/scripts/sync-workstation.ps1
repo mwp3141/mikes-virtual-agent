@@ -1,6 +1,8 @@
 # sync-workstation.ps1 - move the virtual agent between workstations through the remote.
-#   -Direction In     fetch, follow the most recently pushed branch, fast-forward pull, then
-#                     setup-workstation.ps1 to apply what was pulled.
+#   -Direction In     fetch, keep the main checkout on main (switching back with a warning if
+#                     found elsewhere - cs021 D5), fast-forward pull, report stale worktrees,
+#                     then setup-workstation.ps1 to apply what was pulled. CS branches live
+#                     in worktrees (.worktrees\<branch>) and travel through the remote.
 #   -Direction Claim  commit the session lock alone as "sync: claim <host> <utc>" and push it,
 #                     so every workstation sees who holds the agent.
 #   -Direction Out    commit everything as "sync: depart <host> <utc>" and push.
@@ -46,6 +48,30 @@ function Get-Lock {
     [pscustomobject]@{ Host = $h; Summary = "held by $shown since $($l.started) (session $($l.session_id))" }
 }
 
+# Linked worktrees whose branch is merged into main (off main's first-parent chain - the
+# --no-ff merge, cs021 D3), whose upstream is gone, or whose directory is missing. Report only;
+# cleanup is the user's word (cs021 D5).
+function Get-StaleWorktrees {
+    $firstParent = @(& git -C $RepoPath rev-list --first-parent main)
+    $entries = (& git -C $RepoPath worktree list --porcelain) -join "`n" -split "`n`n"
+    foreach ($e in ($entries | Select-Object -Skip 1)) {          # the first entry is the main checkout
+        $lines = $e -split "`n"
+        $path = ($lines | Where-Object { $_ -like 'worktree *' }) -replace '^worktree ', ''
+        $ref = ($lines | Where-Object { $_ -like 'branch *' }) -replace '^branch ', ''
+        $name = $ref -replace '^refs/heads/', ''
+        $reason = $null
+        if ($lines -contains 'prunable' -or ($lines | Where-Object { $_ -like 'prunable *' })) { $reason = 'directory missing' }
+        elseif ($ref) {
+            $tip = & git -C $RepoPath rev-parse $ref
+            $track = & git -C $RepoPath for-each-ref --format='%(upstream:track)' $ref
+            & git -C $RepoPath merge-base --is-ancestor $tip main 2>$null
+            if ($LASTEXITCODE -eq 0 -and $firstParent -notcontains $tip) { $reason = 'merged' }
+            elseif ($track -eq '[gone]') { $reason = 'upstream gone' }
+        }
+        if ($reason) { [pscustomobject]@{ Path = $path; Branch = $name; Reason = $reason } }
+    }
+}
+
 if (-not (Test-Path (Join-Path $RepoPath '.git'))) { throw "No git repository at $RepoPath" }
 $branch = & git -C $RepoPath branch --show-current
 
@@ -72,12 +98,9 @@ if ($Direction -eq 'In') {
     }
     try {
         Invoke-Git fetch --prune origin
-        $latest = & git -C $RepoPath for-each-ref --sort=-committerdate `
-                     --format='%(refname:lstrip=3)' refs/remotes/origin |
-                  Where-Object { $_ -ne 'HEAD' } | Select-Object -First 1
-        if ($latest -and $latest -ne $branch) {
-            Write-Host "Switching $branch -> $latest (most recently pushed branch)"
-            Invoke-Git switch $latest
+        if ($branch -ne 'main') {
+            Write-Warning "Main checkout was on $(if ($branch) { $branch } else { 'a detached HEAD' }) - switching to main"
+            Invoke-Git switch main
         }
         Invoke-Git pull --ff-only
     }
@@ -94,6 +117,11 @@ if ($Direction -eq 'In') {
         }
         Write-Warning "Session lock after the pull - $($lock.Summary)."
     }
+    $stale = @(Get-StaleWorktrees)
+    if ($stale.Count) {
+        $stale | ForEach-Object { Write-Warning "Stale worktree: $($_.Path) ($($_.Branch), $($_.Reason)) - remove only on the user's word" }
+    }
+    else { Write-Host 'Stale worktrees: none' }
     # Apply what was pulled: profile, CLAUDE.md, and framework changes made on another workstation.
     & (Join-Path $RepoPath 'Tools\scripts\setup-workstation.ps1') -FromSync
     if ($LASTEXITCODE -ne 0) {

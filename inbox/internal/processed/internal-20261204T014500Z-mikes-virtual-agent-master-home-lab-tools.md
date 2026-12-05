@@ -6,7 +6,7 @@ session: b09320bd-667b-4ba3-afec-5ddbf1ef971b
 session-id: b09320bd-667b-4ba3-afec-5ddbf1ef971b
 captured: 2026-12-04T01:45:00.000Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # Master session: home-lab-tools registered, kit sync applied, repo note linked

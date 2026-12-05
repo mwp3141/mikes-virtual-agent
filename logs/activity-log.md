@@ -1,5 +1,10 @@
 # Activity log
 
+## 2026-12-05
+- Drift check: home-lab-kreature, home-lab-operations and home-lab-tools no differences; mikes-virtual-agent skipped (dirty tree, mid-pass). Launch check: no overdue or malformed launches. Attention list unchanged (no item added or cleared)
+- Ingested internal-20261204T014500Z-mikes-virtual-agent-master-home-lab-tools.md (virtual-agent-master-2026-12-04-1): home-lab-tools registered, kit sync applied, brain repo note linked. No board items, no Tracked work; T-004 (Back up OPNsense) unchanged
+- Startup (session 9e7ef055, MIKES-WIN11): `In -Session` pull GREEN, already up to date, `Stale worktrees: none`; no lock on disk; claimed and pushed `71eb0b7`
+
 ## 2026-12-04
 - Close-out (the user's `goodbye`): pending writes confirmed. Session report posted inbox\internal\internal-20261204T014500Z-mikes-virtual-agent-master-home-lab-tools.md (label virtual-agent-master-2026-12-04-1). Session lock cleared. Depart push via `Out -Session`
 - Brain: home-lab-tools workspace note was a plain folder (captured 2026-12-01, before the repo existed); after the clone, a live conversion run relinked it as a repo and created brain\repo-home-lab-tools.md (remote https://github.com/mwp3141/home-lab-tools). Vault committed `1e155e8` with extraction -32's notes

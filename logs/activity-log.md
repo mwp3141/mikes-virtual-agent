@@ -1,6 +1,20 @@
 # Activity log
 
 ## 2026-12-05
+- Drift check: home-lab-kreature, home-lab-operations and home-lab-tools no differences; mikes-virtual-agent skipped (dirty tree, mid-pass). Launch check: all 8 launch records matched, none overdue or malformed. Attention list unchanged (no item added or cleared)
+- Open work: no rows added (every tracked idea arrived Done); Last confirmed stamped 2026-12-05 for home-lab-tools (internal-20261205T232513Z) and home-lab-kreature (internal-20261205T234039Z)
+- Inbox pass (your request): committed the vault (`d0bda22`, extraction -33's notes), then ingested 6 items, none associated with a board task (T-004 Back up OPNsense unchanged):
+  - internal-20261205T185414Z-mikes-virtual-agent-second-brain-extraction-33.md (minion-generic-developer-2026-12-05-1): 2 session records converted, backlog zero
+  - internal-20261205T222308Z-home-lab-tools-generic-developer-2.md (minion-generic-developer-2026-12-05-2): utilities\ committed by hand (`73c2ecb`); I-001..I-003 captured then deleted on your direction (`94e2a1a`), work pursued outside the process. Follow-up: bootstrap scripts still point at home-lab-operations
+  - internal-20261205T223419Z-home-lab-kreature-client-access-analysis.md (minion-generic-analyst-2026-12-05-1): Kreature client-access analysis and client-guide draft; no analysis report on your instruction
+  - internal-20261205T223714Z-home-lab-kreature-client-guide-commit.md (minion-generic-analyst-2026-12-05-1, supplementary): docs\client-guide.md committed to home-lab-kreature `8dfabfb` on your instruction
+  - internal-20261205T232513Z-home-lab-tools-generic-developer-3.md (minion-generic-developer-2026-12-05-3): home-lab-tools I-001 Kreature client guide and config - Done (extension, no CS, `929b34c`); two bucket lines added
+  - internal-20261205T234039Z-home-lab-kreature-minion-generic-developer-2026-12-05-4.md (minion-generic-developer-2026-12-05-4): home-lab-kreature I-020 Remove workstation/client content - Done (no CS, `7ecf321`); two client-side Candidates dropped
+- Spawned generic-developer minion on home-lab-kreature in its own window on your request ("open a developer minion on home-lab-kreature"); no brief; recent-workspaces entry updated. launch: minion-generic-developer-2026-12-05-4 e426ec1e-3e0c-4b51-856f-5414c42f8922 2026-12-05T23:30:19Z
+- Spawned generic-developer minion on home-lab-tools in its own window on your request ("launch a developer minion on home-lab-tools"); no brief; recent-workspaces entry updated. launch: minion-generic-developer-2026-12-05-3 820780d2-40fa-4125-bada-7cb44dbe9252 2026-12-05T22:40:38Z
+- Spawned generic-analyst minion on home-lab-kreature in its own window on your request ("please open an analysis minion on home-lab-kreature"); no brief; recent-workspaces entry updated. launch: minion-generic-analyst-2026-12-05-1 a964b854-5b8a-4d0c-a256-8ac98fdc5f96 2026-12-05T22:24:32Z
+- Spawned generic-developer minion on home-lab-tools in its own window on your request ("open a developer minion on the tools repo"); no brief; recent-workspaces entry added. launch: minion-generic-developer-2026-12-05-2 0245e1d6-496b-4325-a5d1-8091892c6783 2026-12-05T19:49:00Z
+- Pass tail: spawned print-mode extraction minion on mikes-virtual-agent (main) in its own window, after committing pending writes (`0189ec8`) - the just-ingested master report unconverted; recent-workspaces entry updated. launch: minion-generic-developer-2026-12-05-1 6d496de6-6c06-4ae5-9d50-6c396256e189 2026-12-05T18:53:49Z
 - Drift check: home-lab-kreature, home-lab-operations and home-lab-tools no differences; mikes-virtual-agent skipped (dirty tree, mid-pass). Launch check: no overdue or malformed launches. Attention list unchanged (no item added or cleared)
 - Ingested internal-20261204T014500Z-mikes-virtual-agent-master-home-lab-tools.md (virtual-agent-master-2026-12-04-1): home-lab-tools registered, kit sync applied, brain repo note linked. No board items, no Tracked work; T-004 (Back up OPNsense) unchanged
 - Startup (session 9e7ef055, MIKES-WIN11): `In -Session` pull GREEN, already up to date, `Stale worktrees: none`; no lock on disk; claimed and pushed `71eb0b7`

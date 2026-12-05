@@ -1,6 +1,8 @@
 # Activity log
 
 ## 2026-12-05
+- Close-out (the user's `goodbye`): pending writes confirmed. Session report posted inbox\internal\internal-20261205T234556Z-mikes-virtual-agent-master-minions-client-migration.md (label virtual-agent-master-2026-12-05-1). Session lock cleared. Depart push via `Out -Session`
+- Pass tail: spawned print-mode extraction minion on mikes-virtual-agent (main) in its own window, after committing pending writes (`d2b6367`) - 5 processed session reports unconverted; recent-workspaces entry updated. launch: minion-generic-developer-2026-12-05-5 8c691279-94cf-4e0f-93b3-9df2e0d40e31 2026-12-05T23:44:22Z
 - Drift check: home-lab-kreature, home-lab-operations and home-lab-tools no differences; mikes-virtual-agent skipped (dirty tree, mid-pass). Launch check: all 8 launch records matched, none overdue or malformed. Attention list unchanged (no item added or cleared)
 - Open work: no rows added (every tracked idea arrived Done); Last confirmed stamped 2026-12-05 for home-lab-tools (internal-20261205T232513Z) and home-lab-kreature (internal-20261205T234039Z)
 - Inbox pass (your request): committed the vault (`d0bda22`, extraction -33's notes), then ingested 6 items, none associated with a board task (T-004 Back up OPNsense unchanged):

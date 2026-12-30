@@ -6,7 +6,7 @@ session: minion-generic-developer-2026-12-05-5
 session-id: 8c691279-94cf-4e0f-93b3-9df2e0d40e31
 captured: 2026-12-05T23:44:45.000Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # Second-brain extraction run -34

@@ -1,16 +1,17 @@
 # Board
 
-Last updated: 2026-12-04T01:27:44Z (UTC) · next key: T-006
+Last updated: 2026-12-30T00:29:49Z (UTC) · next key: T-006
 
 ## In Progress
 
 ## Up Next
 
 ### T-004 Back up OPNsense
-- Created: 2026-12-04 · Last activity: 2026-12-04
+- Created: 2026-12-04 · Last activity: 2026-12-30
 - Inbox: internal-20261204T004000Z-mikes-virtual-agent-master-cs021-worktrees-closes.md
 - Notes:
   - 2026-12-04 - Created on your request. Keep the backup out of every repo: off-repo, encrypted, or under L:\Computers\k8s-secrets (the hogwarts bucket line "OPNsense config backup", was I-010). Related: T-001 removes the old committed backup.
+  - 2026-12-30 - Acknowledged as neglected: no activity for 26 days. Disposition: needs attention. To move it: export the config from the OPNsense GUI and store it off-repo, or park the task until a date you name. Status unchanged.
 
 ## Blocked
 

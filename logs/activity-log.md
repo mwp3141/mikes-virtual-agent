@@ -1,5 +1,12 @@
 # Activity log
 
+## 2026-12-30
+- Refreshed Docs\attention-list.md: added T-004 (Back up OPNsense) under Decide; other items unchanged
+- T-004 (Back up OPNsense): neglect acknowledgement note added (no activity for 26 days, needs attention); status unchanged, Up Next
+- Ingested internal-20261205T234556Z-mikes-virtual-agent-master-minions-client-migration.md (virtual-agent-master-2026-12-05-1): four minions spawned, Kreature client side moved to home-lab-tools. Tracked work home-lab-tools I-001 and home-lab-kreature I-020 already recorded Done; no Open work rows
+- Ingested internal-20261205T234445Z-mikes-virtual-agent-second-brain-extraction-34.md (minion-generic-developer-2026-12-05-5): 6 session records converted; vault already committed by the depart sync. No board items
+- Startup (session 15034dc5, MERCURY): `In -Session` pull GREEN, already up to date, `Stale worktrees: none`; no lock on disk; claimed and pushed `214996a`
+
 ## 2026-12-05
 - Close-out (the user's `goodbye`): pending writes confirmed. Session report posted inbox\internal\internal-20261205T234556Z-mikes-virtual-agent-master-minions-client-migration.md (label virtual-agent-master-2026-12-05-1). Session lock cleared. Depart push via `Out -Session`
 - Pass tail: spawned print-mode extraction minion on mikes-virtual-agent (main) in its own window, after committing pending writes (`d2b6367`) - 5 processed session reports unconverted; recent-workspaces entry updated. launch: minion-generic-developer-2026-12-05-5 8c691279-94cf-4e0f-93b3-9df2e0d40e31 2026-12-05T23:44:22Z

@@ -6,7 +6,7 @@ session: 9e7ef055-2f27-49dd-8846-f5a13809a1c6
 session-id: 9e7ef055-2f27-49dd-8846-f5a13809a1c6
 captured: 2026-12-05T23:45:56.000Z
 agent: claude-code
-status: new
+status: ingested
 ---
 
 # Master session: four minions spawned, Kreature client side moved to home-lab-tools

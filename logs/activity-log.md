@@ -1,6 +1,7 @@
 # Activity log
 
 ## 2026-12-30
+- Drift check: all four repos skipped on MERCURY - mikes-virtual-agent 1 ahead (this pass), home-lab-kreature 2 behind, home-lab-operations 2 behind, home-lab-tools 10 behind origin. Launch check: no overdue or malformed launches
 - Refreshed Docs\attention-list.md: added T-004 (Back up OPNsense) under Decide; other items unchanged
 - T-004 (Back up OPNsense): neglect acknowledgement note added (no activity for 26 days, needs attention); status unchanged, Up Next
 - Ingested internal-20261205T234556Z-mikes-virtual-agent-master-minions-client-migration.md (virtual-agent-master-2026-12-05-1): four minions spawned, Kreature client side moved to home-lab-tools. Tracked work home-lab-tools I-001 and home-lab-kreature I-020 already recorded Done; no Open work rows

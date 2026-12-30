@@ -1,6 +1,10 @@
 # Activity log
 
 ## 2026-12-30
+- Close-out (the user's `goodbye`): pending writes confirmed. Session report posted inbox\internal\internal-20261230T004201Z-mikes-virtual-agent-master-startup-clone-sync.md (label virtual-agent-master-2026-12-30-1). Session lock cleared. Depart push via `Out -Session`
+- Spawned generic-developer minion on home-lab-tools in its own window on your request ("launch a dev minion on home lab tools"); no brief; recent-workspaces entry updated. launch: minion-generic-developer-2026-12-30-2 cbea2b17-e1c2-4aef-a49a-4d6d4788d843 2026-12-30T00:35:30Z
+- Fast-forwarded the MERCURY clones to origin/main on your word: home-lab-kreature `7ecf321`, home-lab-operations `cf8cee6`, home-lab-tools `929b34c`. Drift check rerun: no differences in all three; mikes-virtual-agent skipped (dirty tree: extraction -35 output awaiting the next pass)
+- Pass tail: spawned print-mode extraction minion on mikes-virtual-agent (main) in its own window, after committing pending writes (`09729cd`) - 2 processed reports unconverted; recent-workspaces entry updated. launch: minion-generic-developer-2026-12-30-1 9975eede-93c5-4b33-9787-3c95bc9a138b 2026-12-30T00:30:14Z
 - Drift check: all four repos skipped on MERCURY - mikes-virtual-agent 1 ahead (this pass), home-lab-kreature 2 behind, home-lab-operations 2 behind, home-lab-tools 10 behind origin. Launch check: no overdue or malformed launches
 - Refreshed Docs\attention-list.md: added T-004 (Back up OPNsense) under Decide; other items unchanged
 - T-004 (Back up OPNsense): neglect acknowledgement note added (no activity for 26 days, needs attention); status unchanged, Up Next
